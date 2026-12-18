@@ -1,0 +1,17 @@
+# Short ruleset: design documents
+
+Design notes for a ruleset that produces shorter playthroughs with goals the player can see:
+become adult as soon as possible, read the required items off the active Ganon's Castle trials,
+find those items, and beat the game.
+
+## Sections
+
+| Document | Status | Scope |
+|---|---|---|
+| [Ganon's Tower logic](ganons-tower-logic.md) | Designed, open questions remain | Trial selection, item requirements per trial (vanilla and MQ), always / sometimes / never required items, castle version coin flip, keys on the Deku Scrubs, junk in skipped trials, detecting required items. |
+| [Young Link quest](young-link-quest.md) | To be designed | Rules for the child section of the game, up to becoming adult. |
+| [Adult Link quest](adult-link-quest.md) | To be designed | Rules for the adult section of the game, collecting the items the trials require. |
+| [Item pooling and placement](item-pooling-and-placement.md) | To be designed, after the three above | How the item pool is shaped, and which forced placements are generated before the randomizer's fill takes over. |
+
+The first three documents feed into the last one: each section's rules decide which items are
+progression, which are junk, and which must be placed before the normal fill runs.
