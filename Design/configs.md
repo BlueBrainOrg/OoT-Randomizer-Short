@@ -7,7 +7,7 @@ the other documents: when a decision changes there, change it here too.
 
 Status:
 
-- **Decided**: chosen in a design document.
+- **Decided**: chosen in a design document, or here when no source is given.
 - **Player's choice**: left to the player; the ruleset doesn't pin it.
 - **Pinned, value open**: the ruleset must fix it, but the value isn't chosen yet.
 - **Assumed**: used for measurements or reasoning, not decided. Results that depend on it may
@@ -20,18 +20,19 @@ Status:
 | `open_door_of_time` | `'sot'` | `'sot'` | Any Ocarina + Song of Time opens the Door of Time. Makes Ocarina and Song of Time always required, and MQ Forest trial free. | [Ganon's Tower](ganons-tower-logic.md#decisions) |
 | `starting_age` | `'child'` | `'child'` | The design starts as child and becomes adult as soon as possible. | [Index](index.md) |
 | Starting items | Lens of Truth, Stone of Agony, one Magic Meter | none | Lens and Stone are never requirements; both can be bypassed by knowledge anyway. Magic makes Lens usable from the start (its logic needs the Magic Meter); Double Magic stays in the pool. Lens also opens the castle scrub room; the Stone puts hidden grottos in logic without needing it. | [Ganon's Tower](ganons-tower-logic.md#decisions) |
-| `open_forest` | `'open'` | `'closed'` | A closed forest makes nearly everything depend on Kokiri Sword + Slingshot. See [child access](#child-access). | [Pads](item-pooling-and-placement.md#pad-sizes) |
+| `open_forest` | `'open'` | `'closed'` | A closed forest makes nearly everything depend on Kokiri Sword + Slingshot. See [child access](#child-access). | [Child access](#child-access) |
 | `open_kakariko` | `'closed'` | `'closed'` | Zelda's Letter opens Death Mountain for child Link, but explosives do too: Lost Woods → Goron City → Death Mountain → Dodongo's Cavern. So the letter only gates the area until the player has explosives. Adult always passes. | [Child access](#child-access) |
 | `zora_fountain` | `'closed'` | `'closed'` | Ruto's Letter, delivered as child, gates Zora's Fountain for both ages, so also Jabu (child) and the Ice Cavern (adult). | [Child access](#child-access) |
-| `bridge` | `'open'` | `'medallions'` | The bridge adds nothing to a seed's requirements. | [Pads](item-pooling-and-placement.md#pad-sizes) |
-| `shuffle_song_items` | `'any'` | `'song'` | With `'song'` every shaped seed fails: Song of Time has no song location the kit can reach. | [Coverage](item-pooling-and-placement.md#setup) |
+| `bridge` | `'open'` | `'medallions'` | The bridge adds nothing to a seed's requirements. | [Ganon's Tower](ganons-tower-logic.md#requirements-per-trial) |
+| `shuffle_song_items` | `'any'` | `'song'` | With `'song'` every shaped seed fails: Song of Time has no song location the kit can reach. | |
 | `shuffle_ocarinas` | on | off | Removes the forced Lost Woods visit for Saria's Ocarina. Both Ocarinas go into the pool; one is always required, so the ruleset must keep it progression. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
-| `shuffle_child_trade` | Weird Egg, Zelda's Letter | none | Adds two checks (Malon's egg, Zelda's Letter) and removes most forced Hyrule Castle visits. The egg gates Zelda's courtyard, Song from Malon and Talon's chickens. Masks stay unshuffled. Idea: remove Zelda's Letter from the pool when the trials need explosives (Bombchus) or Din's Fire, because those open Death Mountain without it. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
-| `shuffle_gerudo_card` | on | off | Gerudo Training Ground opens only once the card is found, wherever it is. Leaving the card out of progression switches the dungeon off for a seed. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
-| Entrance shuffles | all off | off | All measurements assume the vanilla world layout. | [Pads](item-pooling-and-placement.md#pad-sizes) |
+| `shuffle_child_trade` | Weird Egg, Zelda's Letter | none | Adds two checks (Malon's egg, Zelda's Letter) and removes most forced Hyrule Castle visits. The egg gates Zelda's courtyard, Song from Malon and Talon's chickens. Masks stay unshuffled. Idea: remove Zelda's Letter from the pool when the trials need explosives (the Bomb Bag, for Spirit) or Din's Fire, because those open Death Mountain without it. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
+| `shuffle_gerudo_card` | on | off | Gerudo Training Ground opens only once the card is found, wherever it is. The gate to the Wasteland needs it too. Leaving the card out of progression closes four areas for a seed: the Training Ground, Haunted Wasteland, Desert Colossus and Spirit Temple. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
+| Entrance shuffles | all off | off | All measurements assume the vanilla world layout. | |
 | `logic_rules` | `'glitchless'` | `'glitchless'` | Every requirement table uses the glitchless logic. | [Ganon's Tower](ganons-tower-logic.md#requirements-per-trial) |
-| `reachable_locations` | `'all'` | `'all'` | Every progression item left in the pool can be found, including each alternative for a trial. Areas are closed by shaping the pool, not by this setting: areas nobody can reach just get non-progression items. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
-| Logic tricks | all off | all off | Assumed for every requirement table. | [Ganon's Tower](ganons-tower-logic.md#requirements-per-trial) |
+| `reachable_locations` | `'all'` | `'all'` | Every progression item left in the pool can be found. Areas are closed by shaping the pool, not by this setting: areas nobody can reach just get non-progression items. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
+| Logic tricks | all off | all off | Every requirement table is made without tricks. | [Ganon's Tower](ganons-tower-logic.md#requirements-per-trial) |
+| `free_bombchu_drops` | off | on | Spirit needs the Bomb Bag (plus a Bombchu refill, which Bombchu Bowling always gives). With it on, found Bombchus would be enough. | [Ganon's Tower](ganons-tower-logic.md#where-the-requirements-come-from) |
 | `shuffle_silver_rupees` | `'vanilla'` | `'vanilla'` | Collected inside the trials. | [Ganon's Tower](ganons-tower-logic.md#decisions) |
 | `shuffle_ganon_bosskey` | `'vanilla'` | `'dungeon'` | Stays in its tower chest. | [Ganon's Tower](ganons-tower-logic.md#decisions) |
 | `key_rings_choice` | `'all'` | `'off'` | One pickup gives all keys of a dungeon. Includes Thieves' Hideout; the Treasure Chest Game ring has no effect because its keys stay vanilla. One scrub holds all castle keys, for either castle version. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
@@ -42,8 +43,8 @@ Status:
 | `shuffle_bosskeys` | `'keysanity'` | `'dungeon'` | Boss keys can be anywhere, including their own dungeon. Ganon's boss key has its own setting (`shuffle_ganon_bosskey`) and stays in the tower. | |
 | `shuffle_tcgkeys` | `'vanilla'` | `'vanilla'` | Only dungeon and Thieves' Hideout keys are shuffled; the Treasure Chest Game keeps its vanilla behaviour. | |
 | `shopsanity` | on, 1 or 2 special deals per shop | `'off'` | Adds checks without opening new areas, and lets the ruleset preset shop slots. The number of deals, the prices and the preset slots are still open. See [shopsanity](#shopsanity). | [Item pooling](item-pooling-and-placement.md#open-questions) |
-| `shuffle_scrubs` | `'off'` (player-facing) | `'off'` | The ruleset uses the shuffled-scrub ROM behaviour internally (approach 1). Side effect: every scrub sells only once. Idea: instead of junk, the other scrubs could hold Pieces of Heart, Heart Containers or other non-progression items. | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
-| `disabled_locations` | all six Kak Gold Skulltula Rewards | none | Skulltula rewards stay out of logic. Otherwise any item that reaches more Skulltulas moves the rewards into reach and shows up as a false pad. | [Item pooling](item-pooling-and-placement.md#pad-sizes) |
+| `shuffle_scrubs` | `'off'` (player-facing) | `'off'` | The ruleset uses the shuffled-scrub ROM behaviour internally (approach 1). Side effect: every scrub sells only once. The castle scrubs without the keys hold junk. | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
+| `disabled_locations` | all six Kak Gold Skulltula Rewards | none | Skulltula rewards stay out of logic. Otherwise any item that reaches more Skulltulas moves the rewards into reach and shows up as a false pad. | |
 | `trials`, `trials_random` | controlled by the ruleset | `6`, off | The ruleset picks the trials. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
 
 ## Player's choice
@@ -58,10 +59,10 @@ Status:
 | Setting | Default | What depends on it | Source |
 |---|---|---|---|
 | `blue_fire_arrows` | off | On: Blue Fire Arrows replace Ice Arrows and are an alternative to the Bottle for the Water trial (both versions). The tables assume off. | [Ganon's Tower](ganons-tower-logic.md#where-the-requirements-come-from) |
-| `free_bombchu_drops` | on | Off: `has_bombchus` means Bomb Bag + a refill source, so the Bomb Bag becomes required for Spirit, which is less obvious to the player. On: Bomb Bag is never required and works as a pad. | [Ganon's Tower](ganons-tower-logic.md#item-categories), [pads](item-pooling-and-placement.md#pad-sizes) |
-| Scrub prices | n/a | Cheap for the castle scrubs, vanilla elsewhere. Exception: if a wallet is added as a pad item, the ruleset may give the key ring scrub a high price so the wallet gates the keys: 100–200 needs the Adult's Wallet, 201–500 the Giant's Wallet. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
+| Scrub prices | n/a | Cheap for the castle scrubs, vanilla elsewhere. Exception: if a wallet is added as a pad item, the ruleset may give the key ring scrub a high price so the wallet gates the keys: 100–200 needs the Adult's Wallet, 201–500 the Giant's Wallet. Only when an active trial needs the castle keys (Light in vanilla; Water or Light in MQ); in 18 of the 62 selections of the measured 4–8 band no trial does. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
 | `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | Whether wallets lock shop checks. Idea: 99 or less, except where a wallet is a deliberate pad. | [Shopsanity](#shopsanity) |
-| Number of trials | n/a | The 4–8 unlock band effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#limiting-to-a-48-unlock-band) |
+| Trial band | n/a | How many unlocks the chosen trials and variants may require, and with that the number of trials. The measured example, 4–8, effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
+| Final band | n/a | Unlocks of the whole seed, pads included. Slightly higher than the trial band. | [Ganon's Tower](ganons-tower-logic.md#bands) |
 
 ## Assumed in measurements
 
@@ -77,7 +78,6 @@ measurements use all of them. The values below were chosen for the measurements 
 | `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | same | 73% of the deals cost 100 rupees or more and need a wallet. |
 | Trials | all selections of 2–4 trials in the 4–8 unlock band, equal odds per castle version | n/a | |
 | `mq_dungeons_mode` | `'vanilla'` | `'vanilla'` | Player's choice in the ruleset. Ganon's Castle gets its coin flip. |
-| `free_bombchu_drops` | off | on | Spirit then needs the Bomb Bag instead of found Bombchus. |
 | `blue_fire_arrows` | off | off | |
 | Gerudo card, Weird Egg, Zelda's Letter as progression | measured both ways | n/a | |
 | Dungeon and Hideout keys | all progression | n/a | The step that removes keys of inactive dungeons is a draft. |
@@ -90,10 +90,10 @@ Behaviour the ruleset needs that no setting provides:
 | Mechanism | Why no setting does it | Source |
 |---|---|---|
 | Coin flip vanilla / MQ for Ganon's Castle only | `mq_dungeons_mode` can't randomize one dungeon alone. The flip overrides the player's `mq_dungeons_mode` choice for the castle. | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
-| Trial selection, then required item detection | `trials_random` picks a count, not a selection filtered on unlocks. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
-| Key ring locked onto a castle scrub, junk (or other non-progression items) on the other scrubs | `shuffle_scrubs = 'off'` sells vanilla items; any other value shuffles every scrub. `shuffle_smallkeys` covers every dungeon at once, so the castle ring has to be taken out of the pool. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
+| Selection of trials and one variant per trial, then required item detection | `trials_random` picks a count, not a selection filtered on unlocks. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
+| Key ring locked onto a castle scrub, junk on the other scrubs | `shuffle_scrubs = 'off'` sells vanilla items; any other value shuffles every scrub. `shuffle_smallkeys` covers every dungeon at once, so the castle ring has to be taken out of the pool. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
 | Junk locked in skipped trials and the tower | `disabled_locations` still allows progression items as long as the game stays beatable. | [Ganon's Tower](ganons-tower-logic.md#junk-in-the-castle) |
-| Shaped pool: `advancement` switched off for items outside the kit | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#how-the-fill-treats-extra-items) |
+| Shaped pool: only the required items, the padding and the items that stay progression by design are progression; `advancement` is switched off for the rest | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#shaped-pool) |
 | Active dungeons per seed, keys and entry items of the others removed (draft) | Key settings cover every dungeon at once, and `reachable_locations = 'beatable'` only makes unneeded items unobtainable by chance. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
 
 ## Under consideration
@@ -177,7 +177,7 @@ up, a third wallet joins the pool.
   can land in an adult-only shop or Zora's Domain. That can put the parts of the Deku Tree that need
   it (the vanilla Slingshot room, and Queen Gohma in both versions) out of reach for a seed.
 - The trial requirements don't change: bought Blue Fire still needs a Bottle, and bought Bombchus
-  need Bombchus found first (`free_bombchu_drops` on).
+  need the Bomb Bag first (`free_bombchu_drops` off).
 
 The ruleset can preset slots:
 
@@ -228,8 +228,8 @@ to Hyrule Field (`can_leave_forest`, `LogicHelpers.json:48`).
 | `closed_deku` | open | Kokiri Sword + Deku Shield, shown to Mido as child |
 | `closed` | Queen Gohma beaten (in logic) | Kokiri Sword + Deku Shield |
 
-- The Deku Shield is sold in the Kokiri Shop, so the Deku Tree gate is effectively the Kokiri
-  Sword. With `shuffle_kokiri_sword` off the sword is in its vanilla chest and the gate is gone.
+- With vanilla shops the Deku Shield is sold in the Kokiri Shop, so the Deku Tree gate is effectively
+  the Kokiri Sword. With [shopsanity](#shopsanity) the shield can be in any shop, so it gates too. With `shuffle_kokiri_sword` off the sword is in its vanilla chest and the gate is gone.
 - Adult Link can't enter the Deku Tree without dungeon entrance shuffle, whatever the value.
 - `closed` is enforced by the ROM only on the bridge. Lost Woods → Goron City (explosives / Din's
   Fire) and Lost Woods → Zora's River (Silver Scale) work in game, but `can_leave_forest` keeps them
@@ -240,7 +240,7 @@ to Hyrule Field (`can_leave_forest`, `LogicHelpers.json:48`).
   entrance shuffle.
 - Beating Gohma as child in vanilla Deku Tree needs Kokiri Sword, Deku Shield, Slingshot and sticks,
   so `closed` puts the sword and Slingshot inside the forest area.
-- `closed_deku` / `fast` make the Deku Tree a switchable area: keep the Kokiri Sword out of
+- `closed_deku` / `fast` would make the Deku Tree a switchable area: keep the Kokiri Sword out of
   progression and nothing required lands there.
 
 ### Item gates for child areas

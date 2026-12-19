@@ -2,14 +2,29 @@
 
 Part of the [short ruleset design](index.md).
 
-Not designed yet: this document waits for the Young Link and Adult Link quests. It collects the
-measurements that feed into the pooling decisions so far.
+Only partly designed: the details wait for the Young Link and Adult Link quests. This document holds
+the decisions so far, the measurements behind them, and a draft of the ruleset step.
+
+## Shaped pool
+
+Decided: the item pool is shaped. The progression items are:
+
+- the items of the chosen trials and [variants](ganons-tower-logic.md#decisions);
+- the fixed set: Bow, Light Arrows, Ocarina and Song of Time;
+- whatever padding the seed gets.
+
+Dungeon keys and the entry items (Gerudo card, Weird Egg, Zelda's Letter) are still open; see the
+[draft](#ruleset-step-before-the-fill-draft) and the [open questions](#open-questions).
 
 ## Pads
 
-A pad is an extra item added to seeds at the low end of the
-[unlock band](ganons-tower-logic.md#limiting-to-a-48-unlock-band), to bring the seed up to the band
-minimum. Only items that Ganon's Castle never requires are candidates.
+A pad is an extra progression item on top of what the trials require. Pads take a seed from the trial
+band to the slightly higher [final band](ganons-tower-logic.md#bands). They add variance, and are
+probably needed to make the child Link section meaningful.
+
+Which items can be pads is undecided. The preference is to use only items that Ganon's Castle never
+requires, because the player reads a trial item as a requirement. The other candidates are trial items
+this seed doesn't need, including those of unused variants.
 
 ### How the fill treats extra items
 
@@ -46,12 +61,13 @@ Setup:
 - Every trial selection in the [4–8 unlock band](ganons-tower-logic.md#limiting-to-a-48-unlock-band),
   30 vanilla and 32 MQ, with 2 worlds each because shop prices are random: 124 worlds.
 - The settings that are still open use the [values assumed for measurements](configs.md#assumed-in-measurements):
-  2 special deals per shop at default prices, `free_bombchu_drops` and `blue_fire_arrows` off, the
-  other dungeons vanilla.
+  2 special deals per shop at default prices, `blue_fire_arrows` off, the other dungeons vanilla.
 - The castle is locked as designed: key ring on a castle scrub, junk in the skipped trials. Gossip
   stones are not counted. 268 item locations remain on average (262–274).
 - **Kit**: only the items the seed's trials can use (every item in some working set), plus Bow, Light
   Arrows, Ocarina, Song of Time and all dungeon and Hideout keys. The kit differs per seed.
+  This is from before the decision that the ruleset picks one variant per trial, which makes the kit
+  smaller when an active trial has several variants: Forest and Shadow (vanilla), Shadow and Fire (MQ).
 - **Entry items** (Gerudo card, Weird Egg, Zelda's Letter) are measured both ways, because it isn't
   decided whether they are progression.
 
@@ -96,7 +112,8 @@ With the entry items as progression the numbers stay nearly the same, except Epo
 to 38, because crossing the valley then leads to the Training Ground), Zelda's Lullaby (8.5) and Requiem
 (4.9, because the desert is often open already).
 
-**Trial items the seed doesn't need** are pads too, now that the kit is per seed:
+**Trial items the seed doesn't need** would work as pads too, now that the kit is per seed. Whether they
+are allowed is undecided:
 
 | Item | Opens when not in the kit | Not in the kit in |
 |---|---|---|
@@ -112,7 +129,7 @@ ask for them.
 
 Not usable as pads, because they open nothing in a shaped seed: Boomerang (locks 4–5 in a full pool),
 Kokiri Sword, Biggoron Sword, Farore's Wind, Nayru's Love, Ice Arrows, Prelude of Light, Serenade of
-Water, Zora Tunic, Double Magic, Bombchus (with `free_bombchu_drops` off), Ruto's Letter on its own
+Water, Zora Tunic, Double Magic, Bombchus, Ruto's Letter on its own
 (locks 14), and every adult trade item that came up.
 
 Caveats:
@@ -123,7 +140,6 @@ Caveats:
   probe combinations with the logic engine, like the trial requirements.
 - The wallet numbers follow from the prices: at the default distribution 27% of the special deals cost
   under 100 rupees, 51% cost 100–200 and the rest more. At 99 rupees or less wallets open almost nothing.
-- With `free_bombchu_drops` on, the Bomb Bag is never a trial item and is a pad in every seed.
 
 ## World coverage
 
@@ -306,9 +322,10 @@ In the shaped pools the trials decide the rest:
 
 ### Caveats
 
-- Several values are assumptions for settings that are still open (shop deals and prices, number of
-  trials, `free_bombchu_drops`, `blue_fire_arrows`); see
-  [configs](configs.md#assumed-in-measurements).
+- Several values are assumptions for settings that are still open (shop deals and prices, trial band,
+  `blue_fire_arrows`); see [configs](configs.md#assumed-in-measurements).
+- The kit holds every variant of the active trials, where the ruleset will pick one, and no seed has
+  pads. The two pull in opposite directions: a single variant opens less, pads open more.
 - The other dungeons are vanilla. With MQ dungeons, which the player may pick, the dungeon rows change.
 - All keys are progression. The draft step below, which removes the keys of inactive dungeons, isn't
   measured.
@@ -320,7 +337,8 @@ In the shaped pools the trials decide the rest:
 
 ## Ruleset step before the fill (draft)
 
-> **Draft.** A proposal, not decided and not implemented. Order, rules and names may all change.
+> **Draft.** A proposal, not decided and not implemented. Order, rules and names may all change. Only
+> the [shaped pool](#shaped-pool) itself is decided.
 
 Goal: each playthrough uses a small part of the game. The ruleset shapes the item pool before the
 fill, so the fill itself needs no changes.
@@ -331,22 +349,25 @@ fill, so the fill itself needs no changes.
 between the two: rules, entrances and item pool are ready, so the logic engine can be probed. The
 coverage scripts already change the pool at this point.
 
-Some choices have to be made earlier, while the world is built, because the logic rules depend on
-them: the castle coin flip, the active trials and the scrub prices.
+Some things have to happen earlier, while the world is built, because the logic rules depend on them:
+
+- the castle coin flip, the active trials and the scrub prices;
+- the locked castle placements, in `ItemPool.py`: the key ring on its scrub, junk on the other scrubs,
+  and the fill of the skipped trials and the tower. The scrubs have to be done before `set_shop_rules`
+  (see [order](#order-matters)). The fill skips filled locations.
 
 ### Steps
 
-1. Detect the required items from the active trials
+1. Place the shop items (`Buy ...`) while the pool is still full (see [order](#order-matters)).
+2. Detect the required items from the active trials and their variants
    ([how](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items)).
-2. Pick the active dungeons for the seed.
-3. Remove the keys (key ring and boss key) and entry items of the inactive dungeons from the pool.
+3. Pick the padding and the active dungeons for the seed.
+4. Remove the keys (key ring and boss key) and entry items of the inactive dungeons from the pool.
    Replace them with junk one for one, so the pool still matches the number of locations. Keep an
    entry item if the trials or another active area need it.
-4. Switch off `advancement` for the other items the seed shouldn't depend on.
-5. Lock the fixed placements: the castle key ring on its scrub, junk in the skipped trials and on
-   the tower. The fill skips filled locations.
+5. Switch off `advancement` for the other items the seed shouldn't depend on.
 6. Check with the logic engine that the seed is beatable and that there are enough reachable
-   locations for the progression items. If not, go back to step 2.
+   locations for the progression items. If not, go back to step 3.
 
 ### Why remove the keys
 
@@ -372,7 +393,6 @@ Found while building the measurement scripts; the ruleset step has to respect bo
 
 ### Limits and open points
 
-
 - Keys only close a dungeon from its first locked door. Closing all of it also means removing entry
   items, which can close other places too (Iron Boots, for example).
 - Areas that are always open (Kokiri Forest, Kakariko, Market) can't be closed by removing items.
@@ -389,11 +409,15 @@ Found while building the measurement scripts; the ruleset step has to respect bo
 
 ## Open questions
 
-- Full pool shaping, partial shaping with pads, or only steering the fill.
-- Forced pads vs. pads left to chance, and how many pad unlocks a seed may get.
+- Which items can be pads: only items the castle never requires (preferred), or also trial items this
+  seed doesn't need.
+- Whether the items of unused variants (Din's Fire when Fire Arrows were picked, ...) may come in as
+  padding.
+- Forced pads vs. pads left to chance, and how many pad unlocks a seed may get. The second follows from
+  the [trial and final bands](ganons-tower-logic.md#bands), whose values are open.
 - Whether the Gerudo card, Weird Egg and Zelda's Letter are progression in the shaped pool. On, they add
   1.2 visited areas per seed and open the Gerudo side in about half the seeds.
-- Whether the alternatives a seed doesn't use (Din's Fire, Hover Boots, ...) stay in the pool as
+- Whether trial items that are neither required nor padding are removed or stay in the pool as
   non-progression.
 - Coverage targets: how many areas a seed should visit, which dungeons a seed may switch on, and
   whether the fill picks areas before locations.
