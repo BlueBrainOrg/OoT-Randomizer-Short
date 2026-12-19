@@ -11,11 +11,13 @@ trials and beats the game. Players are expected to know how each trial is solved
 | Topic | Decision |
 |---|---|
 | Order of generation | Pick the trials first, then detect the items they require. |
-| Castle version | A coin flip per seed picks vanilla or MQ for Ganon's Castle only. Every other dungeon stays vanilla. |
+| Castle version | A coin flip per seed picks vanilla or MQ for Ganon's Castle only. The other dungeons follow the player's `mq_dungeons_mode`. |
 | Trials with several item sets | Any working combination counts. The player has to recognise they have one. |
 | Lens of Truth | Starting item, so it is never a requirement (it can be bypassed by knowledge anyway). |
+| Stone of Agony | Starting item, for the same reason: hidden grottos can be found by knowledge. |
+| Magic Meter | The first one is a starting item, so Lens of Truth works from the start. Double Magic stays in the pool. |
 | Silver rupees | Vanilla: collected inside the trials, not shuffled. |
-| Small keys | Locked onto the Deku Scrubs in the castle (key ring or individual keys). |
+| Small keys | The castle key ring is locked onto a Deku Scrub in the castle. Every other key ring can be anywhere. |
 | Ganon's boss key | Vanilla chest in the tower, not randomized. |
 | Selected trials | Their locations stay normal checks and can hold any item, including progression. |
 | Skipped trials, other scrubs, tower | Junk is locked in place (details below). |
@@ -42,8 +44,8 @@ through a save flag (`SaveContext.py:1800`); their rooms and locations still exi
 ## Requirements per trial
 
 Every trial ends with shooting the orb with Light Arrows. **Bow, Magic and Light Arrows** are
-therefore needed in every seed, together with adult access and whatever the bridge needs. They are
-left out of the tables below.
+therefore needed in every seed (Magic is a starting item), together with adult access. The bridge
+needs nothing (`bridge = 'open'`). They are left out of the tables below.
 
 Assumptions: adult, Lens of Truth owned, tricks off, `blue_fire_arrows` off, silver rupees vanilla,
 keys bought from the scrubs. `|` separates alternative item sets: any one of them works.
@@ -97,13 +99,13 @@ For reference, if these were not pinned:
 ## Item categories
 
 Which items Ganon's Castle can require, under the assumptions above. "Never required" only means
-never needed inside the castle: these items can still be needed to reach the castle (bridge,
-Light Arrows condition, becoming adult) or to reach the locations holding the required items.
+never needed inside the castle: these items can still be needed to reach the castle (Light
+Arrows condition, becoming adult) or to reach the locations holding the required items.
 
 ### Always required
 
 - Bow
-- Magic Meter
+- Magic Meter (starting item)
 - Light Arrows
 - Ocarina and Song of Time: needed to open the Door of Time (`open_door_of_time = 'sot'`). The
   only trial that uses them, MQ Forest, therefore costs nothing extra.
@@ -127,7 +129,8 @@ Light Arrows condition, becoming adult) or to reach the locations holding the re
 Conditional cases:
 
 - Bomb Bag: required for Spirit (both versions) when `free_bombchu_drops` is off, because
-  `has_bombchus` then means Bomb Bag plus a Bombchu refill source. Never required when it is on.
+  `has_bombchus` then means Bomb Bag plus a Bombchu refill source. Bombchu Bowling in the Market is
+  one that is always open to child Link, so the Bomb Bag is the only item this adds. Never required when it is on.
 - Blue Fire Arrows: an alternative to the Bottle for Water (both versions), only when
   `blue_fire_arrows` is on.
 - The Bottle requirement is `has_bottle`, which also counts Ruto's Letter (`State.py:88-90`).
@@ -141,7 +144,7 @@ Conditional cases:
 - Songs: Zelda's Lullaby (only needed with vanilla keys; MQ's Lullaby chest is off the trial
   route), Epona's Song, Saria's Song, Sun's Song, Song of Storms, and all six warp songs. Song of
   Time also opens the vanilla Shadow trial's front chest, an optional check.
-- Quest items: Stone of Agony, Gerudo Membership Card, Magic Beans, both trading sequences, masks,
+- Quest items: Stone of Agony (starting item), Gerudo Membership Card, Magic Beans, both trading sequences, masks,
   Weird Egg / Chicken, Zelda's Letter, Gold Skulltula Tokens, Heart Pieces and Heart Containers,
   Spiritual Stones and Medallions.
 - Dungeon items: keys, boss keys and silver rupees of every other dungeon; maps and compasses,
@@ -154,8 +157,9 @@ Conditional cases:
 | Vanilla | 2 | Light trial: Invisible Enemies chest, Lullaby chest | Light | 4 |
 | MQ | 3 | Forest trial freestanding, Shadow trial Eye Switch chest, Spirit trial Sun Back Left chest | Water, Light | 5 |
 
-The plan is to use the Ganon's Castle **key ring** (`key_rings` including Ganon's Castle), so one
-scrub holds all the keys for either version. The remaining scrubs hold junk. Scrubs name their item
+The castle uses its **key ring** (`key_rings_choice = 'all'`), so one scrub holds all the keys for
+either version. `shuffle_smallkeys = 'keysanity'` would put this ring in the item pool with the
+others, so the ruleset has to take it out and lock it onto the scrub. The remaining scrubs hold junk. Scrubs name their item
 before the sale, so the player can see the keys.
 
 ### Scrubs without the `shuffle_scrubs` setting (approach 1)
@@ -205,7 +209,8 @@ item as long as the game is beatable without it (`Rules.py:82`, `Fill.py:482`).
 `mq_dungeons_mode` can't randomize Ganon's Castle alone (`specific` is a fixed list; `count` and
 `random` cover every dungeon). The ruleset adds a coin flip for Ganon's Castle where
 `World.dungeon_mq` is set (`World.py:498-555`). It has to happen before the regions load
-(`World.py:637`) and before the trials are picked.
+(`World.py:637`) and before the trials are picked. The player still picks `mq_dungeons_mode` for
+every other dungeon; for Ganon's Castle the flip always overrides that choice.
 
 ## Picking trials and detecting the required items
 
@@ -226,10 +231,16 @@ strings isn't practical: compiled rules are lambdas with settings already substi
 
 ## Variance
 
-Computed from the tables above (scripts kept outside the repo), with `open_door_of_time = 'sot'`:
+Computed from the requirements per trial, with `open_door_of_time = 'sot'`:
 Ocarina and Song of Time are needed in every seed to become adult, so they don't count as trial
 requirements. MQ Forest needs nothing else and is free: "MQ Forest + X" requires the same items as
 "MQ X".
+
+Checked again with the [decided settings](configs.md#decided) by probing the logic engine
+([`variance.py`](tools/README.md)): it finds the same item sets as the tables, so none of the numbers
+below changed. The check ran with `free_bombchu_drops` off, where the **Bomb Bag** takes the place of
+Bombchus, also at 1 pickup; read "Bombchus" that way if the setting stays off. The Goron Tunic has one
+alternative the tables leave out: a wallet and the tunic from a shop.
 
 11 items can be required by the trials: Hookshot/Longshot, Golden Gauntlets, Megaton Hammer, Bottle,
 Bombchus, Mirror Shield, Fire Arrows, Din's Fire, Goron Tunic, Hover Boots.
@@ -258,8 +269,9 @@ Bombchus, Mirror Shield, Fire Arrows, Din's Fire, Goron Tunic, Hover Boots.
 ### Unlocks (2–4 trials)
 
 Unlocks count pickups instead of items: Longshot is 2 (Progressive Hookshot), Golden Gauntlets are
-3 (Progressive Strength Upgrade), everything else is 1. Left out: Bow, Magic and Light Arrows, plus
-Ocarina and Song of Time for the Door of Time. Together they add 5 fixed pickups to every seed.
+3 (Progressive Strength Upgrade), everything else is 1. Left out: Bow and Light Arrows, plus Ocarina
+and Song of Time for the Door of Time. Together they add 4 fixed pickups to every seed. Magic is a
+starting item, so it adds none.
 Same exclusions as above; Bombchus count as one pickup.
 
 Cheapest working set per selection:
@@ -282,7 +294,7 @@ Number of selections per unlock count:
 | 4 trials (30) | | | | | | 5 | 3 | 3 | 9 | 7 | 3 |
 | All (100) | 2 | 3 | 3 | 3 | 15 | 20 | 9 | 15 | 16 | 11 | 3 |
 
-- Overall mean 6.9 unlocks (SD 2.3), about 11.9 with the 5 fixed pickups.
+- Overall mean 6.9 unlocks (SD 2.3), about 10.9 with the 4 fixed pickups.
 - Golden Gauntlets drive most of the spread: Fire and Light both need them, at 3 unlocks. They are
   forced in 18/30 selections at 2 trials and 28/30 at 4. Counting unlocks instead of items adds
   about 1.4 at 2 trials and about 2.3 at 4.
@@ -306,6 +318,7 @@ requirement patterns and 52 different working sets.
 - Cut below 4: 8 selections (6 with 2 trials, 2 with 3). Cut above 8: 30 (19 with 4 trials, 10
   with 3, 1 with 2). The band effectively means 2–3 trials, with some 4-trial seeds (mostly MQ).
 - Within the band: 3 / 15 / 20 / 9 / 15 selections at 4 / 5 / 6 / 7 / 8 unlocks (mean 6.3).
+- With the castle coin flip first and an even pick after it: mean 6.7 for vanilla, 5.9 for MQ.
 - Golden Gauntlets are still forced in 48 of the 62. Hookshot (or Longshot) appears in 59.
 - Din's Fire (32) and Hover Boots (29) only ever appear as alternatives, never forced. Fire Arrows
   appear in 43 but are forced in only 11.

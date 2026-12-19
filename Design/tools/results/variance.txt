@@ -1,0 +1,53 @@
+
+== vanilla
+  Forest: Dins Fire | Fire Arrows    forced with full pool: ['Bow', 'Light Arrows', 'Ocarina', 'Song of Time']
+  Water: Megaton Hammer + Bottle    forced with full pool: ['Bow', 'Light Arrows', 'Megaton Hammer', 'Ocarina', 'Song of Time']
+  Shadow: Megaton Hammer + Fire Arrows | Progressive Hookshotx2 + Megaton Hammer + Hover Boots | Progressive Hookshotx2 + Megaton Hammer + Dins Fire    forced with full pool: ['Bow', 'Light Arrows', 'Megaton Hammer', 'Ocarina', 'Song of Time']
+  Fire: Progressive Hookshotx2 + Progressive Strength Upgradex3 + Goron Tunic    forced with full pool: ['Bow', 'Light Arrows', 'Ocarina', 'Progressive Hookshot', 'Progressive Strength Upgrade', 'Song of Time']
+  Spirit: Progressive Hookshot + Bomb Bag + Mirror Shield    forced with full pool: ['Bomb Bag', 'Bow', 'Light Arrows', 'Mirror Shield', 'Ocarina', 'Progressive Hookshot', 'Song of Time']
+  Light: Progressive Hookshot + Progressive Strength Upgradex3    forced with full pool: ['Bow', 'Light Arrows', 'Ocarina', 'Progressive Hookshot', 'Progressive Strength Upgrade', 'Song of Time']
+
+== mq
+  Forest: free    forced with full pool: ['Bow', 'Light Arrows', 'Ocarina', 'Song of Time']
+  Water: Bottle    forced with full pool: ['Bow', 'Light Arrows', 'Ocarina', 'Song of Time']
+  Shadow: Hover Boots | Progressive Hookshot + Dins Fire | Progressive Hookshot + Fire Arrows    forced with full pool: ['Bow', 'Light Arrows', 'Ocarina', 'Song of Time']
+  Fire: Progressive Strength Upgradex3 + Goron Tunic + Hover Boots | Progressive Hookshotx2 + Progressive Strength Upgradex3 + Goron Tunic    forced with full pool: ['Bow', 'Light Arrows', 'Ocarina', 'Progressive Strength Upgrade', 'Song of Time']
+  Spirit: Megaton Hammer + Bomb Bag + Mirror Shield + Fire Arrows    forced with full pool: ['Bomb Bag', 'Bow', 'Fire Arrows', 'Light Arrows', 'Megaton Hammer', 'Mirror Shield', 'Ocarina', 'Song of Time']
+  Light: Progressive Hookshot + Progressive Strength Upgradex3    forced with full pool: ['Bow', 'Light Arrows', 'Ocarina', 'Progressive Hookshot', 'Progressive Strength Upgrade', 'Song of Time']
+vanilla 1 trials n= 6 items 1-3
+vanilla 2 trials n=15 items 2-5
+vanilla 3 trials n=20 items 3-7
+vanilla 4 trials n=15 items 5-8
+vanilla 5 trials n= 6 items 6-8
+vanilla 6 trials n= 1 items 8-8
+mq      1 trials n= 6 items 0-4
+mq      2 trials n=15 items 1-7
+mq      3 trials n=20 items 2-8
+mq      4 trials n=15 items 4-9
+mq      5 trials n= 6 items 5-9
+mq      6 trials n= 1 items 8-9
+patterns 70 with one working set 34 distinct sets 91 [('Progressive Hookshot', 73), ('Progressive Strength Upgrade', 58), ('Megaton Hammer', 54), ('Bottle', 45), ('Bomb Bag', 40), ('Mirror Shield', 40), ('Goron Tunic', 31), ('Fire Arrows', 30), ('Hover Boots', 26), ('Dins Fire', 26)]
+
+2 vanilla  items 2-5 (3.9) unlocks 2-8 mean 5.5 sd 1.8 GG forced 9/15
+2 mq       items 1-7 (3.5) unlocks 1-9 mean 4.7 sd 2.1 GG forced 9/15
+3 vanilla  items 3-7 (5.3) unlocks 3-10 mean 7.5 sd 1.7 GG forced 16/20
+3 mq       items 2-8 (4.9) unlocks 2-10 mean 6.7 sd 2.0 GG forced 16/20
+4 vanilla  items 5-8 (6.5) unlocks 6-11 mean 9.0 sd 1.3 GG forced 14/15
+4 mq       items 4-8 (6.1) unlocks 6-11 mean 8.3 sd 1.7 GG forced 14/15
+all [(1, 2), (2, 3), (3, 3), (4, 3), (5, 15), (6, 20), (7, 9), (8, 15), (9, 16), (10, 11), (11, 3)] mean 6.94 sd 2.30
+band 62 [(('mq', 2), 11), (('mq', 3), 14), (('mq', 4), 7), (('vanilla', 2), 12), (('vanilla', 3), 14), (('vanilla', 4), 4)] [(4, 3), (5, 15), (6, 20), (7, 9), (8, 15)] mean 6.29
+coin flip, then uniform: {'vanilla': 6.73, 'mq': 5.88} mean 6.3
+patterns 42 sets 52
+  Progressive Hookshot           forced  48  in some set  59
+  Progressive Strength Upgrade   forced  48  in some set  48
+  Megaton Hammer                 forced  32  in some set  32
+  Bottle                         forced  26  in some set  26
+  Bomb Bag                       forced  25  in some set  25
+  Bombchus (10)                  forced   0  in some set   0
+  Mirror Shield                  forced  25  in some set  25
+  Fire Arrows                    forced  11  in some set  43
+  Dins Fire                      forced   0  in some set  32
+  Goron Tunic                    forced  25  in some set  25
+  Hover Boots                    forced   0  in some set  29
+can exceed [('vanilla', ('Shadow', 'Spirit', 'Light')), ('vanilla', ('Forest', 'Shadow', 'Spirit', 'Light'))]
+spread Counter({0: 42, 1: 16, 2: 4})

@@ -37,72 +37,99 @@ that really gated something.
 
 ### Pad sizes
 
-Measured with the logic engine (scripts kept outside the repo).
+Measured with the logic engine and the [decided settings](configs.md#decided)
+([`pads.py`](tools/README.md)). Replaces the first measurement, which used one fixed kit and older
+settings.
 
 Setup:
 
-- Tricks off, `open_door_of_time = 'sot'`, `bridge = 'open'`, Lens of Truth as starting item.
-- `open_forest = 'open'`: not decided yet, see the Young Link quest. A closed forest makes nearly
-  everything depend on Kokiri Sword + Slingshot.
-- All Kak Gold Skulltula Rewards in `disabled_locations`. Otherwise any item that reaches more
-  Skulltulas moves the 50-token reward and shows up as a false pad location.
-- Default shuffles otherwise (no tokensanity, shopsanity or scrub shuffle; vanilla shops are in
-  logic), vanilla dungeons, no entrance shuffle.
-- Gossip stones are not counted: they hold hints, not items. 266 item locations remain.
-- Kit: the trial items (Longshot, Golden Gauntlets, Megaton Hammer, Bottle, Bombchus, Mirror Shield,
-  Fire Arrows, Din's Fire, Goron Tunic, Hover Boots) plus Bow, Magic, Light Arrows, Ocarina and Song
-  of Time. The kit alone reaches 121 of the 266 locations.
+- Every trial selection in the [4–8 unlock band](ganons-tower-logic.md#limiting-to-a-48-unlock-band),
+  30 vanilla and 32 MQ, with 2 worlds each because shop prices are random: 124 worlds.
+- The settings that are still open use the [values assumed for measurements](configs.md#assumed-in-measurements):
+  2 special deals per shop at default prices, `free_bombchu_drops` and `blue_fire_arrows` off, the
+  other dungeons vanilla.
+- The castle is locked as designed: key ring on a castle scrub, junk in the skipped trials. Gossip
+  stones are not counted. 268 item locations remain on average (262–274).
+- **Kit**: only the items the seed's trials can use (every item in some working set), plus Bow, Light
+  Arrows, Ocarina, Song of Time and all dungeon and Hideout keys. The kit differs per seed.
+- **Entry items** (Gerudo card, Weird Egg, Zelda's Letter) are measured both ways, because it isn't
+  decided whether they are progression.
+
+| | Locations the kit reaches |
+|---|---|
+| Entry items not progression | 80 (57–102) |
+| Entry items progression | 102 (63–141) |
+
+The first measurement reached 121 of 266, with all 11 trial items in the kit and vanilla shops.
 
 Columns:
 
-- **Opens in a shaped seed**: locations reachable with kit + pad that the kit alone can't reach.
-  This is what a pad adds when the pool is shaped.
-- **Locks in a full pool**: locations lost when every copy of the item is removed from a full
+- **Opens in a shaped seed**: locations reachable with kit + pad that the kit alone can't reach, as
+  the mean (lowest–highest) over the worlds where the item isn't in the kit. One copy, entry items
+  not progression.
+- **Locks in a full pool**: mean locations lost when every copy of the item is removed from a full
   progression pool. This is the fill's assumed-state view, relevant for pads left to chance in an
   unshaped pool.
 
-| Pad | Opens in a shaped seed | Locks in a full pool | Locations opened |
+| Pad | Opens in a shaped seed | Locks in a full pool | Mostly opens |
 |---|---|---|---|
+| Zelda's Letter | 1 | 2 | Deku Theater Skull Mask |
 | Sun's Song | 1 | 2 | Graveyard Heart Piece Grave Chest |
-| Bomb Bag | 1 | 1 | GC Pot Freestanding PoH |
-| Bolero of Fire | 1 | 1 | DMC Volcano Freestanding PoH |
-| Requiem of Spirit | 1 | 3 | Colossus Freestanding PoH |
-| Slingshot | 2 | 2 | Deku Tree Queen Gohma Heart, LW Target in Woods |
-| Epona's Song | 3 | 4 | GF HBA 1000 Points, GF HBA 1500 Points, Market 10 Big Poes |
-| Progressive Scale (Silver) | 3 | 1 | LH Underwater Item, ZD Chest, ZD Diving Minigame |
-| Stone of Agony | 3 | 6 | HF Deku Scrub Grotto, Kak Redead Grotto Chest, SFM Wolfos Grotto Chest |
-| Nocturne of Shadow | 4 | 19 | Shadow Temple Compass, Early Silver Rupee, Hover Boots and Map Chests |
-| Minuet of Forest | 6 | 0 | |
-| Saria's Song | 7 | 4 | |
-| Song of Storms | 9 | 18 | |
-| Zelda's Lullaby | 11 | 37 | |
+| Bolero of Fire | 1.3 (0–4) | 1 | Fire Temple boss key and Flare Dancer chests, DMC Volcano Freestanding PoH |
+| Nocturne of Shadow | 2.0 (0–14) | 20 | Shadow Temple. Opens nothing in about half the selections |
+| Slingshot | 2.1 (1–4) | 4 | LW Target in Woods, Deku Tree Queen Gohma Heart |
+| Iron Boots | 3.1 (1–6) | 10 | Water Temple Longshot, River and Morpha, HF Tektite Grotto |
+| Epona's Song | 3.2 (0–8) | 4 | Thieves' Hideout, when the kit has no Longshot |
+| Progressive Scale (Silver) | 4.2 (3–7) | 2 | LH Underwater Item, ZD Chest, ZD Diving Minigame |
+| Weird Egg | 5 | 5 | Zelda's Letter, Impa, Malon, Saria, Talon's Chickens |
+| Zelda's Lullaby | 6.4 (2–11) | 37 | |
+| Requiem of Spirit | 9.4 (7–18) | 3 | Spirit Temple, Desert Colossus |
+| Progressive Wallet (first) | 9.5 (4–22) | 9 | special deals of 100–200 rupees |
+| Song of Storms | 11.2 (10–13) | 18 | Bottom of the Well, storm grottos |
+| Minuet of Forest | 13.2 (1–18) | 0 | Forest Temple |
+| Saria's Song | 14.2 (2–19) | 4 | Forest Temple |
+| Gerudo card | 15.8 (0–38) | 25 | Gerudo Training Ground. 0 when the kit can't cross Gerudo Valley |
 
-Both Scales together open 4 in a shaped seed and lock 2 in a full pool.
+More copies: both Scales open 7.5, two or three wallets 11.6.
 
-Not usable as pads, because they open nothing in a shaped seed:
+With the entry items as progression the numbers stay nearly the same, except Epona's Song (13.9, up
+to 38, because crossing the valley then leads to the Training Ground), Zelda's Lullaby (8.5) and Requiem
+(4.9, because the desert is often open already).
 
-- Boomerang (locks 4 in a full pool) and Iron Boots (locks 10). Iron Boots still add nothing with
-  Zelda's Lullaby or the Scale: Water Temple also needs a way past King Zora (Ruto's Letter).
-- Kokiri Sword and Biggoron Sword.
-- Farore's Wind, Nayru's Love and Ice Arrows.
-- Prelude of Light and Serenade of Water.
-- Wallets and Zora Tunic: vanilla shops are in logic, and the Zora Tunic can be bought.
-- The adult trade item in the pool. It is random per seed: one run had the Claim Check (opens
-  Biggoron), others the Prescription or Cojiro (open nothing).
+**Trial items the seed doesn't need** are pads too, now that the kit is per seed:
+
+| Item | Opens when not in the kit | Not in the kit in |
+|---|---|---|
+| Bomb Bag | 16.1 (8–21) | 37 of 62 selections |
+| Megaton Hammer | 10.0 (0–14) | 30 of 62 |
+| Goron Tunic | 8.8 (0–16) | 37 of 62 |
+| Second Hookshot (Longshot) | 8.0 (7–9) | 24 of 62, plus 3 that need no Hookshot at all |
+| Hover Boots, Din's Fire, Fire Arrows | 1 or less | 33, 30 and 19 of 62 |
+| Mirror Shield, Strength upgrades | 0 to 0.1 | 37 and 14 of 62 |
+
+They are the most misleading pads: the player knows them as trial items, but this seed's trials don't
+ask for them.
+
+Not usable as pads, because they open nothing in a shaped seed: Boomerang (locks 4–5 in a full pool),
+Kokiri Sword, Biggoron Sword, Farore's Wind, Nayru's Love, Ice Arrows, Prelude of Light, Serenade of
+Water, Zora Tunic, Double Magic, Bombchus (with `free_bombchu_drops` off), Ruto's Letter on its own
+(locks 14), and every adult trade item that came up.
 
 Caveats:
 
 - The numbers depend on the kit. Once the Young Link quest adds its items to the pool, some pads
-  open more (for example Iron Boots once a way into Zora's Domain is progression).
+  open more.
 - Pads combine: two pads together can open more than the sum of each alone. The generator should
   probe combinations with the logic engine, like the trial requirements.
-- Bomb Bag is only a free choice with `free_bombchu_drops` on. With it off, Spirit already needs it.
+- The wallet numbers follow from the prices: at the default distribution 27% of the special deals cost
+  under 100 rupees, 51% cost 100–200 and the rest more. At 99 rupees or less wallets open almost nothing.
+- With `free_bombchu_drops` on, the Bomb Bag is never a trial item and is a pad in every seed.
 
 ## World coverage
 
 How much of the world a run makes the player visit, and which areas are over- or
-under-represented. Measured with the real fill; scripts and raw results are in
-[`tools/`](tools/README.md).
+under-represented. Measured with the real fill and the [decided settings](configs.md#decided);
+scripts and raw results are in [`tools/`](tools/README.md).
 
 ### Unit: hint areas
 
@@ -122,125 +149,156 @@ is entered from. `RegionType` can't be used: every region is `Overworld`.
 
 ### Setup
 
-- The pad-measurement setup above, plus 2–3 random vanilla trials (no MQ coin flip).
-- `shuffle_song_items = 'any'`. With the default `'song'` every shaped seed fails: Song of Time has
-  no song location the kit can reach.
-- Defaults otherwise: Ocarinas and the child trade item are not shuffled, `gerudo_fortress` is
-  `normal`, keys stay in their own dungeon.
-- **Shaped**: only the kit, bottles (and Ruto's Letter), Bombchus and dungeon keys / silver rupees
-  are progression; every other item has `advancement` switched off before fill. **Full**: the
-  normal pool, for comparison. 1000 seeds each.
-- An area is **visited** when the culled playthrough needs an item there. Areas only passed through
-  (Temple of Time for the Door of Time, Castle Grounds) don't count.
+- The pad-measurement setup above. Each seed flips a coin for the castle version, then picks evenly
+  among that version's selections in the 4–8 unlock band.
+- Three pools, 501 seeds each, with the same castle and trials per seed number:
+  - **Shaped, entry items off**: only the kit and the keys are progression. The Gerudo card, Weird
+    Egg and Zelda's Letter are in the pool, but never required.
+  - **Shaped, entry items on**: those three are progression too.
+  - **Full**: the normal pool, for comparison.
+- No seed needed a second fill attempt.
+- An area is **visited** when the culled playthrough needs an item there, keys, silver rupees and shop
+  stock included. Areas only passed through (Temple of Time for the Door of Time, Castle Grounds)
+  don't count.
 - An area is **accessible** in a seed when one of its regions can be reached with only the
-  playthrough's items (400 seeds each).
+  playthrough's items.
+- With 501 seeds a percentage is off by at most about 4–5 points (95%).
 
 ### Results
 
-| | Areas visited per seed | Areas accessible per seed |
-|---|---|---|
-| Shaped | 11.9 (6–19) | 26.8 |
-| Full | 17.7 (8–29) | 32.6 |
-
-| Area | Shuffled locations | Reachable with the kit | Visited, shaped | Visited, full |
+| | Areas visited per seed | Areas accessible per seed | Items needed per seed | First run: visited / accessible |
 |---|---|---|---|---|
-| Lost Woods | 8 | 5 | 100% | 100% |
-| Inside Ganon's Castle | 16 | 15 | 100% (77% without keys and silver rupees) | 100% |
-| Kokiri Forest | 6 | 5 | 84% | 86% |
-| Kakariko Village | 10 | 8 | 75% | 79% |
-| Market | 6 | 5 | 72% | 80% |
-| Graveyard | 8 | 5 | 62% | 71% |
-| Hyrule Castle | 2 | 1 | 61% | 71% |
-| Deku Tree | 7 | 6 | 58% | 66% |
-| Thieves' Hideout | 0 | 0 | 56% (keys and card only) | 73% |
-| Goron City | 7 | 5 | 56% | 74% |
-| Zora's River | 5 | 3 | 54% | 72% |
-| Gerudo Training Ground | 22 | 16 | 49% (2.8 items per seed) | 65% |
-| Lon Lon Ranch | 3 | 3 | 49% | 48% |
-| Gerudo Valley | 3 | 3 | 46% | 44% |
-| Dodongo's Cavern | 7 | 7 | 45% | 55% |
-| Hyrule Field | 6 | 3 | 43% | 61% |
-| Lake Hylia | 6 | 4 | 43% | 56% |
-| Death Mountain Crater | 5 | 3 | 33% | 49% |
-| Death Mountain Trail | 5 | 2 | 30% | 49% |
-| Fire Temple | 15 | 3 | 23% | 30% |
-| Sacred Forest Meadow | 3 | 1 | 16% | 35% |
-| Spirit Temple | 20 | 1 | 12% (silver rupees) | 59% |
-| Gerudo Fortress, Desert Colossus | 3 | 1 | 8% | 22–28% |
-| Haunted Wasteland, Temple of Time | 1–2 | 0–1 | 4–5% | 7–18% |
-| Zora's Domain, Zora's Fountain, Jabu, Ice Cavern, Water Temple, Bottom of the Well, Forest Temple, Shadow Temple, Outside Ganon's Castle | 1–18 | 0 | 0% | 4–55% |
+| Shaped, entry items off | 9.0 (5–14) | 24.8 (24–26) | 10.7 | 11.9 / 26.8 |
+| Shaped, entry items on | 10.2 (6–15) | 26.9 (24–30) | 12.1 | |
+| Full | 18.1 (7–30) | 33.8 (25–38) | 23.3 | 17.7 / 32.6 |
+
+"Items needed" leaves out keys, silver rupees, shop stock and drops. The castle version hardly matters:
+9.2 areas with the vanilla castle and 8.8 with MQ (entry items off).
+
+"Off" and "on" are the shaped pools. Locations are averages, because the open castle locations depend
+on the trials.
+
+| Area | Shuffled locations | Reachable with the kit, off / on | Visited, off | Visited, on | Visited, full |
+|---|---|---|---|---|---|
+| Inside Ganon's Castle | 7 | 6 / 6 | 100% (35% for a shuffled item) | 100% (32%) | 100% (37%) |
+| Market | 12 | 6 / 6 | 89% | 89% | 97% |
+| Kakariko Village | 14 | 11 / 11 | 84% | 83% | 91% |
+| Kokiri Forest | 8 | 6 / 6 | 84% | 84% | 88% |
+| Deku Tree | 7 | 6 / 6 | 56% | 58% | 68% |
+| Graveyard | 8 | 5 / 5 | 56% | 58% | 70% |
+| Lost Woods | 9 | 4 / 5 | 53% | 59% | 76% |
+| Goron City | 9 | 5 / 5 | 49% | 53% | 79% |
+| Gerudo Valley | 3 | 2 / 2 | 42% | 39% | 39% |
+| Lake Hylia | 6 | 4 / 4 | 38% | 39% | 55% |
+| Hyrule Field | 7 | 3 / 3 | 37% | 34% | 65% |
+| Dodongo's Cavern | 7 | 5 / 5 | 35% | 37% | 60% |
+| Zora's River | 5 | 3 / 3 | 34% | 36% | 67% |
+| Death Mountain Crater | 5 | 3 / 3 | 26% | 25% | 46% |
+| Lon Lon Ranch | 3 | 1 / 3 | 22% | 38% | 38% |
+| Death Mountain Trail | 5 | 2 / 2 | 21% | 23% | 46% |
+| Thieves' Hideout | 5 | 3 / 3 | 20% | 19% | 34% |
+| Hyrule Castle | 4 | 1 / 3 | 20% | 41% | 45% |
+| Fire Temple | 15 | 4 / 4 | 19% | 17% | 60% |
+| Sacred Forest Meadow | 3 | 0.4 / 1.4 | 8% | 17% | 31% |
+| Gerudo Fortress | 3 | 0.6 / 0.6 | 3% | 5% | 19% |
+| Temple of Time | 2 | 0.1 / 0.1 | 2% | 2% | 17% |
+| Gerudo Training Ground | 22 | 0 / 11 | 0% | 42% (0.6 items per seed) | 73% (1.1) |
+| Spirit Temple | 20 | 0 / 4 | 0% | 17% | 70% |
+| Desert Colossus | 3 | 0 / 0.6 | 0% | 3% | 27% |
+| Haunted Wasteland | 1 | 0 / 0.4 | 0% | 2% | 7% |
+| Zora's Domain | 5 | 0 | 0% | 0% | 65% |
+| Forest Temple | 14 | 0 | 0% | 0% | 62% |
+| Bottom of the Well | 14 | 0 | 0% | 0% | 61% |
+| Shadow Temple | 18 | 0 | 0% | 0% | 51% |
+| Water Temple | 11 | 0 | 0% | 0% | 42% |
+| Ice Cavern | 5 | 0 | 0% | 0% | 21% |
+| Jabu Jabu's Belly | 4 | 0 | 0% | 0% | 19% |
+| Zora's Fountain | 3 | 0 | 0% | 0% | 17% |
+| Outside Ganon's Castle | 1 | 0 | 0% | 0% | 3% |
 
 ### Never accessible with the shaped pool
 
-Eight areas have no reachable region for child or adult even with the whole kit, so no trial
-selection opens them: 54 regions and 75 shuffled locations.
+Eight areas have no reachable region for child or adult with the whole kit, whatever the trials and
+the entry items: 74 shuffled locations.
 
 | Area | Visited, full | Opened by |
 |---|---|---|
-| Bottom of the Well | 55% | Song of Storms |
-| Forest Temple | 47% | Saria's Song (adult past Mido to Sacred Forest Meadow) |
-| Zora's Domain | 42% | Zelda's Lullaby (child also: Silver Scale, see below) |
-| Shadow Temple | 42% | Nocturne of Shadow |
-| Jabu Jabu's Belly | 20% | Zora's Domain access, Ruto's Letter, a fish; Slingshot or Boomerang past the first room |
-| Ice Cavern | 20% | Zelda's Lullaby |
-| Zora's Fountain | 19% | Zora's Domain access, Ruto's Letter |
-| Water Temple | 16% | Iron Boots or Longshot + Golden Scale; Zelda's Lullaby inside |
+| Zora's Domain | 65% | Zelda's Lullaby (child also: Silver Scale, see below) |
+| Forest Temple | 62% | Saria's Song or Minuet of Forest, in nearly every selection |
+| Bottom of the Well | 61% | Song of Storms |
+| Shadow Temple | 51% | Nocturne of Shadow, only when the kit has Din's Fire (32 of 62 selections) |
+| Water Temple | 42% | a way past King Zora, plus Iron Boots or Longshot + Golden Scale; Zelda's Lullaby inside |
+| Ice Cavern | 21% | Zelda's Lullaby + Ruto's Letter, with explosives for the child to deliver it |
+| Jabu Jabu's Belly | 19% | Zora's Domain access, Ruto's Letter, a fish; Slingshot or Boomerang past the first room |
+| Zora's Fountain | 17% | Zora's Domain access, Ruto's Letter |
 
-Spirit Temple is nearly closed too: 3 of its 15 regions, 1 location, adult only.
+With the entry items off, four more are closed in every seed: Gerudo Training Ground, Haunted Wasteland,
+Desert Colossus and Spirit Temple. That makes 12 areas and 120 locations. The **Gerudo card** alone
+decides this: the gate to the Wasteland needs it as well, so it switches four areas, not one.
 
-Zora branch with the Silver Scale instead of the Lullaby: `Lake Hylia → Zoras Domain` is
-`is_child and can_dive`, so the Scale opens Zora's Domain, the Fountain (with Ruto's Letter) and
-the first room of Jabu, for child only. Adult Link can only enter behind the waterfall with Zelda's
-Lullaby (or tricks), and Ice Cavern is adult only.
+Zora branch: Ruto's Letter isn't a trial item, so it is no longer part of the kit. `Lake Hylia → Zoras
+Domain` is `is_child and can_dive`, so the Silver Scale opens the branch for child only. Zelda's Lullaby
+opens the Domain for adult in every selection, but for child only with explosives (the way up Zora's
+River), and it is the child who delivers the letter.
 
-| Added to the kit | Zora's Domain | Zora's Fountain | Ice Cavern | Locations opened |
-|---|---|---|---|---|
-| Silver Scale | child | child | no | 4 |
-| Zelda's Lullaby | child + adult | child + adult | yes | 18, including areas outside the branch |
+| Added to the kit | Zora's Domain | Zora's Fountain, Jabu | Ice Cavern |
+|---|---|---|---|
+| Silver Scale | child | no | no |
+| Silver Scale + Ruto's Letter | child | child | no |
+| Zelda's Lullaby | adult; child in the 25 selections with Spirit | no | no |
+| Zelda's Lullaby + Ruto's Letter | same | in those 25: Fountain both ages, Jabu child | in those 25 |
 
 ### Areas that switch per seed
 
-Overworld areas are accessible in every seed of both pools. Dungeons and the Gerudo side switch:
-whether a seed contains them depends on whether their entry item is among the required items.
+Overworld areas are accessible in every seed of all pools, except Zora's Domain and Fountain and the
+desert. These switch, as a share of the seeds in which they are accessible:
 
-| Area | Visited, full | Not accessible, full | Visited, shaped | Not accessible, shaped |
-|---|---|---|---|---|
-| Spirit Temple | 62% | 41% | 11% | 94% |
-| Bottom of the Well | 57% | 33% | 0% | 100% |
-| Forest Temple | 46% | 39% | 1% | 99% |
-| Shadow Temple | 42% | 58% | 0% | 100% |
-| Fire Temple | 26% | 40% | 20% | 48% |
-| Desert Colossus | 26% | 41% | 8% | 94% |
-| Zora's Fountain | 24% | 47% | 0% | 97% |
-| Ice Cavern | 21% | 48% | 0% | 99% |
-| Jabu Jabu's Belly | 20% | 80% | 0% | 100% |
-| Water Temple | 18% | 65% | 0% | 100% |
-| Gerudo Training Ground | 65% | 27% | 52% | 41% |
-| Thieves' Hideout | 73% | 8% | 59% | 15% |
-| Haunted Wasteland | 7% | 9% | 5% | 36% |
+| Area | Shaped, entry items off | Shaped, entry items on | Full |
+|---|---|---|---|
+| Thieves' Hideout | 44% | 55% | 91% |
+| Fire Temple | 41% | 41% | 78% |
+| Gerudo Training Ground | 0% | 48% | 80% |
+| Spirit Temple, Desert Colossus | 0% | 48% | 90% |
+| Haunted Wasteland | 0% | 48% | 93% |
+| Zora's Domain | 0% | 0% | 95% |
+| Forest Temple | 0% | 0% | 72% |
+| Bottom of the Well | 0% | 0% | 69% |
+| Water Temple | 0% | 0% | 54% |
+| Shadow Temple, Zora's Fountain | 0% | 0% | 51% |
+| Ice Cavern | 0% | 0% | 49% |
+| Jabu Jabu's Belly | 0% | 0% | 19% |
 
-The shaped pool only switches Gerudo Training Ground, Thieves' Hideout and Fire Temple. The big
-dungeons that make full-pool seeds vary don't take part.
+In the shaped pools the trials decide the rest:
+
+- **Fire Temple** is open to the kit only with the Goron Tunic, so only with the Fire trial (25 of 62
+  selections).
+- **The Gerudo side** is open only when the kit has the Longshot to cross the valley (35 of 62). Epona's
+  Song opens it in the other 27.
 
 ### Why areas are over- or under-represented
 
-- **Unreachable with the kit**: the eight areas above, and Spirit, Colossus and Fortress with one
-  reachable location each.
-- **Vanilla-locked items force visits.** Lost Woods is 100% because Saria's Ocarina isn't
-  shuffled. Hyrule Castle is 61% mostly for the Weird Egg. The Zora's River bean seller and a shop
-  Deku Stick also show up in playthroughs.
-- **The child phase.** Ocarina and Song of Time must be found as child, so child-reachable areas
-  get an extra share: Kokiri Forest, Kakariko, Market, Graveyard and Deku Tree sit at 58–84%.
-- **Location count.** Gerudo Training Ground has 16 reachable locations and draws 2.8 items per
-  seed. The Thieves' Hideout visits are only for the keys and the Gerudo card GTG needs.
+- **Unreachable with the kit**: the areas above.
+- **The decided shuffles removed the forced visits.** Lost Woods went from 100% to 53–59%, Hyrule
+  Castle from 61% to 20–41%, and Thieves' Hideout from 56% to about 20%.
+- **The child phase.** Ocarina and Song of Time must be found as child, so child-reachable areas keep
+  an extra share: Market, Kakariko and Kokiri Forest sit at 83–89% in both shaped pools.
+- **Shopsanity adds to those same areas.** Market went from 72% to 89%. For about 15 points of that
+  the playthrough only needs shop stock or Treasure Chest Game keys there. Spirit seeds need a
+  Bombchu source (`free_bombchu_drops` off), which is often a shop.
+- **Keys anywhere hardly force visits in a shaped pool.** The Fire Temple ring is needed in 16–18% of
+  the seeds and the Training Ground ring in 21% (entry items on). In the full pool the Spirit, Fire,
+  Forest and Shadow rings are each needed in 40–59%, which pushes the big dungeons up: Fire Temple
+  went from 30% to 60% and Water Temple from 16% to 42%.
+- **Gerudo Training Ground no longer dominates**: 0.6 items per seed instead of 2.8.
 
 ### Ways to balance
 
 - **Pads that open areas.** Zelda's Lullaby, Song of Storms, Saria's Song and Nocturne each open
   whole areas. Forcing one in makes a dungeon accessible; gating a required item behind it makes the
   visit certain. Coverage is a second criterion for pads, next to unlock count.
-- **Settings that remove forced visits**: shuffle the Ocarinas, shuffle the child trade item,
-  `gerudo_fortress = 'fast'` or `'open'`.
+- **Settings that remove forced visits**: shuffling the Ocarinas, the Gerudo card, the
+  Weird Egg and Zelda's Letter is [decided](configs.md#decided). `gerudo_fortress` stays `'normal'`
+  for its extra checks.
 - **Area-first fill**: pick an area, then a location in it. This flattens GTG against areas with
   one location and can cap items per area.
 - **A coverage budget for the child phase**, decided in the Young Link quest instead of left to
@@ -248,21 +306,99 @@ dungeons that make full-pool seeds vary don't take part.
 
 ### Caveats
 
-- Spirit Temple and Desert Colossus show as visited but not accessible in about 6% of seeds, a
-  probe edge case; those two rows are slightly off.
-- `create_playthrough` copies the worlds, which restores `advancement` on the copies. A few shaped
-  playthroughs therefore keep a non-kit item such as Zelda's Lullaby, which is where the shaped
-  1–6% accessibility of the Zora branch and the Forest Temple comes from.
-- Vanilla castle only, 2–3 trials, default Ocarina / trade / fortress settings.
+- Several values are assumptions for settings that are still open (shop deals and prices, number of
+  trials, `free_bombchu_drops`, `blue_fire_arrows`); see
+  [configs](configs.md#assumed-in-measurements).
+- The other dungeons are vanilla. With MQ dungeons, which the player may pick, the dungeon rows change.
+- All keys are progression. The draft step below, which removes the keys of inactive dungeons, isn't
+  measured.
+- Spare copies of a kit item (Bow, Bomb Bag, bottles, the second Ocarina) stay progression; only the
+  Hookshot and Strength upgrades are limited to the number the trials need.
+- The first run is not comparable one to one: it also had a vanilla castle only, 2–3 trials without
+  the band, and all 11 trial items in the kit. Two errors in it are fixed: playthroughs could use
+  items that were switched off, and the accessibility probe missed some areas.
+
+## Ruleset step before the fill (draft)
+
+> **Draft.** A proposal, not decided and not implemented. Order, rules and names may all change.
+
+Goal: each playthrough uses a small part of the game. The ruleset shapes the item pool before the
+fill, so the fill itself needs no changes.
+
+### Where it runs
+
+`generate()` (`Main.py:129`) calls `build_world_graphs`, then `place_items`. The ruleset step goes
+between the two: rules, entrances and item pool are ready, so the logic engine can be probed. The
+coverage scripts already change the pool at this point.
+
+Some choices have to be made earlier, while the world is built, because the logic rules depend on
+them: the castle coin flip, the active trials and the scrub prices.
+
+### Steps
+
+1. Detect the required items from the active trials
+   ([how](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items)).
+2. Pick the active dungeons for the seed.
+3. Remove the keys (key ring and boss key) and entry items of the inactive dungeons from the pool.
+   Replace them with junk one for one, so the pool still matches the number of locations. Keep an
+   entry item if the trials or another active area need it.
+4. Switch off `advancement` for the other items the seed shouldn't depend on.
+5. Lock the fixed placements: the castle key ring on its scrub, junk in the skipped trials and on
+   the tower. The fill skips filled locations.
+6. Check with the logic engine that the seed is beatable and that there are enough reachable
+   locations for the progression items. If not, go back to step 2.
+
+### Why remove the keys
+
+| Keys of an inactive dungeon are | Can they gate a required item? | Can the player find them? |
+|---|---|---|
+| Progression | Yes | Always (`reachable_locations = 'all'`) |
+| In the pool, not progression | No | By luck |
+| Removed, replaced by junk | No | Never |
+
+Removing them leaves fewer places to search, and makes finding a key informative: that dungeon is
+active this seed.
+
+### Order matters
+
+Found while building the measurement scripts; the ruleset step has to respect both:
+
+- **Place the shop items before shaping the pool.** With shopsanity the `Buy ...` items are shuffled over
+  all 8 shops, and the fill only uses slots it can reach. Zora's Domain is closed with the shaped kit,
+  so its slots have to be filled while the pool is still full.
+- **Replace the scrub items before `set_shop_rules`** (`Main.py`). It adds a bottle requirement to
+  every scrub that still sells a potion, and a key ring placed there later inherits it. The castle keys
+  would then need a Bottle.
+
+### Limits and open points
+
+
+- Keys only close a dungeon from its first locked door. Closing all of it also means removing entry
+  items, which can close other places too (Iron Boots, for example).
+- Areas that are always open (Kokiri Forest, Kakariko, Market) can't be closed by removing items.
+  Option: also pick active areas and place required items only there.
+- The player can't tell "removed" from "not found yet". Showing the active dungeons, by a hint or a
+  list, would solve that. How is open.
+- How many dungeons are active, and how they are picked.
+- Choosing trials by unlock count needs probing, but the trials are set while the world is built.
+  Either probe each trial earlier or rebuild the world after choosing.
+- A failed fill rebuilds everything (up to 10 attempts), so the step runs again and may pick other
+  dungeons.
+- `generate_itempool` saves a copy of the pool for plando (`ItemPool.py:454`); the step has to update
+  it.
 
 ## Open questions
 
 - Full pool shaping, partial shaping with pads, or only steering the fill.
 - Forced pads vs. pads left to chance, and how many pad unlocks a seed may get.
+- Whether the Gerudo card, Weird Egg and Zelda's Letter are progression in the shaped pool. On, they add
+  1.2 visited areas per seed and open the Gerudo side in about half the seeds.
 - Whether the alternatives a seed doesn't use (Din's Fire, Hover Boots, ...) stay in the pool as
   non-progression.
-- Whether the ruleset pins the Kak Gold Skulltula Rewards in `disabled_locations` or locks junk
-  onto them.
 - Coverage targets: how many areas a seed should visit, which dungeons a seed may switch on, and
   whether the fill picks areas before locations.
-- Whether Ocarinas, the child trade item and the fortress are changed to remove forced visits.
+- Whether Zelda's Letter is removed from the pool when the trials need explosives or Din's Fire,
+  which open Death Mountain for child Link without it.
+- [Shopsanity](configs.md#shopsanity) is decided, its details aren't: 1 or 2 special deals per shop
+  (the same for every shop or not), the prices and whether wallets are pads, and which slots the
+  ruleset presets and with what.

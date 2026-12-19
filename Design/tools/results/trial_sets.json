@@ -1,0 +1,103 @@
+{
+ "vanilla": {
+  "Forest": [
+   {
+    "Dins Fire": 1
+   },
+   {
+    "Fire Arrows": 1
+   }
+  ],
+  "Water": [
+   {
+    "Megaton Hammer": 1,
+    "Bottle": 1
+   }
+  ],
+  "Shadow": [
+   {
+    "Megaton Hammer": 1,
+    "Fire Arrows": 1
+   },
+   {
+    "Progressive Hookshot": 2,
+    "Megaton Hammer": 1,
+    "Hover Boots": 1
+   },
+   {
+    "Progressive Hookshot": 2,
+    "Megaton Hammer": 1,
+    "Dins Fire": 1
+   }
+  ],
+  "Fire": [
+   {
+    "Progressive Hookshot": 2,
+    "Progressive Strength Upgrade": 3,
+    "Goron Tunic": 1
+   }
+  ],
+  "Spirit": [
+   {
+    "Progressive Hookshot": 1,
+    "Bomb Bag": 1,
+    "Mirror Shield": 1
+   }
+  ],
+  "Light": [
+   {
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 3
+   }
+  ]
+ },
+ "mq": {
+  "Forest": [
+   {}
+  ],
+  "Water": [
+   {
+    "Bottle": 1
+   }
+  ],
+  "Shadow": [
+   {
+    "Hover Boots": 1
+   },
+   {
+    "Progressive Hookshot": 1,
+    "Dins Fire": 1
+   },
+   {
+    "Progressive Hookshot": 1,
+    "Fire Arrows": 1
+   }
+  ],
+  "Fire": [
+   {
+    "Progressive Strength Upgrade": 3,
+    "Goron Tunic": 1,
+    "Hover Boots": 1
+   },
+   {
+    "Progressive Hookshot": 2,
+    "Progressive Strength Upgrade": 3,
+    "Goron Tunic": 1
+   }
+  ],
+  "Spirit": [
+   {
+    "Megaton Hammer": 1,
+    "Bomb Bag": 1,
+    "Mirror Shield": 1,
+    "Fire Arrows": 1
+   }
+  ],
+  "Light": [
+   {
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 3
+   }
+  ]
+ }
+}

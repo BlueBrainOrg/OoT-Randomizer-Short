@@ -1,13 +1,37 @@
 # Design measurement scripts
 
-One-off scripts used for the measurements in the
-[world coverage](../item-pooling-and-placement.md#world-coverage) section. They were copied here
-unchanged from a scratch folder, so they are exploratory code, not maintained tools.
+Scripts for the measurements in the [variance](../ganons-tower-logic.md#variance),
+[pad](../item-pooling-and-placement.md#pad-sizes) and
+[world coverage](../item-pooling-and-placement.md#world-coverage) sections. Exploratory code, not
+maintained tools. Run them from the repository root with
+`.venv\Scripts\python.exe Design/tools/<script>.py`.
 
-Run them from the repository root with `.venv\Scripts\python.exe Design/tools/<script>.py`. The
-helper scripts load `coverage.py` from this folder for its settings and item lists.
+## Current scripts
 
-## Scripts
+They use the settings in [configs](../configs.md), including the values
+[assumed for measurements](../configs.md#assumed-in-measurements).
+
+| Script | Used for |
+|---|---|
+| `ruleset.py` | Shared setup, imported by the others: settings, castle coin flip, trial selection, locked castle items, shop placement, pool shaping. Change settings here. |
+| `variance.py` | Probes each trial for its minimal item sets and prints the variance tables. Writes `trial_sets.json`, so run it first. About 10 seconds. |
+| `pads.py` | `pads.py <vanilla\|mq> <out.json> [worlds_per_selection]`: what each extra item opens and locks, for every selection in the band. |
+| `simulate.py` | `simulate.py <shaped-none\|shaped-all\|full> <n_seeds> <out.json> [start]`: coverage simulation with the real fill. `none` / `all`: entry items off / on. Under a second per seed; run chunks with different `start` values side by side. |
+| `collect.py` | `collect.py <dir>`: merges `pads_<version>.json` and `<mode>_<chunk>.json` files into `results/` and reports failed or inconsistent seeds. |
+| `report.py` | Prints the pad and coverage tables from `results/`. |
+| `areas.py` | Areas the whole kit can't enter, and which areas single items open. Also the shop price shares. |
+
+| Result | Contents |
+|---|---|
+| `trial_sets.json`, `variance.txt` | Minimal item sets per trial, and the output of `variance.py`. |
+| `pads_decided.json` | 124 worlds: 62 selections, 2 each. |
+| `coverage_decided.json` | 501 seeds per pool (seeds 0–500): trials, playthrough locations, accessible areas. |
+
+## First run (2026-12-18)
+
+Made before most settings were decided and kept for reference. The documents only use these numbers
+as a comparison, except for the grouping-level counts from `groups.py`. The helper scripts load `coverage.py` from this folder for its settings
+and item lists.
 
 | Script | Used for |
 |---|---|
@@ -19,7 +43,7 @@ helper scripts load `coverage.py` from this folder for its settings and item lis
 | `scale.py` | What the Silver / Golden Scale, Zelda's Lullaby and Iron Boots add to the kit, per area (Zora branch question). |
 | `dbg.py` | Debugging the accessibility probe (it missed event items such as `Time Travel` at first). Not needed for any result. |
 
-## Results (`results/`)
+### Results (`results/`)
 
 | File | Contents |
 |---|---|
