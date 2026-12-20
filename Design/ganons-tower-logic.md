@@ -13,6 +13,7 @@ trials and beats the game. Players are expected to know how each trial is solved
 | Order of generation | Pick the trials and one variant per trial first, then detect the items they require. |
 | Castle version | A coin flip per seed picks vanilla or MQ for Ganon's Castle only. The other dungeons follow the player's `mq_dungeons_mode`. |
 | Trials with several item sets | Each alternative item set is a **variant**, and the ruleset picks one variant per trial. Only the items of the chosen variant are placed as required items. An unused variant counts as a different trial; whether its items can come in as padding is undecided. In game any working combination still clears the trial. The castle doesn't show which variant was picked: the player has to recognise that they have the items. |
+| Light trial | Banned: never selected, in either castle version, so it is always a skipped trial. Light needs Golden Gauntlets + Hookshot in both versions and fits into many selections, which made the Gauntlets required in 74% of the seeds. Without it they are required in 42%, and every trial item's chance of being required moves closer to 50%. The cost is fewer selections (29 instead of 65 in the 4–8 band). See [banning a trial](ganons-tower-logic-measurements.md#banning-a-trial). |
 | Trial band filter | A selection of trials is allowed when any of its variant picks falls in the [trial band](#bands), not only its cheapest; only in-band picks are chosen, and a pick contains no item the active trials can do without. |
 | Lens of Truth | Starting item, so it is never a requirement (it can be bypassed by knowledge anyway). |
 | Stone of Agony | Starting item, for the same reason: hidden grottos can be found by knowledge. |
@@ -61,7 +62,7 @@ picks one.
 | Shadow | Megaton Hammer + (Fire Arrows \| Longshot + Hover Boots \| Longshot + Din's Fire) |
 | Fire | Goron Tunic + Golden Gauntlets + Longshot |
 | Spirit | Hookshot + Bomb Bag + Mirror Shield |
-| Light | Golden Gauntlets + Hookshot |
+| Light | Golden Gauntlets + Hookshot (banned, never selected) |
 
 ### Master Quest
 
@@ -72,7 +73,7 @@ picks one.
 | Shadow | Hover Boots \| Hookshot + (Din's Fire \| Fire Arrows) |
 | Fire | Goron Tunic + Golden Gauntlets + (Longshot \| Hover Boots) |
 | Spirit | Megaton Hammer + Bomb Bag + Fire Arrows + Mirror Shield |
-| Light | Golden Gauntlets + Hookshot |
+| Light | Golden Gauntlets + Hookshot (banned, never selected) |
 
 ### Where the requirements come from
 
@@ -101,7 +102,8 @@ For reference, if these were not pinned:
 
 ## Item categories
 
-Which items Ganon's Castle can require, under the assumptions above. "Never required" only means
+Which items Ganon's Castle can require, under the assumptions above. The Light trial is listed for
+reference, but it is [banned](#decisions) and never active. "Never required" only means
 never needed inside the castle: these items can still be needed to reach the castle (Light
 Arrows condition, becoming adult) or to reach the locations holding the required items.
 
@@ -117,9 +119,9 @@ Arrows condition, becoming adult) or to reach the locations holding the required
 
 | Item | Trials |
 |---|---|
-| Hookshot | Vanilla Spirit, Light; MQ Light; MQ Shadow (one alternative) |
+| Hookshot | Vanilla Spirit; MQ Shadow (one alternative); vanilla and MQ Light (banned). The Longshot rows below need it too. |
 | Longshot | Vanilla Fire; vanilla Shadow (two alternatives); MQ Fire (one alternative) |
-| Golden Gauntlets (3× Progressive Strength) | Vanilla Fire, Light; MQ Fire, Light |
+| Golden Gauntlets (3× Progressive Strength) | Vanilla Fire, MQ Fire (and Light in both versions, banned) |
 | Megaton Hammer | Vanilla Water, Shadow; MQ Spirit |
 | Bottle | Vanilla Water, MQ Water |
 | Bomb Bag | Vanilla Spirit, MQ Spirit (for Bombchus) |
@@ -159,6 +161,9 @@ Conditional cases:
 | Vanilla | 2 | Light trial: Invisible Enemies chest, Lullaby chest | Light | 4 |
 | MQ | 3 | Forest trial freestanding, Shadow trial Eye Switch chest, Spirit trial Sun Back Left chest | Water, Light | 5 |
 
+With Light banned, no active trial needs the keys in the vanilla castle, and only Water does in MQ.
+Whether the vanilla castle still gets its key ring on a scrub is [open](#open-questions).
+
 The castle uses its **key ring** (`key_rings_choice = 'all'`), so one scrub holds all the keys for
 either version. `shuffle_smallkeys = 'keysanity'` would put this ring in the item pool with the
 others, so the ruleset has to take it out and lock it onto the scrub. The remaining scrubs hold junk. Scrubs name their item
@@ -185,8 +190,7 @@ while the player-facing setting stays `off`.
 - `Patches.py` (scrub section): run the item table rebuild and `set_deku_salesman_data` when the
   ruleset is active; set prices (cheap for the castle scrubs, vanilla elsewhere). Exception: when a
   wallet is a pad, the key scrub may get a high price so the wallet gates the keys. Only when an active
-  trial needs the keys: Light in the vanilla castle, Water or Light in MQ. Otherwise the wallet gates
-  nothing.
+  trial needs the keys: only MQ Water, since Light is banned. Otherwise the wallet gates nothing.
 - `Rules.py` already gives scrubs a price/wallet rule.
 - Side effect: every scrub in the game sells its item only once.
 - Python only, no ASM rebuild.
@@ -255,10 +259,11 @@ unlock counts and the example 4–8 band: [variance](ganons-tower-logic-measurem
   Ocarina and Song of Time add 4 fixed pickups on top. For 2–4 trials the cheapest working set costs
   6.9 unlocks on average (1–11), about 2 more per extra trial; Golden Gauntlets drive most of the
   spread. MQ is cheaper than vanilla.
-- The example 4–8 band keeps 65 of 100 selections (mean 6.4 unlocks), effectively 2–3 trials with
-  some 4. Golden Gauntlets are forced in 48 of them; Hover Boots are only ever an alternative. Three
+- With Light [banned](#decisions), the example 4–8 band keeps 29 of the 50 selections of 2–4 trials
+  (mean 6.0 unlocks): about half the seeds have 2 trials, 38% have 3, 10% have 4. Golden Gauntlets are
+  forced in 12 of them (required in 42% of the seeds); Hover Boots are only ever an alternative. Three
   vanilla selections (Forest, Water and Shadow combinations) are kept only through a dearer variant;
-  they are the 4.5% of seeds that need neither the Bomb Bag nor the Golden Gauntlets.
+  they are the 10% of seeds that need neither the Bomb Bag nor the Golden Gauntlets.
 - Picking a variant moves a selection's cost by at most 2 unlocks (vanilla Shadow and MQ Fire, with
   or without the Longshot).
 
@@ -286,4 +291,7 @@ There are two separate bands, and the values of both are undecided:
   items (for example the Hammer behind Fire Temple progression). The item pool is
   [shaped](item-pooling-and-placement.md#shaped-pool), so the fill may need to prefer locations reachable with only the shown items plus basic adult access.
 - **Number of trials per seed**, and whether the picker avoids overlapping selections.
+- **Vanilla castle keys.** With Light banned, no active trial in the vanilla castle needs the keys.
+  Locking the ring on a scrub anyway keeps one rule for both versions; leaving it out (junk on every
+  scrub) removes a pickup that gates nothing.
 - Values for the pinned settings: `blue_fire_arrows`, scrub prices.

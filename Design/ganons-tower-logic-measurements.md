@@ -83,81 +83,120 @@ Number of selections per unlock count:
 
 An example of a [trial band](ganons-tower-logic.md#bands), used for the measurements. Not a decided value.
 
-Measured with the [picking rule](ganons-tower-logic.md#bands): a selection is kept when any of its
-variant picks falls in the band, and only those picks can be chosen. A pick is one variant per trial
-with every item needed (a minimal working set), so its unlocks are what the player has to collect.
-Changed on 2026-12-20 from filtering on the cheapest working set, which kept 62 selections.
+Measured with the [picking rule](ganons-tower-logic.md#bands) and the Light trial
+[banned](ganons-tower-logic.md#decisions). A selection is kept when any of its variant picks falls in
+the band, and only those picks can be chosen. A pick is one variant per trial with every item needed (a
+minimal working set), so its unlocks are what the player has to collect. Before the ban the band kept 65
+of 100 selections; before the picking rule, 62 (filtering on the cheapest working set).
 
-The band keeps 65 of the 100 selections, with 43 different requirement patterns and 53 different
-picks.
+Without Light there are 50 selections of 2–4 trials. The band keeps 29 of them, with 23 different
+requirement patterns and 30 different picks.
 
 | Trials | Kept, vanilla | Kept, MQ |
 |---|---|---|
-| 2 | 14/15 | 11/15 |
-| 3 | 15/20 | 14/20 |
-| 4 | 4/15 | 7/15 |
+| 2 | 9/10 | 6/10 |
+| 3 | 5/10 | 6/10 |
+| 4 | 1/5 | 2/5 |
 
 - Kept only through a dearer variant (their cheapest set is under 4 unlocks), all vanilla:
   Forest + Shadow (picks 4: Longshot, Hammer, Din's Fire), Water + Shadow (5) and
   Forest + Water + Shadow (5). They are the only seeds in the band that need neither the Bomb Bag
   nor the Golden Gauntlets.
-- Cut below 4: 5 selections (4 with 2 trials, 1 with 3), all with no pick above 3 unlocks. Cut above 8:
-  30 (19 with 4 trials, 10 with 3, 1 with 2). The band effectively means 2–3 trials, with some
-  4-trial seeds (mostly MQ).
-- 6 picks of kept selections fall outside the band and are never chosen (the 2–3 unlock picks of the
-  three selections above, and the 9 unlock picks of vanilla Shadow + Spirit + Light and
-  Forest + Shadow + Spirit + Light).
-- Cheapest in-band pick: 4 / 17 / 20 / 9 / 15 selections at 4 / 5 / 6 / 7 / 8 unlocks.
-- With the castle coin flip first and an even pick of selection and pick after it: mean 6.7 unlocks
-  for vanilla, 6.2 for MQ, 6.4 overall.
-- Golden Gauntlets are forced in 48 of the 65. Hookshot (or Longshot) appears in 62.
-- Hover Boots (29) are only ever an alternative. Din's Fire is forced in 2 (vanilla Forest + Shadow and
-  Forest + Water + Shadow, whose only in-band pick uses it) and in some pick of 33. Fire Arrows appear in 43 but are
-  forced in only 13.
+- Cut below 4: 5 selections, all with no pick above 3 unlocks: vanilla Forest + Water, and MQ
+  Forest + Water, Forest + Shadow, Water + Shadow and Forest + Water + Shadow. Cut above 8: 16 (7 with
+  4 trials, 8 with 3, 1 with 2).
+- 3 picks of kept selections fall outside the band and are never chosen: the 2–3 unlock picks of the
+  three selections above.
+- Cheapest in-band pick: 3 / 12 / 9 / 1 / 4 selections at 4 / 5 / 6 / 7 / 8 unlocks.
+- With the castle coin flip first and an even pick of selection and pick after it: mean 6.2 unlocks
+  for vanilla, 5.85 for MQ, 6.0 overall. 51% of the seeds have 2 trials, 38% have 3, 10% have 4.
+- Golden Gauntlets are forced in 12 of the 29, Hookshot (or Longshot) in 15 and appears in 26.
+- Hover Boots (15) are only ever an alternative. Din's Fire is forced in 2 (vanilla Forest + Shadow and
+  Forest + Water + Shadow, whose only in-band pick uses it) and in some pick of 16. Fire Arrows appear
+  in 20 but are forced in only 7.
 
 Seed types, with the coin flip and even picks:
 
-| Seed requires | Share of seeds |
-|---|---|
-| Bomb Bag, no Golden Gauntlets | 21.5% |
-| Bomb Bag and Golden Gauntlets | 16.9% |
-| Golden Gauntlets, no Bomb Bag | 57.1% |
-| Neither | 4.5% |
+| Seed requires | Share of seeds | Before the ban |
+|---|---|---|
+| Bomb Bag, no Golden Gauntlets | 48.3% | 21.5% |
+| Bomb Bag and Golden Gauntlets | 3.3% | 16.9% |
+| Golden Gauntlets, no Bomb Bag | 38.3% | 57.1% |
+| Neither | 10% | 4.5% |
 
-Item usage in the 65 kept selections, counting only in-band picks ("forced": every pick needs it;
+Item usage in the 29 kept selections, counting only in-band picks ("forced": every pick needs it;
 "in some set": at least one pick uses it):
 
 | Item | Forced | In some set |
 |---|---|---|
-| Hookshot / Longshot | 51 | 62 |
-| Golden Gauntlets | 48 | 48 |
-| Megaton Hammer | 35 | 35 |
-| Bottle | 28 | 28 |
-| Goron Tunic | 25 | 25 |
-| Bomb Bag | 25 | 25 |
-| Mirror Shield | 25 | 25 |
-| Fire Arrows | 13 | 43 |
-| Din's Fire | 2 | 33 |
-| Hover Boots | 0 | 29 |
+| Hookshot / Longshot | 15 | 26 |
+| Golden Gauntlets | 12 | 12 |
+| Megaton Hammer | 19 | 19 |
+| Bottle | 15 | 15 |
+| Goron Tunic | 12 | 12 |
+| Bomb Bag | 15 | 15 |
+| Mirror Shield | 15 | 15 |
+| Fire Arrows | 7 | 20 |
+| Din's Fire | 2 | 16 |
+| Hover Boots | 0 | 15 |
 
-Hookshot without Longshot: vanilla Spirit and Light in both versions need the Hookshot; only
-vanilla Fire forces the Longshot (vanilla Shadow and MQ Fire use it in some alternatives). In the
-band, 37 selections need the Hookshot and can be done without the Longshot; 22 of them have no
-pick with the Longshot at all.
+Hookshot without Longshot: only vanilla Spirit needs the Hookshot outright; vanilla Fire forces the
+Longshot (vanilla Shadow and MQ Fire use it in some alternatives, MQ Shadow the Hookshot in some). In the
+band, 7 selections need the Hookshot and can be done without the Longshot; 3 of them have no pick with
+the Longshot at all.
 
 The ruleset picks the variants, so it can choose within the range from the cheapest to the costliest
 in-band pick of a selection:
 
 | Trials | Version | Selections | Lowest | Highest |
 |---|---|---|---|---|
-| 2 | Vanilla | 14 | 4 | 8 |
-| 3 | Vanilla | 15 | 5 | 8 |
-| 4 | Vanilla | 4 | 6 | 8 |
-| 2 | MQ | 11 | 4 | 8 |
-| 3 | MQ | 14 | 5 | 8 |
-| 4 | MQ | 7 | 6 | 8 |
-| All | | 65 | 4 | 8 |
+| 2 | Vanilla | 9 | 4 | 8 |
+| 3 | Vanilla | 5 | 5 | 8 |
+| 4 | Vanilla | 1 | 6 | 7 |
+| 2 | MQ | 6 | 4 | 7 |
+| 3 | MQ | 6 | 5 | 8 |
+| 4 | MQ | 2 | 6 | 8 |
+| All | | 29 | 4 | 8 |
 
-- 47 selections cost the same whatever pick is chosen, 14 differ by 1 and 4 by 2. The difference
+- 18 selections cost the same whatever pick is chosen, 7 differ by 1 and 4 by 2. The difference
   comes from vanilla Shadow and MQ Fire, which each have a route with and without the Longshot.
-- 23 selections have one in-band pick, 25 have two, 17 have three.
+- 8 selections have one in-band pick, 14 have two, 7 have three.
+
+### Banning a trial
+
+Why the Light trial is [banned](ganons-tower-logic.md#decisions). Each row bans one trial and recomputes
+the 4–8 band with the picking rule; the coin flip and even picks as above. "Effective sets" weighs the
+distinct required item sets by how often they come up (43 means seeds feel like 43 equally likely
+sets). "Item balance" adds up, over the 11 trial items, how close each item's chance of being required
+is to 50% (binary entropy in bits, 11 at most): higher means each item is less predictable.
+
+| Ban | Selections (vanilla / MQ) | Golden Gauntlets | Bomb Bag | Distinct sets | Effective sets | Item balance | Mean unlocks |
+|---|---|---|---|---|---|---|---|
+| none | 33 / 32 | 74% | 38% | 53 | 43 | 9.6 | 6.4 |
+| **Light** | **15 / 14** | **42%** | **52%** | **30** | **26.5** | **10.3** | **6.0** |
+| Fire | 22 / 18 | 58% | 58% | 38 | 29 | 8.4 | 6.0 |
+| Spirit | 19 / 21 | 92% | 0% | 33 | 29 | 7.1 | 6.4 |
+| Forest | 17 / 15 | 78% | 40% | 44 | 36 | 9.4 | 6.7 |
+| Water | 20 / 17 | 81% | 43% | 28 | 21.5 | 8.5 | 6.4 |
+| Shadow | 16 / 15 | 81% | 42% | 29 | 25 | 9.0 | 6.3 |
+| vanilla Light only | 15 / 32 | 56% | 44% | 41 | 36 | 9.95 | 6.15 |
+| MQ Light only | 33 / 14 | 60% | 46% | 45 | 35 | 10.2 | 6.3 |
+| vanilla Fire only | 22 / 32 | 66% | 45% | 48 | 40 | 9.5 | 6.2 |
+| MQ Fire only | 33 / 18 | 65% | 52% | 46 | 34 | 9.2 | 6.2 |
+
+Chance that each item is required, without a ban and with Light banned:
+
+| | Hookshot | Longshot | Golden Gauntlets | Hammer | Bottle | Bomb Bag | Mirror Shield | Fire Arrows | Din's Fire | Goron Tunic | Hover Boots |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 88% | 41% | 74% | 54% | 43% | 38% | 38% | 39% | 22% | 39% | 18% |
+| Light banned | 72% | 49% | 42% | 65% | 52% | 52% | 52% | 43% | 26% | 42% | 22% |
+
+- Light is Hookshot + Golden Gauntlets in both versions and costs 4 unlocks, so it fits into many
+  in-band selections. Banning it is the only single ban that both lowers the Gauntlets a lot and
+  improves item balance.
+- Banning Fire also lowers the Gauntlets, but removes the Goron Tunic from every seed and drops the
+  Longshot to 17%, so item balance falls.
+- The cost of banning Light: half the selections, and 30 distinct required sets instead of 53, so
+  trial combinations repeat more often. The "neither" seeds, the weakest child phase, double to 10%.
+- Banning Light in one version only lands in between (Gauntlets 56–60%, 41–45 distinct sets).
+- The numbers are for the 4–8 example band; another band changes them.

@@ -60,9 +60,9 @@ Status:
 | Setting | Default | What depends on it | Source |
 |---|---|---|---|
 | `blue_fire_arrows` | off | On: Blue Fire Arrows replace Ice Arrows and are an alternative to the Bottle for the Water trial (both versions). The tables assume off. | [Ganon's Tower](ganons-tower-logic.md#where-the-requirements-come-from) |
-| Scrub prices | n/a | Cheap for the castle scrubs, vanilla elsewhere. Exception: if a wallet is added as a pad item, the ruleset may give the key ring scrub a high price so the wallet gates the keys: 100–200 needs the Adult's Wallet, 201–500 the Giant's Wallet. Only when an active trial needs the castle keys (Light in vanilla; Water or Light in MQ); in 21 of the 65 selections of the measured 4–8 band no trial does. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
+| Scrub prices | n/a | Cheap for the castle scrubs, vanilla elsewhere. Exception: if a wallet is added as a pad item, the ruleset may give the key ring scrub a high price so the wallet gates the keys: 100–200 needs the Adult's Wallet, 201–500 the Giant's Wallet. Only when an active trial needs the castle keys: with Light banned, only MQ Water does, so never in the vanilla castle. In the measured 4–8 band, 8 of the 14 MQ selections include Water. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
 | `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | Whether wallets lock shop checks. Idea: 99 or less, except where a wallet is a deliberate pad. | [Shopsanity](#shopsanity) |
-| Trial band | n/a | How many unlocks the chosen trials and variants may require, and with that the number of trials. The rule is decided: a selection is allowed when any of its variant picks falls in the band, and only in-band picks are chosen. The measured example, 4–8, effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
+| Trial band | n/a | How many unlocks the chosen trials and variants may require, and with that the number of trials. The rule is decided: a selection is allowed when any of its variant picks falls in the band, and only in-band picks are chosen. The Light trial is banned. The measured example, 4–8, effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
 | Final band | n/a | Unlocks of the whole seed, pads included. Slightly higher than the trial band. | [Ganon's Tower](ganons-tower-logic.md#bands) |
 
 ## Assumed in measurements
@@ -78,7 +78,7 @@ measurements use all of them, except that they were made with `open_forest = 'op
 | `hints` | `'none'` | `'always'` | Player's choice in the ruleset. The scripts must keep setting it to `'none'`, to skip hint generation. |
 | `shopsanity` deals per shop | 2 | n/a | The decided range is 1 or 2. |
 | `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | same | 73% of the deals cost 100 rupees or more and need a wallet. |
-| Trials | all selections of 2–4 trials with a variant pick in the 4–8 unlock band, equal odds per castle version, then per in-band pick | n/a | The pad and coverage results predate the picking rule and used the cheapest working set. |
+| Trials | all selections of 2–4 trials without Light with a variant pick in the 4–8 unlock band, equal odds per castle version, then per in-band pick | n/a | The pad and coverage results predate the picking rule and the Light ban: they used the cheapest working set and included Light. |
 | `mq_dungeons_mode` | `'vanilla'` | `'vanilla'` | Player's choice in the ruleset. Ganon's Castle gets its coin flip. |
 | `blue_fire_arrows` | off | off | |
 | Gerudo card, Weird Egg, Zelda's Letter as progression | measured both ways | n/a | |
@@ -92,7 +92,7 @@ Behaviour the ruleset needs that no setting provides:
 | Mechanism | Why no setting does it | Source |
 |---|---|---|
 | Coin flip vanilla / MQ for Ganon's Castle only | `mq_dungeons_mode` can't randomize one dungeon alone. The flip overrides the player's `mq_dungeons_mode` choice for the castle. | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
-| Selection of trials and one variant per trial, then required item detection | `trials_random` picks a count, not a selection filtered on unlocks. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
+| Selection of trials and one variant per trial, then required item detection; the Light trial is never selected | `trials_random` picks a count, not a selection filtered on unlocks, and can't exclude a trial. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
 | Key ring locked onto a castle scrub, junk on the other scrubs | `shuffle_scrubs = 'off'` sells vanilla items; any other value shuffles every scrub. `shuffle_smallkeys` covers every dungeon at once, so the castle ring has to be taken out of the pool. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
 | Junk locked in skipped trials and the tower | `disabled_locations` still allows progression items as long as the game stays beatable. | [Ganon's Tower](ganons-tower-logic.md#junk-in-the-castle) |
 | Shaped pool: only the required items, the padding and the items that stay progression by design are progression; `advancement` is switched off for the rest | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#shaped-pool) |
@@ -128,8 +128,9 @@ Accepted: not every seed offers every reward. The 10 spare tokens make up for so
 closed areas, but don't guarantee 50 reachable ones.
 
 Counts ([measurements](configs-measurements.md#skulltula-side-quest)): about 60 item spots are left for
-junk and other items even with all 60 tokens placed. The skipped trials hold about 8 tokens per seed
-(2–14), and about 15 tokens come from them and the shops; the 20-token reward then needs about 30
+junk and other items even with all 60 tokens placed. The skipped trials hold about 9 tokens per seed
+(1–14; about 6 the seed's items can reach, since the vanilla Light trial is always skipped and its 8
+spots need the Golden Gauntlets), and about 15 tokens come from them and the shops; the 20-token reward then needs about 30
 normal checks, the 50-token reward about 195.
 
 The castle scrubs get no tokens; the ones without the keys keep their junk.

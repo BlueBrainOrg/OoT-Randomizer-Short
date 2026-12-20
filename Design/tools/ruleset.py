@@ -28,6 +28,7 @@ RESULTS = os.path.join(HERE, 'results')
 TRIALS = ('Forest', 'Water', 'Shadow', 'Fire', 'Spirit', 'Light')
 VERSIONS = ('vanilla', 'mq')
 BAND = (4, 8)
+BANNED_TRIALS = ('Light',)  # never selected, in either castle version
 ENDGAME = {'Bow': 1, 'Light Arrows': 1, 'Ocarina': 1, 'Song of Time': 1}
 ENTRY_ITEMS = ('Gerudo Membership Card', 'Weird Egg', 'Zeldas Letter')
 KEY_TYPES = ('SmallKey', 'BossKey', 'HideoutSmallKey', 'SilverRupee', 'SmallKeyRing', 'HideoutSmallKeyRing', 'GanonBossKey')
@@ -202,7 +203,8 @@ def band_picks(table, trials, band=BAND) -> list[dict[str, int]]:
 
 def band_selections(table, sizes=(2, 3, 4), band=BAND) -> list[tuple[str, ...]]:
     # A selection is in the band when any of its variant picks is, not only its cheapest.
-    return [sel for k in sizes for sel in combinations(TRIALS, k) if band_picks(table, sel, band)]
+    allowed = [t for t in TRIALS if t not in BANNED_TRIALS]
+    return [sel for k in sizes for sel in combinations(allowed, k) if band_picks(table, sel, band)]
 
 
 def kit_for(table, trials, entry: bool) -> dict[str, int]:

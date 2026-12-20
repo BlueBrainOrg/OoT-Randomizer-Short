@@ -18,8 +18,10 @@ Token spots in the skipped trials, per trial:
 | Vanilla | 1 | 2 | 2 | 0 | 8 | 2 | 15 |
 | MQ | 3 | 1 | 2 | 0 | 1 | 6 | 13 |
 
-With 2–3 active trials that is about 8 tokens per seed (2–14). Some spots need items the seed doesn't
-otherwise require, such as Golden Gauntlets for the Light trial.
+With the band's 2–4 active trials, and the Light trial [banned](ganons-tower-logic.md#decisions) so
+always skipped, that is about 9 tokens per seed (1–14). Some spots need items the seed doesn't otherwise
+require: the 8 vanilla Light spots need the Golden Gauntlets, which 42% of the seeds require. Counting
+those spots as unreachable in the other seeds leaves about 6 (0–14).
 
 Estimated pace: about 15 tokens come from the shops (without Zora's Domain) and the skipped trials.
 The other 44 or so are spread over the normal checks, about 18% each:

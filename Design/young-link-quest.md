@@ -60,14 +60,16 @@ The ruleset picks one of the available dungeons, with these weights:
 
 | Seed requires | Share of seeds | Deku Tree, Well, Jabu-Jabu | Dodongo's Cavern | Spirit |
 |---|---|---|---|---|
-| Bomb Bag, no Golden Gauntlets | 22% | 1 each | 2 | 1 |
-| Bomb Bag and Golden Gauntlets | 17% | 1 each | 2 | 0.5 |
-| Golden Gauntlets, no Bomb Bag | 57% | 1 each | not available | 0.25 |
-| Neither | 4.5% | 1 each | not available | 1 |
-| **Resulting share of all seeds** | | **25% each** | **13%** | **11%** |
+| Bomb Bag, no Golden Gauntlets | 48% | 1 each | 2 | 1 |
+| Bomb Bag and Golden Gauntlets | 3% | 1 each | 2 | 0.5 |
+| Golden Gauntlets, no Bomb Bag | 38% | 1 each | not available | 0.25 |
+| Neither | 10% | 1 each | not available | 1 |
+| **Resulting share of all seeds** | | **23% each** | **17%** | **14%** |
 
-Dodongo's Cavern counts double because it is only available in 38% of the seeds. In the "neither"
-seeds Spirit gets the normal weight, since they don't require the Golden Gauntlets.
+Dodongo's Cavern counts double because it was only available in about 40% of the seeds. Since the
+[Light ban](ganons-tower-logic.md#decisions) it is available in 52%; with weight 1 it would get 10%
+(Deku Tree, Well and Jabu-Jabu 25% each, Spirit 15%). In the "neither" seeds Spirit gets the normal
+weight, since they don't require the Golden Gauntlets.
 
 When Spirit is picked in a seed with the Golden Gauntlets, the adult half becomes an adult focus dungeon
 80% of the time.
@@ -77,7 +79,7 @@ pad](item-pooling-and-placement.md#pads), so the list doesn't use it.
 
 ### Optional Slingshot
 
-In seeds that don't require the Bomb Bag (62%), the Slingshot can be added to the pads of any focus
+In seeds that don't require the Bomb Bag (48%), the Slingshot can be added to the pads of any focus
 dungeon. Starting values, part of the first draft:
 
 | Focus dungeon | Chance of the Slingshot |
@@ -86,12 +88,13 @@ dungeon. Starting values, part of the first draft:
 | Bottom of the Well, Jabu-Jabu, Spirit | 50% |
 
 The Deku Tree gets more because the Slingshot opens its boss. The others stay at 50% so that finding the
-Slingshot is only a mild hint: with the draft weights, the Deku Tree is the focus in 40% of these seeds
-with the Slingshot as a pad, and in 18% of those without it.
+Slingshot is only a mild hint: with the draft weights, the Deku Tree is the focus in 39% of these seeds
+with the Slingshot as a pad, and in 17% of those without it.
 
 It costs one extra pad and opens little for child Link: the Queen Gohma heart with the Deku Tree as
-focus, the Spirit Child Bridge Chest in 11% of the Golden Gauntlets seeds, the Lost Woods target, and the
-Dodongo's Cavern Bomb Bag Chest in the 24% of those with Din's Fire. In the "neither" seeds only the
+focus, the Spirit Child Bridge Chest in the Golden Gauntlets seeds where child Link has no Deku Sticks
+(11–26%, depending on shop placement), the Lost Woods target, and the Dodongo's Cavern Bomb Bag Chest in
+the 24% of those with Din's Fire. In the "neither" seeds only the
 Queen Gohma heart and the target. Details:
 [optional Slingshot](young-link-quest-measurements.md#optional-slingshot).
 
@@ -104,22 +107,25 @@ What each focus dungeon's pads open for child Link before he becomes adult, aver
 unlock band with vanilla dungeons and the decided pool rules. Full table and the closed checks per dungeon:
 [child dungeons](young-link-quest-measurements.md#child-dungeons).
 
-- Without any pad, child Link reaches about 52 checks in Bomb Bag seeds and 31–33 in the others
+- Without any pad, child Link reaches about 53 checks in Bomb Bag seeds and 31–33 in the others
   ([seed types](young-link-quest-measurements.md#seed-types)).
 - Deku Tree: 6 of 7 checks with the Kokiri Sword and the preset shield, all 7 with the Slingshot added.
 - Dodongo's Cavern: all 7 with the Slingshot in Bomb Bag seeds. 3 of them are open to child Link in
   every Bomb Bag seed, whatever the focus. Almost nothing without the Bomb Bag.
 - Jabu-Jabu's Belly: all 4 with Silver Scale + Ruto's Letter + Boomerang, plus 5–8 checks elsewhere.
-- Spirit Temple, child half: 7 of 7 in Bomb Bag seeds, about 4 (2–4) in the others.
+- Spirit Temple, child half: 7 of 7 in Bomb Bag seeds, 3.5–4 (2–4) in the others.
 - Bottom of the Well: 7–10 of 14 with Song of Storms alone. The rest needs Zelda's Lullaby, the Kokiri
   Sword (Lens of Truth Chest), the Bomb Bag, or for the Map Chest the Goron's Bracelet; progression
   never lands there.
-- 4.5% of the seeds need neither the Bomb Bag nor the Golden Gauntlets (vanilla Forest / Water /
+- With the [Light ban](ganons-tower-logic.md#decisions), about half the seeds require the Bomb Bag and
+  not the Golden Gauntlets, 38% the Gauntlets and not the Bomb Bag, 3% both.
+- 10% of the seeds need neither the Bomb Bag nor the Golden Gauntlets (vanilla Forest / Water /
   Shadow selections, allowed by the [picking rule](ganons-tower-logic.md#bands)). Child Link gets the
   least there: no Dodongo's Cavern, 7 checks in the Well.
 - Removing Zelda's Letter costs child Link only the Skull Mask check: what else it opened, the Bomb Bag
   or Din's Fire also open through the Lost Woods.
-- The Deku Shield is a shop item. Placed at random, child Link can reach one in about 54% of the seeds,
+- The Deku Shield is a shop item. Placed at random, child Link can reach one in about 50–67% of the seeds
+  (shop placement makes the measurement noisy),
   so a seed that needs the Deku Tree needs the shield [preset](configs.md#shopsanity).
 
 ### Spirit Temple
@@ -132,14 +138,15 @@ treatment only applies to seeds that require the Golden Gauntlets.
   Early Torches Chest). It has to be findable before he becomes adult.
 - The adult half needs the Silver Gauntlets, which the trials only provide in seeds that require the
   Golden Gauntlets. With them, Requiem, the Boomerang and the key ring open 4–9 adult-only checks of 20
-  ([per seed type](young-link-quest-measurements.md#spirit-temple)):
+  ([per seed type](young-link-quest-measurements.md#spirit-temple)). In many of these seeds adult Link
+  also gets in without Requiem, through the Desert Colossus: about 5 checks on average.
 
 | Seed requires | Share of seeds | Treatment |
 |---|---|---|
-| Bomb Bag, no Golden Gauntlets | 22% | Normal |
-| Bomb Bag and Golden Gauntlets | 17% | Special |
-| Golden Gauntlets, no Bomb Bag | 57% | Special |
-| Neither | 4.5% | Normal |
+| Bomb Bag, no Golden Gauntlets | 48% | Normal |
+| Bomb Bag and Golden Gauntlets | 3% | Special |
+| Golden Gauntlets, no Bomb Bag | 38% | Special |
+| Neither | 10% | Normal |
 
 ## Open questions
 

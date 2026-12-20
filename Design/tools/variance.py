@@ -73,6 +73,7 @@ def main():
     u = [cost(ws) for *_, ws in everything]
     print('all', sorted(Counter(u).items()), f'mean {mean(u):.2f} sd {pstdev(u):.2f}')
     # A selection is kept when any of its variant picks is in the band; ws then holds only the in-band picks.
+    everything = [(v, sel, ws) for v, sel, ws in everything if not set(sel) & set(BANNED_TRIALS)]
     kept = [(v, sel, band_picks(sets[v], sel)) for v, sel, _ in everything if band_picks(sets[v], sel)]
     print('band', len(kept), sorted(Counter((v, len(sel)) for v, sel, _ in kept).items()))
     print('kept only through a dearer variant', [(v, sel, sorted(map(unlocks, ws))) for v, sel, ws in everything

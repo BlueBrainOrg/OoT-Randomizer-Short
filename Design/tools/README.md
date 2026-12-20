@@ -13,7 +13,7 @@ They use the settings in [configs](../configs.md), including the values
 
 | Script | Used for |
 |---|---|
-| `ruleset.py` | Shared setup, imported by the others: settings, castle coin flip, trial selection (`band_selections`, `band_picks`: the band's picking rule), locked castle items, shop placement, pool shaping. Change settings here. |
+| `ruleset.py` | Shared setup, imported by the others: settings, castle coin flip, trial selection (`band_selections`, `band_picks`: the band's picking rule; `BANNED_TRIALS`: Light), locked castle items, shop placement, pool shaping. Change settings here. |
 | `variance.py` | Probes each trial for its minimal item sets and prints the variance tables. Writes `trial_sets.json`, so run it first. About 10 seconds. |
 | `pads.py` | `pads.py <vanilla\|mq> <out.json> [worlds_per_selection]`: what each extra item opens and locks, for every selection in the band. |
 | `simulate.py` | `simulate.py <shaped-none\|shaped-all\|full> <n_seeds> <out.json> [start]`: coverage simulation with the real fill. `none` / `all`: entry items off / on. Under a second per seed; run chunks with different `start` values side by side. |
@@ -22,7 +22,7 @@ They use the settings in [configs](../configs.md), including the values
 | `areas.py` | Areas the whole kit can't enter, and which areas single items open. Also the shop price shares. |
 | `child_dungeons.py` | What each focus dungeon's pads open in the child dungeons and elsewhere, before becoming adult, with the decided pool rules (one Ocarina, no Zelda's Letter, Deku Shield only as the Deku Tree preset). Prints the numbers in the [Young Link quest](../young-link-quest-measurements.md#child-dungeons), per seed type. Under 2 minutes; results aren't stored. |
 
-The stored pad and coverage results were made with `open_forest = 'open'` and the old band filter (cheapest working set, 62 selections); `ruleset.py` now uses `'fast'` and the picking rule (65 selections). Rerunning `pads.py` / `simulate.py` picks up the new selections, but their kit (`kit_for`) is still the union of all working sets, not one pick.
+The stored pad and coverage results were made with `open_forest = 'open'` and the old band filter (cheapest working set, Light included, 62 selections); `ruleset.py` now uses `'fast'`, the picking rule and the Light ban (29 selections). Rerunning `pads.py` / `simulate.py` picks up the new selections, but their kit (`kit_for`) is still the union of all working sets, not one pick.
 
 | Result | Contents |
 |---|---|

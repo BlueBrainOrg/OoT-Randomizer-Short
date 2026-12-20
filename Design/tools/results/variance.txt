@@ -26,7 +26,7 @@ mq      3 trials n=20 items 2-8
 mq      4 trials n=15 items 4-9
 mq      5 trials n= 6 items 5-9
 mq      6 trials n= 1 items 8-9
-patterns 70 with one working set 34 distinct sets 91 [('Progressive Hookshot', 73), ('Progressive Strength Upgrade', 58), ('Megaton Hammer', 54), ('Bottle', 45), ('Bomb Bag', 40), ('Mirror Shield', 40), ('Goron Tunic', 31), ('Fire Arrows', 30), ('Dins Fire', 26), ('Hover Boots', 26)]
+patterns 70 with one working set 34 distinct sets 91 [('Progressive Hookshot', 73), ('Progressive Strength Upgrade', 58), ('Megaton Hammer', 54), ('Bottle', 45), ('Mirror Shield', 40), ('Bomb Bag', 40), ('Goron Tunic', 31), ('Fire Arrows', 30), ('Hover Boots', 26), ('Dins Fire', 26)]
 
 2 vanilla  items 2-5 (3.9) unlocks 2-8 mean 5.5 sd 1.8 GG forced 9/15
 2 mq       items 1-7 (3.5) unlocks 1-9 mean 4.7 sd 2.1 GG forced 9/15
@@ -35,22 +35,22 @@ patterns 70 with one working set 34 distinct sets 91 [('Progressive Hookshot', 7
 4 vanilla  items 5-8 (6.5) unlocks 6-11 mean 9.0 sd 1.3 GG forced 14/15
 4 mq       items 4-8 (6.1) unlocks 6-11 mean 8.3 sd 1.7 GG forced 14/15
 all [(1, 2), (2, 3), (3, 3), (4, 3), (5, 15), (6, 20), (7, 9), (8, 15), (9, 16), (10, 11), (11, 3)] mean 6.94 sd 2.30
-band 65 [(('mq', 2), 11), (('mq', 3), 14), (('mq', 4), 7), (('vanilla', 2), 14), (('vanilla', 3), 15), (('vanilla', 4), 4)]
+band 29 [(('mq', 2), 6), (('mq', 3), 6), (('mq', 4), 2), (('vanilla', 2), 9), (('vanilla', 3), 5), (('vanilla', 4), 1)]
 kept only through a dearer variant [('vanilla', ('Forest', 'Shadow'), [2, 4]), ('vanilla', ('Water', 'Shadow'), [3, 5, 5]), ('vanilla', ('Forest', 'Water', 'Shadow'), [3, 5])]
-unlocks, even pick of selection then variant: [(4, 4.0), (5, 14.0), (6, 15.7), (7, 13.2), (8, 18.2)] mean 6.42
-coin flip, then uniform: {'vanilla': 6.69, 'mq': 6.15} mean 6.42
-seed types (Bomb Bag, Golden Gauntlets): share {(False, False): 0.045, (False, True): 0.571, (True, False): 0.215, (True, True): 0.169}
-patterns 43 sets 53
-  Progressive Hookshot           forced  51  in some set  62
-  Progressive Strength Upgrade   forced  48  in some set  48
-  Megaton Hammer                 forced  35  in some set  35
-  Bottle                         forced  28  in some set  28
-  Bomb Bag                       forced  25  in some set  25
+unlocks, even pick of selection then variant: [(4, 3.0), (5, 9.0), (6, 7.2), (7, 4.5), (8, 5.3)] mean 6.01
+coin flip, then uniform: {'vanilla': 6.16, 'mq': 5.85} mean 6.0
+seed types (Bomb Bag, Golden Gauntlets): share {(False, False): 0.1, (False, True): 0.383, (True, False): 0.483, (True, True): 0.033}
+patterns 23 sets 30
+  Progressive Hookshot           forced  15  in some set  26
+  Progressive Strength Upgrade   forced  12  in some set  12
+  Megaton Hammer                 forced  19  in some set  19
+  Bottle                         forced  15  in some set  15
+  Bomb Bag                       forced  15  in some set  15
   Bombchus (10)                  forced   0  in some set   0
-  Mirror Shield                  forced  25  in some set  25
-  Fire Arrows                    forced  13  in some set  43
-  Dins Fire                      forced   2  in some set  33
-  Goron Tunic                    forced  25  in some set  25
-  Hover Boots                    forced   0  in some set  29
+  Mirror Shield                  forced  15  in some set  15
+  Fire Arrows                    forced   7  in some set  20
+  Dins Fire                      forced   2  in some set  16
+  Goron Tunic                    forced  12  in some set  12
+  Hover Boots                    forced   0  in some set  15
 can exceed []
-spread Counter({0: 47, 1: 14, 2: 4})
+spread Counter({0: 18, 1: 7, 2: 4})
