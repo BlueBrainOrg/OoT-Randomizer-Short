@@ -67,8 +67,8 @@ Status:
 
 ## Assumed in measurements
 
-From the [pad](item-pooling-and-placement.md#pad-sizes) and
-[coverage](item-pooling-and-placement.md#setup) setups, and the scripts in [`tools/`](tools/README.md)
+From the [pad](item-pooling-and-placement-measurements.md#pad-sizes) and
+[coverage](item-pooling-and-placement-measurements.md#setup) setups, and the scripts in [`tools/`](tools/README.md)
 (`make_settings` in `ruleset.py`). Settings in [Decided](#decided) are not repeated here. The current
 measurements use all of them, except that they were made with `open_forest = 'open'`, before it became
 `'fast'`, and with two Ocarinas in the pool. The values below were chosen for the measurements only.
@@ -113,8 +113,7 @@ Settings named as levers but not decided.
 
 An optional quest for extra health: tokens are found in checks instead of on Gold Skulltulas, and
 the Skulltula House pays out Heart Containers. It never affects whether a seed can be beaten. Needs
-only Python changes. Counts come from one vanilla-dungeon item pool with the decided settings; the
-pace is an estimate, not a simulation.
+only Python changes.
 
 | Part | Plan |
 |---|---|
@@ -128,29 +127,10 @@ pace is an estimate, not a simulation.
 Accepted: not every seed offers every reward. The 10 spare tokens make up for some tokens landing in
 closed areas, but don't guarantee 50 reachable ones.
 
-Space: there are 260 normal item spots besides the Skulltulas and the rewards. Even with all 60 tokens
-in them, about 60 are left for junk and other items after progression, hearts, maps and compasses.
-
-Token spots in the skipped trials, per trial:
-
-| Version | Forest | Water | Shadow | Fire | Light | Spirit | Total |
-|---|---|---|---|---|---|---|---|
-| Vanilla | 1 | 2 | 2 | 0 | 8 | 2 | 15 |
-| MQ | 3 | 1 | 2 | 0 | 1 | 6 | 13 |
-
-With 2–3 active trials that is about 8 tokens per seed (2–14). Some spots need items the seed doesn't
-otherwise require, such as Golden Gauntlets for the Light trial.
-
-Estimated pace: about 15 tokens come from the shops (without Zora's Domain) and the skipped trials.
-The other 44 or so are spread over the normal checks, about 18% each:
-
-| Reward | Normal checks needed on top |
-|---|---|
-| 10 | none |
-| 20 | about 30 |
-| 30 | about 85 |
-| 40 | about 140 |
-| 50 | about 195 |
+Counts ([measurements](configs-measurements.md#skulltula-side-quest)): about 60 item spots are left for
+junk and other items even with all 60 tokens placed. The skipped trials hold about 8 tokens per seed
+(2–14), and about 15 tokens come from them and the shops; the 20-token reward then needs about 30
+normal checks, the 50-token reward about 195.
 
 The castle scrubs get no tokens; the ones without the keys keep their junk.
 

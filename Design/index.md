@@ -16,5 +16,12 @@ find those items, and beat the game.
 [Configs](configs.md) collects every setting the documents decide on, pin or assume, plus the
 settings surveyed for child access.
 
+Measurement data lives in a separate `<document>-measurements.md` next to each document:
+[Ganon's Tower](ganons-tower-logic-measurements.md), [Young Link quest](young-link-quest-measurements.md),
+[item pooling](item-pooling-and-placement-measurements.md) and [configs](configs-measurements.md). The
+main documents summarise the findings and link to the matching section, so the measurement files only
+need reading when the numbers themselves matter. New measurements go into those files, with a short
+summary in the main document. The scripts that produce them are in [`tools/`](tools/README.md).
+
 The first three documents feed into the last one: each section's rules decide which items are
 progression, which are junk, and which must be placed before the normal fill runs.

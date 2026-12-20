@@ -1,8 +1,8 @@
 # Design measurement scripts
 
-Scripts for the measurements in the [variance](../ganons-tower-logic.md#variance),
-[pad](../item-pooling-and-placement.md#pad-sizes) and
-[world coverage](../item-pooling-and-placement.md#world-coverage) sections. Exploratory code, not
+Scripts for the measurements in the [variance](../ganons-tower-logic-measurements.md#variance),
+[pad](../item-pooling-and-placement-measurements.md#pad-sizes) and
+[world coverage](../item-pooling-and-placement-measurements.md#world-coverage) sections. Exploratory code, not
 maintained tools. Run them from the repository root with
 `.venv\Scripts\python.exe Design/tools/<script>.py`.
 
@@ -20,7 +20,7 @@ They use the settings in [configs](../configs.md), including the values
 | `collect.py` | `collect.py <dir>`: merges `pads_<version>.json` and `<mode>_<chunk>.json` files into `results/` and reports failed or inconsistent seeds. |
 | `report.py` | Prints the pad and coverage tables from `results/`. |
 | `areas.py` | Areas the whole kit can't enter, and which areas single items open. Also the shop price shares. |
-| `child_dungeons.py` | What each set of pads opens in the child dungeons and elsewhere, before becoming adult. Prints the numbers in the [Young Link quest](../young-link-quest.md#child-dungeons). About a minute. |
+| `child_dungeons.py` | What each set of pads opens in the child dungeons and elsewhere, before becoming adult. Prints the numbers in the [Young Link quest](../young-link-quest-measurements.md#child-dungeons). About a minute. |
 
 The stored results were made with `open_forest = 'open'`; `ruleset.py` now uses `'fast'`.
 
