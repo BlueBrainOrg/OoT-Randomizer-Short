@@ -83,59 +83,81 @@ Number of selections per unlock count:
 
 An example of a [trial band](ganons-tower-logic.md#bands), used for the measurements. Not a decided value.
 
-Filtering on the cheapest working set keeps 62 of the 100 selections, with 42 different
-requirement patterns and 52 different working sets.
+Measured with the [picking rule](ganons-tower-logic.md#bands): a selection is kept when any of its
+variant picks falls in the band, and only those picks can be chosen. A pick is one variant per trial
+with every item needed (a minimal working set), so its unlocks are what the player has to collect.
+Changed on 2026-12-20 from filtering on the cheapest working set, which kept 62 selections.
+
+The band keeps 65 of the 100 selections, with 43 different requirement patterns and 53 different
+picks.
 
 | Trials | Kept, vanilla | Kept, MQ |
 |---|---|---|
-| 2 | 12/15 | 11/15 |
-| 3 | 14/20 | 14/20 |
+| 2 | 14/15 | 11/15 |
+| 3 | 15/20 | 14/20 |
 | 4 | 4/15 | 7/15 |
 
-- Cut below 4: 8 selections (6 with 2 trials, 2 with 3). Cut above 8: 30 (19 with 4 trials, 10
-  with 3, 1 with 2). The band effectively means 2–3 trials, with some 4-trial seeds (mostly MQ).
-- Within the band: 3 / 15 / 20 / 9 / 15 selections at 4 / 5 / 6 / 7 / 8 unlocks (mean 6.3).
-- With the castle coin flip first and an even pick after it: mean 6.7 for vanilla, 5.9 for MQ.
-- Golden Gauntlets are still forced in 48 of the 62. Hookshot (or Longshot) appears in 59.
-- Din's Fire (32) and Hover Boots (29) only ever appear as alternatives, never forced. Fire Arrows
-  appear in 43 but are forced in only 11.
+- Kept only through a dearer variant (their cheapest set is under 4 unlocks), all vanilla:
+  Forest + Shadow (picks 4: Longshot, Hammer, Din's Fire), Water + Shadow (5) and
+  Forest + Water + Shadow (5). They are the only seeds in the band that need neither the Bomb Bag
+  nor the Golden Gauntlets.
+- Cut below 4: 5 selections (4 with 2 trials, 1 with 3), all with no pick above 3 unlocks. Cut above 8:
+  30 (19 with 4 trials, 10 with 3, 1 with 2). The band effectively means 2–3 trials, with some
+  4-trial seeds (mostly MQ).
+- 6 picks of kept selections fall outside the band and are never chosen (the 2–3 unlock picks of the
+  three selections above, and the 9 unlock picks of vanilla Shadow + Spirit + Light and
+  Forest + Shadow + Spirit + Light).
+- Cheapest in-band pick: 4 / 17 / 20 / 9 / 15 selections at 4 / 5 / 6 / 7 / 8 unlocks.
+- With the castle coin flip first and an even pick of selection and pick after it: mean 6.7 unlocks
+  for vanilla, 6.2 for MQ, 6.4 overall.
+- Golden Gauntlets are forced in 48 of the 65. Hookshot (or Longshot) appears in 62.
+- Hover Boots (29) are only ever an alternative. Din's Fire is forced in 2 (vanilla Forest + Shadow and
+  Forest + Water + Shadow, whose only in-band pick uses it) and in some pick of 33. Fire Arrows appear in 43 but are
+  forced in only 13.
 
-Item usage in the 62 kept selections ("forced": every working set needs it; "in some set": at
-least one alternative uses it):
+Seed types, with the coin flip and even picks:
+
+| Seed requires | Share of seeds |
+|---|---|
+| Bomb Bag, no Golden Gauntlets | 21.5% |
+| Bomb Bag and Golden Gauntlets | 16.9% |
+| Golden Gauntlets, no Bomb Bag | 57.1% |
+| Neither | 4.5% |
+
+Item usage in the 65 kept selections, counting only in-band picks ("forced": every pick needs it;
+"in some set": at least one pick uses it):
 
 | Item | Forced | In some set |
 |---|---|---|
-| Hookshot / Longshot | 48 | 59 |
+| Hookshot / Longshot | 51 | 62 |
 | Golden Gauntlets | 48 | 48 |
-| Megaton Hammer | 32 | 32 |
-| Bottle | 26 | 26 |
+| Megaton Hammer | 35 | 35 |
+| Bottle | 28 | 28 |
 | Goron Tunic | 25 | 25 |
 | Bomb Bag | 25 | 25 |
 | Mirror Shield | 25 | 25 |
-| Fire Arrows | 11 | 43 |
-| Din's Fire | 0 | 32 |
+| Fire Arrows | 13 | 43 |
+| Din's Fire | 2 | 33 |
 | Hover Boots | 0 | 29 |
 
 Hookshot without Longshot: vanilla Spirit and Light in both versions need the Hookshot; only
 vanilla Fire forces the Longshot (vanilla Shadow and MQ Fire use it in some alternatives). In the
-band, 37 selections need the Hookshot and can be done without the Longshot; 20 of them have no
-working set with the Longshot at all.
+band, 37 selections need the Hookshot and can be done without the Longshot; 22 of them have no
+pick with the Longshot at all.
 
 The ruleset picks the variants, so it can choose within the range from the cheapest to the costliest
-working set of a selection:
+in-band pick of a selection:
 
 | Trials | Version | Selections | Lowest | Highest |
 |---|---|---|---|---|
-| 2 | Vanilla | 12 | 4 | 8 |
-| 3 | Vanilla | 14 | 5 | 9 |
-| 4 | Vanilla | 4 | 6 | 9 |
+| 2 | Vanilla | 14 | 4 | 8 |
+| 3 | Vanilla | 15 | 5 | 8 |
+| 4 | Vanilla | 4 | 6 | 8 |
 | 2 | MQ | 11 | 4 | 8 |
 | 3 | MQ | 14 | 5 | 8 |
 | 4 | MQ | 7 | 6 | 8 |
-| All | | 62 | 4 | 9 |
+| All | | 65 | 4 | 8 |
 
-- 42 selections cost the same whatever variant is picked, 16 differ by 1 and 4 by 2. The
-  difference comes from vanilla Shadow and MQ Fire, which each have a route with and without the
-  Longshot.
-- Two selections can exceed 8: vanilla Shadow+Spirit+Light and Forest+Shadow+Spirit+Light (both
-  8–9). Picking the cheaper variant keeps them in the band.
+- 47 selections cost the same whatever pick is chosen, 14 differ by 1 and 4 by 2. The difference
+  comes from vanilla Shadow and MQ Fire, which each have a route with and without the Longshot.
+- 23 selections have one in-band pick, 25 have two, 17 have three.

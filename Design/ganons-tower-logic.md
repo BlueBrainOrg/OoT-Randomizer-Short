@@ -13,6 +13,7 @@ trials and beats the game. Players are expected to know how each trial is solved
 | Order of generation | Pick the trials and one variant per trial first, then detect the items they require. |
 | Castle version | A coin flip per seed picks vanilla or MQ for Ganon's Castle only. The other dungeons follow the player's `mq_dungeons_mode`. |
 | Trials with several item sets | Each alternative item set is a **variant**, and the ruleset picks one variant per trial. Only the items of the chosen variant are placed as required items. An unused variant counts as a different trial; whether its items can come in as padding is undecided. In game any working combination still clears the trial. The castle doesn't show which variant was picked: the player has to recognise that they have the items. |
+| Trial band filter | A selection of trials is allowed when any of its variant picks falls in the [trial band](#bands), not only its cheapest; only in-band picks are chosen, and a pick contains no item the active trials can do without. |
 | Lens of Truth | Starting item, so it is never a requirement (it can be bypassed by knowledge anyway). |
 | Stone of Agony | Starting item, for the same reason: hidden grottos can be found by knowledge. |
 | Magic Meter | The first one is a starting item, so Lens of Truth works from the start. Double Magic stays in the pool. |
@@ -229,7 +230,8 @@ every other dungeon; for Ganon's Castle the flip always overrides that choice.
    - Removing items one at a time gives the items every working set needs.
    - Listing the minimal working subsets gives the variants.
    - Each trial can be probed on its own: with the keys on the scrubs, no trial depends on another.
-4. Pick one variant per trial. Together their items are the seed's required items.
+4. Pick one variant per trial, among the picks allowed by the [trial band](#bands). Together their
+   items are the seed's required items.
 
 Picking trials inside a [band](#bands) needs the unlock counts of step 3, so the probing may have to
 happen before step 2 (see the [draft ruleset step](item-pooling-and-placement.md#limits-and-open-points)).
@@ -253,8 +255,10 @@ unlock counts and the example 4–8 band: [variance](ganons-tower-logic-measurem
   Ocarina and Song of Time add 4 fixed pickups on top. For 2–4 trials the cheapest working set costs
   6.9 unlocks on average (1–11), about 2 more per extra trial; Golden Gauntlets drive most of the
   spread. MQ is cheaper than vanilla.
-- The example 4–8 band keeps 62 of 100 selections (mean 6.3 unlocks), effectively 2–3 trials with
-  some 4. Golden Gauntlets are forced in 48 of them; Din's Fire and Hover Boots are only ever alternatives.
+- The example 4–8 band keeps 65 of 100 selections (mean 6.4 unlocks), effectively 2–3 trials with
+  some 4. Golden Gauntlets are forced in 48 of them; Hover Boots are only ever an alternative. Three
+  vanilla selections (Forest, Water and Shadow combinations) are kept only through a dearer variant;
+  they are the 4.5% of seeds that need neither the Bomb Bag nor the Golden Gauntlets.
 - Picking a variant moves a selection's cost by at most 2 unlocks (vanilla Shadow and MQ Fire, with
   or without the Longshot).
 
@@ -263,7 +267,13 @@ unlock counts and the example 4–8 band: [variance](ganons-tower-logic-measurem
 There are two separate bands, and the values of both are undecided:
 
 - **Trial band**: the unlocks the chosen trials and variants require. The ruleset filters its selection
-  on it.
+  on it (decided rule, values open):
+  - A **pick** is one variant per trial in which every item is needed: no item can be left out and still
+    clear the active trials. Its unlocks are what the player has to collect. Combining variants can give
+    a set where one trial's items already clear another trial a cheaper way; that is not a pick.
+  - A selection is allowed when **any** of its picks falls in the band, not only its cheapest. A
+    selection whose cheapest variant is below the band can still be chosen through a dearer variant.
+  - The ruleset then chooses only among the selection's in-band picks.
 - **Final band**: the unlocks of the whole seed, so the trial unlocks plus the
   [pads](item-pooling-and-placement.md#pads). Its values are slightly higher than the trial band's. The
   difference adds variance to the game, and is probably needed to make the child Link section

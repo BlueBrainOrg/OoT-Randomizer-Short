@@ -72,11 +72,24 @@ def main():
     everything = [(v, sel, ws) for k in (2, 3, 4) for v in VERSIONS for sel, ws in per[v, k]]
     u = [cost(ws) for *_, ws in everything]
     print('all', sorted(Counter(u).items()), f'mean {mean(u):.2f} sd {pstdev(u):.2f}')
-    kept = [(v, sel, ws) for v, sel, ws in everything if BAND[0] <= cost(ws) <= BAND[1]]
-    kc = [cost(ws) for *_, ws in kept]
-    print('band', len(kept), sorted(Counter((v, len(sel)) for v, sel, _ in kept).items()), sorted(Counter(kc).items()), f'mean {mean(kc):.2f}')
-    coin = {v: [cost(ws) for x, _, ws in kept if x == v] for v in VERSIONS}
-    print('coin flip, then uniform:', {v: round(mean(c), 2) for v, c in coin.items()}, 'mean', round(mean(mean(c) for c in coin.values()), 2))
+    # A selection is kept when any of its variant picks is in the band; ws then holds only the in-band picks.
+    kept = [(v, sel, band_picks(sets[v], sel)) for v, sel, _ in everything if band_picks(sets[v], sel)]
+    print('band', len(kept), sorted(Counter((v, len(sel)) for v, sel, _ in kept).items()))
+    print('kept only through a dearer variant', [(v, sel, sorted(map(unlocks, ws))) for v, sel, ws in everything
+                                                if band_picks(sets[v], sel) and not BAND[0] <= cost(ws) <= BAND[1]])
+    picked = [(v, unlocks(s), 1 / len(ws)) for v, sel, ws in kept for s in ws]
+    dist = Counter()
+    for v, u, w in picked:
+        dist[u] += w
+    print('unlocks, even pick of selection then variant:', sorted((u, round(w, 1)) for u, w in dist.items()),
+          f'mean {sum(u * w for _, u, w in picked) / len(kept):.2f}')
+    coin = {v: sum(u * w for x, u, w in picked if x == v) / sum(x == v for x, *_ in kept) for v in VERSIONS}
+    print('coin flip, then uniform:', {v: round(c, 2) for v, c in coin.items()}, 'mean', round(mean(coin.values()), 2))
+    groups = Counter()
+    for v, sel, ws in kept:
+        for s in ws:
+            groups['Bomb Bag' in s, s.get('Progressive Strength Upgrade', 0) >= 3] += 0.5 / sum(x == v for x, *_ in kept) / len(ws)
+    print('seed types (Bomb Bag, Golden Gauntlets): share', {k: round(w, 3) for k, w in sorted(groups.items())})
     print('patterns', len({frozenset(frozenset(s.items()) for s in ws) for *_, ws in kept}), 'sets', len({frozenset(s.items()) for *_, ws in kept for s in ws}))
     for n in CANDIDATES:
         print(f'  {n:30} forced {sum(all(n in s for s in ws) for *_, ws in kept):3}  in some set {sum(any(n in s for s in ws) for *_, ws in kept):3}')

@@ -16,7 +16,9 @@ settings.
 Setup:
 
 - Every trial selection in the [4–8 unlock band](ganons-tower-logic-measurements.md#limiting-to-a-48-unlock-band),
-  30 vanilla and 32 MQ, with 2 worlds each because shop prices are random: 124 worlds.
+  30 vanilla and 32 MQ, with 2 worlds each because shop prices are random: 124 worlds. Made with the
+  old band filter (cheapest working set) and the union of all working sets as kit; the
+  [picking rule](ganons-tower-logic.md#bands) now adds 3 vanilla selections and picks one variant set.
 - The settings that are still open use the [values assumed for measurements](configs.md#assumed-in-measurements):
   2 special deals per shop at default prices, `blue_fire_arrows` off, the other dungeons vanilla.
 - The castle is locked as designed: key ring on a castle scrub, junk in the skipped trials. Gossip

@@ -7,8 +7,8 @@ In progress. Only what is listed under Decisions is decided.
 Becoming adult needs two items: an Ocarina and Song of Time. The trials add nothing to that, so the
 child section depends on [pads](item-pooling-and-placement.md#pads).
 
-The numbers in this document come from before most of the decided rules and have to be measured again;
-see [measurements](young-link-quest-measurements.md).
+The numbers in this document were measured with the decided rules on 2026-12-20; see
+[measurements](young-link-quest-measurements.md) for the setup and what it doesn't model yet.
 
 ## Decisions
 
@@ -60,12 +60,14 @@ The ruleset picks one of the available dungeons, with these weights:
 
 | Seed requires | Share of seeds | Deku Tree, Well, Jabu-Jabu | Dodongo's Cavern | Spirit |
 |---|---|---|---|---|
-| Bomb Bag, no Golden Gauntlets | 23% | 1 each | 2 | 1 |
-| Bomb Bag and Golden Gauntlets | 18% | 1 each | 2 | 0.5 |
-| Golden Gauntlets, no Bomb Bag | 59% | 1 each | not available | 0.25 |
-| **Resulting share of all seeds** | | **25% each** | **14%** | **10%** |
+| Bomb Bag, no Golden Gauntlets | 22% | 1 each | 2 | 1 |
+| Bomb Bag and Golden Gauntlets | 17% | 1 each | 2 | 0.5 |
+| Golden Gauntlets, no Bomb Bag | 57% | 1 each | not available | 0.25 |
+| Neither | 4.5% | 1 each | not available | 1 |
+| **Resulting share of all seeds** | | **25% each** | **13%** | **11%** |
 
-Dodongo's Cavern counts double because it is only available in 41% of the seeds.
+Dodongo's Cavern counts double because it is only available in 38% of the seeds. In the "neither"
+seeds Spirit gets the normal weight, since they don't require the Golden Gauntlets.
 
 When Spirit is picked in a seed with the Golden Gauntlets, the adult half becomes an adult focus dungeon
 80% of the time.
@@ -75,7 +77,7 @@ pad](item-pooling-and-placement.md#pads), so the list doesn't use it.
 
 ### Optional Slingshot
 
-In seeds that don't require the Bomb Bag (59%), the Slingshot can be added to the pads of any focus
+In seeds that don't require the Bomb Bag (62%), the Slingshot can be added to the pads of any focus
 dungeon. Starting values, part of the first draft:
 
 | Focus dungeon | Chance of the Slingshot |
@@ -88,7 +90,9 @@ Slingshot is only a mild hint: with the draft weights, the Deku Tree is the focu
 with the Slingshot as a pad, and in 18% of those without it.
 
 It costs one extra pad and opens little for child Link: the Queen Gohma heart with the Deku Tree as
-focus, sometimes the Spirit Child Bridge Chest, and the Lost Woods target. Details:
+focus, the Spirit Child Bridge Chest in 11% of the Golden Gauntlets seeds, the Lost Woods target, and the
+Dodongo's Cavern Bomb Bag Chest in the 24% of those with Din's Fire. In the "neither" seeds only the
+Queen Gohma heart and the target. Details:
 [optional Slingshot](young-link-quest-measurements.md#optional-slingshot).
 
 It is left out of seeds with the Bomb Bag, because there it also opens the last 4 checks of Dodongo's
@@ -96,18 +100,26 @@ Cavern. The exception is Dodongo's Cavern as the focus, where the Slingshot is t
 
 ## Child dungeons
 
-What each set of pads opens for child Link before he becomes adult, averaged over the 4–8 unlock band
-with vanilla dungeons. Full table and the closed checks per dungeon:
+What each focus dungeon's pads open for child Link before he becomes adult, averaged over the 4–8
+unlock band with vanilla dungeons and the decided pool rules. Full table and the closed checks per dungeon:
 [child dungeons](young-link-quest-measurements.md#child-dungeons).
 
-- Deku Tree: 6 of 7 checks with the Kokiri Sword, all 7 with the Slingshot added.
-- Dodongo's Cavern: all 7 with the Slingshot in Bomb Bag seeds, almost nothing without the Bomb Bag.
+- Without any pad, child Link reaches about 52 checks in Bomb Bag seeds and 31–33 in the others
+  ([seed types](young-link-quest-measurements.md#seed-types)).
+- Deku Tree: 6 of 7 checks with the Kokiri Sword and the preset shield, all 7 with the Slingshot added.
+- Dodongo's Cavern: all 7 with the Slingshot in Bomb Bag seeds. 3 of them are open to child Link in
+  every Bomb Bag seed, whatever the focus. Almost nothing without the Bomb Bag.
 - Jabu-Jabu's Belly: all 4 with Silver Scale + Ruto's Letter + Boomerang, plus 5–8 checks elsewhere.
-- Spirit Temple, child half: 7 of 7 in Bomb Bag seeds, about 4 in the others.
-- Bottom of the Well: 8–10 of 14 with Song of Storms alone. The rest needs Zelda's Lullaby, the Kokiri
-  Sword (Lens of Truth Chest) or the Bomb Bag; progression never lands there.
-- Every seed in the band requires the Bomb Bag, the Golden Gauntlets, or both.
-- The Deku Shield is a shop item. Placed at random, child Link can reach one in about 58% of the seeds,
+- Spirit Temple, child half: 7 of 7 in Bomb Bag seeds, about 4 (2–4) in the others.
+- Bottom of the Well: 7–10 of 14 with Song of Storms alone. The rest needs Zelda's Lullaby, the Kokiri
+  Sword (Lens of Truth Chest), the Bomb Bag, or for the Map Chest the Goron's Bracelet; progression
+  never lands there.
+- 4.5% of the seeds need neither the Bomb Bag nor the Golden Gauntlets (vanilla Forest / Water /
+  Shadow selections, allowed by the [picking rule](ganons-tower-logic.md#bands)). Child Link gets the
+  least there: no Dodongo's Cavern, 7 checks in the Well.
+- Removing Zelda's Letter costs child Link only the Skull Mask check: what else it opened, the Bomb Bag
+  or Din's Fire also open through the Lost Woods.
+- The Deku Shield is a shop item. Placed at random, child Link can reach one in about 54% of the seeds,
   so a seed that needs the Deku Tree needs the shield [preset](configs.md#shopsanity).
 
 ### Spirit Temple
@@ -124,9 +136,10 @@ treatment only applies to seeds that require the Golden Gauntlets.
 
 | Seed requires | Share of seeds | Treatment |
 |---|---|---|
-| Bomb Bag, no Golden Gauntlets | 23% | Normal |
-| Bomb Bag and Golden Gauntlets | 18% | Special |
-| Golden Gauntlets, no Bomb Bag | 59% | Special |
+| Bomb Bag, no Golden Gauntlets | 22% | Normal |
+| Bomb Bag and Golden Gauntlets | 17% | Special |
+| Golden Gauntlets, no Bomb Bag | 57% | Special |
+| Neither | 4.5% | Normal |
 
 ## Open questions
 

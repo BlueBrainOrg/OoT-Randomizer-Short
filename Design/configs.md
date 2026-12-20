@@ -60,9 +60,9 @@ Status:
 | Setting | Default | What depends on it | Source |
 |---|---|---|---|
 | `blue_fire_arrows` | off | On: Blue Fire Arrows replace Ice Arrows and are an alternative to the Bottle for the Water trial (both versions). The tables assume off. | [Ganon's Tower](ganons-tower-logic.md#where-the-requirements-come-from) |
-| Scrub prices | n/a | Cheap for the castle scrubs, vanilla elsewhere. Exception: if a wallet is added as a pad item, the ruleset may give the key ring scrub a high price so the wallet gates the keys: 100–200 needs the Adult's Wallet, 201–500 the Giant's Wallet. Only when an active trial needs the castle keys (Light in vanilla; Water or Light in MQ); in 18 of the 62 selections of the measured 4–8 band no trial does. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
+| Scrub prices | n/a | Cheap for the castle scrubs, vanilla elsewhere. Exception: if a wallet is added as a pad item, the ruleset may give the key ring scrub a high price so the wallet gates the keys: 100–200 needs the Adult's Wallet, 201–500 the Giant's Wallet. Only when an active trial needs the castle keys (Light in vanilla; Water or Light in MQ); in 21 of the 65 selections of the measured 4–8 band no trial does. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
 | `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | Whether wallets lock shop checks. Idea: 99 or less, except where a wallet is a deliberate pad. | [Shopsanity](#shopsanity) |
-| Trial band | n/a | How many unlocks the chosen trials and variants may require, and with that the number of trials. The measured example, 4–8, effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
+| Trial band | n/a | How many unlocks the chosen trials and variants may require, and with that the number of trials. The rule is decided: a selection is allowed when any of its variant picks falls in the band, and only in-band picks are chosen. The measured example, 4–8, effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
 | Final band | n/a | Unlocks of the whole seed, pads included. Slightly higher than the trial band. | [Ganon's Tower](ganons-tower-logic.md#bands) |
 
 ## Assumed in measurements
@@ -78,7 +78,7 @@ measurements use all of them, except that they were made with `open_forest = 'op
 | `hints` | `'none'` | `'always'` | Player's choice in the ruleset. The scripts must keep setting it to `'none'`, to skip hint generation. |
 | `shopsanity` deals per shop | 2 | n/a | The decided range is 1 or 2. |
 | `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | same | 73% of the deals cost 100 rupees or more and need a wallet. |
-| Trials | all selections of 2–4 trials in the 4–8 unlock band, equal odds per castle version | n/a | |
+| Trials | all selections of 2–4 trials with a variant pick in the 4–8 unlock band, equal odds per castle version, then per in-band pick | n/a | The pad and coverage results predate the picking rule and used the cheapest working set. |
 | `mq_dungeons_mode` | `'vanilla'` | `'vanilla'` | Player's choice in the ruleset. Ganon's Castle gets its coin flip. |
 | `blue_fire_arrows` | off | off | |
 | Gerudo card, Weird Egg, Zelda's Letter as progression | measured both ways | n/a | |

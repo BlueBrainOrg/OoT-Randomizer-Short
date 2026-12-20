@@ -195,9 +195,14 @@ def unlocks(s: dict[str, int]) -> int:
     return sum(s.values())
 
 
+def band_picks(table, trials, band=BAND) -> list[dict[str, int]]:
+    # Variant picks the ruleset may choose: one variant per trial, every item needed (a minimal working set), unlocks in the band.
+    return [s for s in working_sets(table, trials) if band[0] <= unlocks(s) <= band[1]]
+
+
 def band_selections(table, sizes=(2, 3, 4), band=BAND) -> list[tuple[str, ...]]:
-    return [sel for k in sizes for sel in combinations(TRIALS, k)
-            if band[0] <= min(map(unlocks, working_sets(table, sel))) <= band[1]]
+    # A selection is in the band when any of its variant picks is, not only its cheapest.
+    return [sel for k in sizes for sel in combinations(TRIALS, k) if band_picks(table, sel, band)]
 
 
 def kit_for(table, trials, entry: bool) -> dict[str, int]:
