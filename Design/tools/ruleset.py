@@ -67,7 +67,7 @@ def make_settings(seed: str, **overrides) -> Settings:
     s.update_seed(seed)
     values = dict(
         # decided
-        open_door_of_time='sot', starting_age='child', open_forest='open', open_kakariko='closed',
+        open_door_of_time='sot', starting_age='child', open_forest='fast', shuffle_kokiri_sword=True, open_kakariko='closed',
         zora_fountain='closed', bridge='open', shuffle_song_items='any', shuffle_ocarinas=True,
         shuffle_child_trade=['Weird Egg', 'Zeldas Letter'], shuffle_gerudo_card=True, logic_rules='glitchless',
         reachable_locations='all', allowed_tricks=[], shuffle_silver_rupees='vanilla', shuffle_ganon_bosskey='vanilla',

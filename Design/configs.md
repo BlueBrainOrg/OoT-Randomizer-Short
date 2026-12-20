@@ -20,13 +20,14 @@ Status:
 | `open_door_of_time` | `'sot'` | `'sot'` | Any Ocarina + Song of Time opens the Door of Time. Makes Ocarina and Song of Time always required, and MQ Forest trial free. | [Ganon's Tower](ganons-tower-logic.md#decisions) |
 | `starting_age` | `'child'` | `'child'` | The design starts as child and becomes adult as soon as possible. | [Index](index.md) |
 | Starting items | Lens of Truth, Stone of Agony, one Magic Meter | none | Lens and Stone are never requirements; both can be bypassed by knowledge anyway. Magic makes Lens usable from the start (its logic needs the Magic Meter); Double Magic stays in the pool. Lens also opens the castle scrub room; the Stone puts hidden grottos in logic without needing it. | [Ganon's Tower](ganons-tower-logic.md#decisions) |
-| `open_forest` | `'open'` | `'closed'` | A closed forest makes nearly everything depend on Kokiri Sword + Slingshot. See [child access](#child-access). | [Child access](#child-access) |
-| `open_kakariko` | `'closed'` | `'closed'` | Zelda's Letter opens Death Mountain for child Link, but explosives do too: Lost Woods → Goron City → Death Mountain → Dodongo's Cavern. So the letter only gates the area until the player has explosives. Adult always passes. | [Child access](#child-access) |
+| `open_forest` | `'fast'` | `'closed'` | Child Link can leave the forest from the start, but the Deku Tree stays closed until he owns the Kokiri Sword and a Deku Shield, so it can be opened or closed per seed. A closed forest makes nearly everything depend on Kokiri Sword + Slingshot. See [`open_forest`](#open_forest). | [Child access](#child-access) |
+| `shuffle_kokiri_sword` | on | on | Pinned because the Deku Tree lock depends on it: when off, the sword is always in its Kokiri Forest chest and only the Deku Shield gates the tree. | [Child access](#child-access) |
+| `open_kakariko` | `'closed'` | `'closed'` | Zelda's Letter opens Death Mountain for child Link, but explosives do too: Lost Woods → Goron City → Death Mountain → Dodongo's Cavern. The letter is [removed from the pool](item-pooling-and-placement.md#global-rules), so child Link needs explosives or Din's Fire. Adult always passes. | [Child access](#child-access) |
 | `zora_fountain` | `'closed'` | `'closed'` | Ruto's Letter, delivered as child, gates Zora's Fountain for both ages, so also Jabu (child) and the Ice Cavern (adult). | [Child access](#child-access) |
 | `bridge` | `'open'` | `'medallions'` | The bridge adds nothing to a seed's requirements. | [Ganon's Tower](ganons-tower-logic.md#requirements-per-trial) |
 | `shuffle_song_items` | `'any'` | `'song'` | With `'song'` every shaped seed fails: Song of Time has no song location the kit can reach. | |
-| `shuffle_ocarinas` | on | off | Removes the forced Lost Woods visit for Saria's Ocarina. Both Ocarinas go into the pool; one is always required, so the ruleset must keep it progression. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
-| `shuffle_child_trade` | Weird Egg, Zelda's Letter | none | Adds two checks (Malon's egg, Zelda's Letter) and removes most forced Hyrule Castle visits. The egg gates Zelda's courtyard, Song from Malon and Talon's chickens. Masks stay unshuffled. Idea: remove Zelda's Letter from the pool when the trials need explosives (the Bomb Bag, for Spirit) or Din's Fire, because those open Death Mountain without it. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
+| `shuffle_ocarinas` | on | off | Removes the forced Lost Woods visit for Saria's Ocarina. Both Ocarina locations are shuffled, but only [one Ocarina](item-pooling-and-placement.md#global-rules) goes into the pool. It is always required, so the ruleset must keep it progression. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
+| `shuffle_child_trade` | Weird Egg, Zelda's Letter | none | Adds two checks (Malon's egg, Zelda's Letter) and removes most forced Hyrule Castle visits. The egg gates Zelda's courtyard, Song from Malon and Talon's chickens. Masks stay unshuffled. Zelda's Letter itself is [removed from the pool](item-pooling-and-placement.md#global-rules); the setting stays on so that Zelda's check is shuffled. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
 | `shuffle_gerudo_card` | on | off | Gerudo Training Ground opens only once the card is found, wherever it is. The gate to the Wasteland needs it too. Leaving the card out of progression closes four areas for a seed: the Training Ground, Haunted Wasteland, Desert Colossus and Spirit Temple. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
 | Entrance shuffles | all off | off | All measurements assume the vanilla world layout. | |
 | `logic_rules` | `'glitchless'` | `'glitchless'` | Every requirement table uses the glitchless logic. | [Ganon's Tower](ganons-tower-logic.md#requirements-per-trial) |
@@ -68,8 +69,9 @@ Status:
 
 From the [pad](item-pooling-and-placement.md#pad-sizes) and
 [coverage](item-pooling-and-placement.md#setup) setups, and the scripts in [`tools/`](tools/README.md)
-(`make_settings` in `ruleset.py`). Settings in [Decided](#decided) are not repeated here: the current
-measurements use all of them. The values below were chosen for the measurements only.
+(`make_settings` in `ruleset.py`). Settings in [Decided](#decided) are not repeated here. The current
+measurements use all of them, except that they were made with `open_forest = 'open'`, before it became
+`'fast'`, and with two Ocarinas in the pool. The values below were chosen for the measurements only.
 
 | Setting | Assumed | Default | Notes |
 |---|---|---|---|
@@ -80,7 +82,7 @@ measurements use all of them. The values below were chosen for the measurements 
 | `mq_dungeons_mode` | `'vanilla'` | `'vanilla'` | Player's choice in the ruleset. Ganon's Castle gets its coin flip. |
 | `blue_fire_arrows` | off | off | |
 | Gerudo card, Weird Egg, Zelda's Letter as progression | measured both ways | n/a | |
-| Dungeon and Hideout keys | all progression | n/a | The step that removes keys of inactive dungeons is a draft. |
+| Dungeon and Hideout keys | all progression | n/a | The rule that removes the [keys of closed dungeons](item-pooling-and-placement.md#global-rules) came later. |
 | `tokensanity`, `shuffle_pots` | off | same | Tower pots only get junk if pot shuffle is on. |
 
 ## Ruleset mechanisms instead of settings
@@ -95,6 +97,9 @@ Behaviour the ruleset needs that no setting provides:
 | Junk locked in skipped trials and the tower | `disabled_locations` still allows progression items as long as the game stays beatable. | [Ganon's Tower](ganons-tower-logic.md#junk-in-the-castle) |
 | Shaped pool: only the required items, the padding and the items that stay progression by design are progression; `advancement` is switched off for the rest | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#shaped-pool) |
 | Active dungeons per seed, keys and entry items of the others removed (draft) | Key settings cover every dungeon at once, and `reachable_locations = 'beatable'` only makes unneeded items unobtainable by chance. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
+| Only one Ocarina in the pool, junk for the second | `shuffle_ocarinas` adds both. | [Item pooling](item-pooling-and-placement.md#global-rules) |
+| Key ring and boss key removed when their dungeon is closed to both ages in a seed | Key settings cover every dungeon at once. | [Item pooling](item-pooling-and-placement.md#global-rules) |
+| Unneeded trial items and Zelda's Letter removed from the pool | Pool settings can't remove single items based on the trials. | [Item pooling](item-pooling-and-placement.md#global-rules) |
 
 ## Under consideration
 
@@ -174,8 +179,8 @@ up, a third wallet joins the pool.
 - Four shops are open to child Link from the start, which adds weight to areas that are already
   visited often. The Market shops are child only, so they can send an adult player back.
 - The Deku Shield is not locked to the Kokiri Shop. Only one `Buy Deku Shield` is guaranteed, and it
-  can land in an adult-only shop or Zora's Domain. That can put the parts of the Deku Tree that need
-  it (the vanilla Slingshot room, and Queen Gohma in both versions) out of reach for a seed.
+  can land in an adult-only shop or Zora's Domain. With `open_forest = 'fast'` that closes the whole Deku
+  Tree for a seed, so a seed that needs the tree needs the shield preset in a shop child Link can reach.
 - The trial requirements don't change: bought Blue Fire still needs a Bottle, and bought Bombchus
   need the Bomb Bag first (`free_bombchu_drops` off).
 
@@ -210,13 +215,13 @@ Survey of the settings that open or close areas for Young Link. `open_forest`,
 
 Settings that only create or remove forced visits: `shuffle_ocarinas`, `shuffle_child_trade`
 (Weird Egg gates the castle garden; Zelda's Letter as a starting item skips child Zelda),
-`shuffle_kokiri_sword`, `shuffle_beans` / `plant_beans`. Settings that reshape travel rather than
+`shuffle_kokiri_sword` ([decided](#decided)), `shuffle_beans` / `plant_beans`. Settings that reshape travel rather than
 lock areas (`spawn_positions`, `owl_drops`, `warp_songs`, entrance shuffles, `dungeon_shortcuts`)
 are out of scope for now.
 
 ### `open_forest`
 
-Decided: `open`. The other values are kept for reference.
+Decided: `fast`. The other values are kept for reference.
 
 Two gates: Mido in front of the Deku Tree (`Overworld.json:207`) and the Kokiri boy on the bridge
 to Hyrule Field (`can_leave_forest`, `LogicHelpers.json:48`).
@@ -240,8 +245,9 @@ to Hyrule Field (`can_leave_forest`, `LogicHelpers.json:48`).
   entrance shuffle.
 - Beating Gohma as child in vanilla Deku Tree needs Kokiri Sword, Deku Shield, Slingshot and sticks,
   so `closed` puts the sword and Slingshot inside the forest area.
-- `closed_deku` / `fast` would make the Deku Tree a switchable area: keep the Kokiri Sword out of
-  progression and nothing required lands there.
+- `closed_deku` / `fast` make the Deku Tree a switchable area: keep the Kokiri Sword out of
+  progression and nothing required lands there. A player who finds a non-progression sword can still
+  open it.
 
 ### Item gates for child areas
 
@@ -251,8 +257,8 @@ shaped pool:
 | Area | Gate |
 |---|---|
 | Lake Hylia, Gerudo Valley, Lon Lon Ranch, Market | none once out of the forest |
-| Deku Tree | none with the decided `open_forest = 'open'` (otherwise Kokiri Sword) |
-| Death Mountain, Goron City, Dodongo's Cavern from Kakariko | Zelda's Letter (`open_kakariko` not `open`) |
+| Deku Tree | Kokiri Sword + Deku Shield (`open_forest` not `open`) |
+| Death Mountain, Goron City, Dodongo's Cavern from Kakariko | Zelda's Letter (`open_kakariko` not `open`), which is removed from the pool, so closed for child Link |
 | Goron City and Death Mountain from Lost Woods | explosives or Din's Fire (Dodongo's Cavern also needs explosives or the Goron's Bracelet) |
 | Zora's River past the entrance | explosives, or diving from Lost Woods |
 | Zora's Domain | Zelda's Lullaby, or Silver Scale from Lake Hylia / Lost Woods |

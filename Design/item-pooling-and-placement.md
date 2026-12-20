@@ -11,10 +11,26 @@ Decided: the item pool is shaped. The progression items are:
 
 - the items of the chosen trials and [variants](ganons-tower-logic.md#decisions);
 - the fixed set: Bow, Light Arrows, Ocarina and Song of Time;
-- whatever padding the seed gets.
+- whatever padding the seed gets;
+- the key rings and boss keys that stay in the pool, see the [global rules](#global-rules);
+- the Weird Egg.
 
-Dungeon keys and the entry items (Gerudo card, Weird Egg, Zelda's Letter) are still open; see the
-[draft](#ruleset-step-before-the-fill-draft) and the [open questions](#open-questions).
+Whether the Gerudo card is progression waits for the Adult Link quest, since only adult Link can use it;
+see the [open questions](#open-questions).
+
+## Global rules
+
+Decided. These apply to every seed, whatever the trials, pads or focus dungeon.
+
+| Rule | Why |
+|---|---|
+| Only one Ocarina goes into the item pool. | Vanilla has two and either one works, so a second copy lets the player skip wherever the first was placed. Both Ocarina locations stay shuffled ([`shuffle_ocarinas`](configs.md#decided)); junk replaces the second copy, so the pool still matches the number of locations. No setting does this, so the ruleset has to. |
+| A dungeon's key ring and boss key are removed from the pool only when the dungeon is closed to both child and adult Link in that seed. Junk replaces them. The Thieves' Hideout key ring follows the same rule. | Finding a key then tells the player its dungeon is open this seed, and no keys go missing that adult Link could use. "Closed" means that no check inside can be reached with all the seed's progression items, so this is decided after the trials and pads are picked. The ring of the [focus dungeon](young-link-quest.md#focus-dungeon) always stays. Ganon's Castle isn't affected: its ring is [locked on a scrub](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) and its boss key stays in the tower. |
+| Every key ring and boss key that stays in the pool is progression. | It can always be found, and required items can be placed behind the doors it opens. |
+| [Trial items](ganons-tower-logic.md#sometimes-required-depends-on-the-castle-version-and-the-active-trials) the seed doesn't need are removed from the pool. Junk replaces them. | Otherwise the player could find one by luck, read it as a requirement, or open areas that are meant to stay closed (the Bomb Bag opens Death Mountain for child Link). Progressive items keep only the copies the seed needs: one Progressive Hookshot when the Hookshot is enough. An exception for items picked as a pad is [still open](#open-questions). |
+| Spare copies of other required items (Bow, Bomb Bag, bottles) stay in the pool. | They open nothing new, the Bow and Bomb Bag upgrades are useful, and a second copy makes a required item easier to find. |
+| Zelda's Letter is removed from the pool. Junk replaces it. | It opens Death Mountain and Goron City for child Link, which works against keeping areas closed; adult Link gets there without it. Zelda still gives a shuffled item. Side effect: the Mask Shop stays closed, so the Deku Theater Skull Mask check can't be reached. |
+| The Weird Egg is progression. | It opens 5 checks for child Link (Zelda's Letter, Impa, Malon, Saria, Talon's Chickens) and nothing else. |
 
 ## Pads
 
@@ -22,7 +38,10 @@ A pad is an extra progression item on top of what the trials require. Pads take 
 band to the slightly higher [final band](ganons-tower-logic.md#bands). They add variance, and are
 probably needed to make the child Link section meaningful.
 
-Which items can be pads is undecided. The preference is to use only items that Ganon's Castle never
+Decided: the Bomb Bag is never a pad. The player would read it as a trial requirement, and it opens too much
+(16 locations on average, see [pad sizes](#pad-sizes)).
+
+Which other items can be pads is undecided. The preference is to use only items that Ganon's Castle never
 requires, because the player reads a trial item as a requirement. The other candidates are trial items
 this seed doesn't need, including those of unused variants.
 
@@ -51,6 +70,10 @@ opens, and pads can chain. The culled playthrough (`Spoiler.create_playthrough`)
 that really gated something.
 
 ### Pad sizes
+
+> **Measured before `open_forest` changed from `'open'` to `'fast'`.** The kit now reaches fewer locations, because the
+> Deku Tree is closed without the Kokiri Sword. The Kokiri Sword, listed below as not usable, now opens the
+> tree together with a Deku Shield. Not measured again yet.
 
 Measured with the logic engine and the [decided settings](configs.md#decided)
 ([`pads.py`](tools/README.md)). Replaces the first measurement, which used one fixed kit and older
@@ -164,6 +187,9 @@ Coverage is counted in hint areas. Only about 101 regions set `hint`; the rest g
 is entered from. `RegionType` can't be used: every region is `Overworld`.
 
 ### Setup
+
+> **Measured before `open_forest` changed from `'open'` to `'fast'`.** In the shaped pools the Deku Tree is now closed,
+> so its visits move to other areas. Not measured again yet.
 
 - The pad-measurement setup above. Each seed flips a coin for the castle version, then picks evenly
   among that version's selections in the 4–8 unlock band.
@@ -327,8 +353,9 @@ In the shaped pools the trials decide the rest:
 - The kit holds every variant of the active trials, where the ruleset will pick one, and no seed has
   pads. The two pull in opposite directions: a single variant opens less, pads open more.
 - The other dungeons are vanilla. With MQ dungeons, which the player may pick, the dungeon rows change.
-- All keys are progression. The draft step below, which removes the keys of inactive dungeons, isn't
-  measured.
+- All keys are in the pool as progression. Removing the keys of closed dungeons
+  ([global rules](#global-rules)) isn't measured.
+- The pool still had two Ocarinas; the [one-Ocarina rule](#global-rules) came later.
 - Spare copies of a kit item (Bow, Bomb Bag, bottles, the second Ocarina) stay progression; only the
   Hookshot and Strength upgrades are limited to the number the trials need.
 - The first run is not comparable one to one: it also had a vanilla castle only, 2–3 trials without
@@ -362,9 +389,9 @@ Some things have to happen earlier, while the world is built, because the logic 
 2. Detect the required items from the active trials and their variants
    ([how](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items)).
 3. Pick the padding and the active dungeons for the seed.
-4. Remove the keys (key ring and boss key) and entry items of the inactive dungeons from the pool.
-   Replace them with junk one for one, so the pool still matches the number of locations. Keep an
-   entry item if the trials or another active area need it.
+4. Apply the [global rules](#global-rules) to the pool: remove the second Ocarina, Zelda's Letter, the
+   unneeded trial items and the keys of closed dungeons. Replace them with junk one for one, so the pool
+   still matches the number of locations. The Gerudo card is still open.
 5. Switch off `advancement` for the other items the seed shouldn't depend on.
 6. Check with the logic engine that the seed is beatable and that there are enough reachable
    locations for the progression items. If not, go back to step 3.
@@ -409,20 +436,17 @@ Found while building the measurement scripts; the ruleset step has to respect bo
 
 ## Open questions
 
-- Which items can be pads: only items the castle never requires (preferred), or also trial items this
-  seed doesn't need.
+- Which items can be pads, besides the Bomb Bag, which can't: only items the castle never requires (preferred), or also trial items this
+  seed doesn't need. Keeping some of those could add variety; the rest are
+  [removed from the pool](#global-rules).
 - Whether the items of unused variants (Din's Fire when Fire Arrows were picked, ...) may come in as
   padding.
 - Forced pads vs. pads left to chance, and how many pad unlocks a seed may get. The second follows from
   the [trial and final bands](ganons-tower-logic.md#bands), whose values are open.
-- Whether the Gerudo card, Weird Egg and Zelda's Letter are progression in the shaped pool. On, they add
-  1.2 visited areas per seed and open the Gerudo side in about half the seeds.
-- Whether trial items that are neither required nor padding are removed or stay in the pool as
-  non-progression.
+- Whether the Gerudo card is progression in the shaped pool. It opens the Gerudo side in about half the
+  seeds. Waits for the Adult Link quest.
 - Coverage targets: how many areas a seed should visit, which dungeons a seed may switch on, and
   whether the fill picks areas before locations.
-- Whether Zelda's Letter is removed from the pool when the trials need explosives or Din's Fire,
-  which open Death Mountain for child Link without it.
 - [Shopsanity](configs.md#shopsanity) is decided, its details aren't: 1 or 2 special deals per shop
   (the same for every shop or not), the prices and whether wallets are pads, and which slots the
   ruleset presets and with what.

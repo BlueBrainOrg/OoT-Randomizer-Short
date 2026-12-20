@@ -20,6 +20,9 @@ They use the settings in [configs](../configs.md), including the values
 | `collect.py` | `collect.py <dir>`: merges `pads_<version>.json` and `<mode>_<chunk>.json` files into `results/` and reports failed or inconsistent seeds. |
 | `report.py` | Prints the pad and coverage tables from `results/`. |
 | `areas.py` | Areas the whole kit can't enter, and which areas single items open. Also the shop price shares. |
+| `child_dungeons.py` | What each set of pads opens in the child dungeons and elsewhere, before becoming adult. Prints the numbers in the [Young Link quest](../young-link-quest.md#child-dungeons). About a minute. |
+
+The stored results were made with `open_forest = 'open'`; `ruleset.py` now uses `'fast'`.
 
 | Result | Contents |
 |---|---|
