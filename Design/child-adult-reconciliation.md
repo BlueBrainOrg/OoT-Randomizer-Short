@@ -18,15 +18,16 @@ progression item of the seed. 17 areas are open in every seed, so at most 18 can
   fine in one seed and open too much in another, depending on the trials.
 - **Where it applies**: when the [adult focus dungeons are picked](adult-link-quest.md#picking-by-exterior-checks).
   A dungeon only joins if the seed still has enough locked areas with it.
-- **Fallback**: if no single adult focus dungeon meets the limit, the seed gets the one that leaves the most areas
-  locked.
+- **Fallback**: the first adult focus dungeon has to be a [boss dungeon](adult-link-quest.md#adult-boss). If no boss dungeon
+  meets the limit, the seed gets the boss dungeon that leaves the most areas locked.
 
 The limit goes into the ruleset's [config files](implementation-notes.md#config-files).
 
 ### Combinations most affected
 
 For reference, the combinations that lock fewer than 10 areas on average. They aren't banned, but the limit will reject
-them often. Combinations of one or two adult focus dungeons were measured, three were not.
+them often. The list covers one or two adult focus dungeons. The focus tree
+holds sets of three as well, but a seed never gets more than [two](adult-link-quest.md#decisions).
 
 | Child focus | Adult focus dungeons below 10 on average | Share |
 |---|---|---|

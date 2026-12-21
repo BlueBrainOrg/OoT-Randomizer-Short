@@ -2,7 +2,7 @@
 
 Part of the [short ruleset design](index.md).
 
-Only partly designed: the details wait for the Young Link and Adult Link quests. This document holds
+The shaped pool, global rules, pads and leftover items are decided; the order of the ruleset step is a draft. This document holds
 the decisions so far, a summary of the measurements behind them, and a draft of the ruleset step.
 The measurement data is in [item pooling: measurements](item-pooling-and-placement-measurements.md).
 
@@ -15,7 +15,8 @@ Decided: the item pool is shaped. The progression items are:
 - one Progressive Wallet, the [wallet pad](#wallet-pad);
 - whatever other [pads](#pads) the seed gets, the Gerudo card included when it is one;
 - the key rings and boss keys that stay in the pool, see the [global rules](#global-rules);
-- the Weird Egg.
+- the Weird Egg;
+- the [spare copies](#global-rules) of a required Bow, Bomb Bag or bottle.
 
 ## Global rules
 
@@ -28,7 +29,7 @@ Decided. These apply to every seed, whatever the trials, pads or focus dungeon.
 | Every key ring and boss key that stays in the pool is progression. | It can always be found, and required items can be placed behind the doors it opens. |
 | [Trial items](ganons-tower-logic.md#sometimes-required-depends-on-the-castle-version-and-the-active-trials) the seed doesn't need are removed from the pool. Junk replaces them. | Otherwise the player could find one by luck, read it as a requirement, or open areas that are meant to stay closed (the Bomb Bag opens Death Mountain for child Link). Progressive items keep only the copies the seed needs: one Progressive Hookshot when the Hookshot is enough. Exception: an item picked as a [pad](#pads) stays, as progression. |
 | Other items that could open a closed area are removed in the seeds where they would do harm, unless they are [pads](#pads). Junk replaces them. The rule per item is under [leftover items](#leftover-items-that-open-areas). | Closed areas then stay closed even for a player with lucky finds. |
-| Spare copies of other required items (Bow, Bomb Bag, bottles) stay in the pool. | They open nothing new, the Bow and Bomb Bag upgrades are useful, and a second copy makes a required item easier to find. |
+| Spare copies of other required items (Bow, Bomb Bag, bottles) stay in the pool, as progression. | They open nothing new, the Bow and Bomb Bag upgrades are useful, and a second copy makes a required item easier to find. As progression they always land in a spot the seed can reach. |
 | Zelda's Letter is removed from the pool. Junk replaces it. | It opens Death Mountain and Goron City for child Link, which works against keeping areas closed; adult Link gets there without it. Zelda still gives a shuffled item. Side effect: the Mask Shop stays closed, so the Deku Theater Skull Mask check can't be reached. |
 | The Gerudo card is progression when it is picked as a [pad](#pads), and removed from the pool otherwise. Junk replaces it. | It opens the Training Ground, the Haunted Wasteland, the Desert Colossus and the Spirit Temple's desert entrance, so those stay closed unless the seed uses it. It is the main pad of the Training Ground as an [adult focus dungeon](adult-link-quest.md#what-each-one-costs). |
 | Shops never sell tunics. Other regular shop items replace `Buy Goron Tunic` and `Buy Zora Tunic`. | With the [wallet pad](#wallet-pad), adult Link could buy the Goron Tunic, skip the one placed in the seed and open Fire Temple checks. A tunic now has to be found. Nothing gets stuck: Like Likes don't steal tunics in the randomizer (`ASM/src/hacks.asm:1337`). A found tunic can still be a special deal. |
@@ -186,13 +187,14 @@ caveats: [world coverage](item-pooling-and-placement-measurements.md#world-cover
   for its extra checks.
 - **Area-first fill**: pick an area, then a location in it. This flattens GTG against areas with
   one location and can cap items per area.
-- **A coverage budget for the child phase**, decided in the Young Link quest instead of left to
-  where Ocarina and Song of Time land.
+- **Focus dungeons and the locked area limit** (decided): the [child](young-link-quest.md#focus-dungeon) and
+  [adult](adult-link-quest.md#adult-focus-dungeons) focus dungeons decide which dungeons a seed opens, and the
+  [locked area limit](child-adult-reconciliation.md#locked-area-limit) how much stays closed.
 
 ## Ruleset step before the fill (draft)
 
-> **Draft.** A proposal, not decided and not implemented. Order, rules and names may all change. Only
-> the [shaped pool](#shaped-pool) itself is decided.
+> **Draft.** The order of the steps and where they run are a proposal, and nothing is implemented. The rules the steps apply
+> are decided in the sections and documents they link to.
 
 Goal: each playthrough uses a small part of the game. The ruleset shapes the item pool before the
 fill, so the fill itself needs no changes.
@@ -283,5 +285,4 @@ Found while building the measurement scripts; the ruleset step has to respect al
 
 - Tuning only: forced pads or pads left to chance, and how many pad unlocks a seed may get. Both are
   [config values](implementation-notes.md#config-files).
-- Coverage targets: how many areas a seed should visit, which dungeons a seed may switch on, and
-  whether the fill picks areas before locations.
+- Coverage targets: how many areas a seed should visit, and whether the fill picks areas before locations.

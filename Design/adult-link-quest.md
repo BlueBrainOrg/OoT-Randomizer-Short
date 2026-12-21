@@ -82,20 +82,22 @@ Packages hardly overlap, so each adult focus dungeon adds its own cost. Dependin
 for one, 6.4–10.8 for two and 9.4–14.7 for three, keys included (see
 [several focus dungeons](adult-link-quest-measurements.md#several-focus-dungeons)).
 
-For scale, a seed now has about 13 progression pickups before any adult pad: 4 fixed (Bow, Light Arrows,
-Ocarina, Song of Time), the Weird Egg, 6 from the trials on average, and about 2 from the child focus
-dungeon. For comparison, a full-pool playthrough needs about 23 items, keys not counted
+For scale, a seed now has about 14 progression pickups before any adult pad: 4 fixed (Bow, Light Arrows,
+Ocarina, Song of Time), the Weird Egg, the [wallet pad](item-pooling-and-placement.md#wallet-pad), 6 from the trials on
+average, and about 2 from the child focus dungeon. For comparison, a full-pool playthrough needs about 23 items, keys not counted
 ([world coverage](item-pooling-and-placement-measurements.md#results)).
 
 Compare the "without keys" column with those 23 items; the pickup cap counts the keys. The comparison leans slightly
-against the short ruleset: its numbers count every progression item placed, the 23 only what the playthrough needed.
+against the short ruleset: its numbers count all of these items, the 23 only what the playthrough needed.
+Left out of the table: spare copies, and keys other than those of the adult focus dungeons. The child focus dungeon's key
+ring adds one more pickup in Bottom of the Well and Spirit Temple seeds.
 
-| Adult focus dungeons | Pickups added, keys included | Progression pickups per seed, keys included | Per seed, without keys | Notes |
+| Adult focus dungeons | Pickups added, keys included | Progression pickups per seed, adult focus keys included | Per seed, without keys | Notes |
 |---|---|---|---|---|
-| 0 | 0 | about 13 | about 13 | Adult Link only visits the trial items' locations. |
-| 1 | 3–6 | about 16–19 | about 15–18 | Fits a final band slightly above the trial band. How far above it lies is [open](ganons-tower-logic.md#open-questions). |
-| 2 (maximum) | 6.4–10.8 | about 19–24 | about 17–22 | Shorter than a normal seed, but the most expensive pairs come close. |
-| 3 | 9.4–14.7 | about 22–28 | about 19–25 | Often as long as a normal seed. For reference: this is why the maximum is 2. |
+| 0 | 0 | about 14 | about 14 | Adult Link only visits the trial items' locations. |
+| 1 | 3–6 | about 17–20 | about 16–19 | Fits a final band slightly above the trial band. How far above it lies is [open](ganons-tower-logic.md#open-questions). |
+| 2 (maximum) | 6.4–10.8 | about 20–25 | about 18–23 | Mostly shorter than a normal seed, but the most expensive pairs are about as long. |
+| 3 | 9.4–14.7 | about 23–29 | about 20–26 | Often as long as a normal seed. For reference: this is why the maximum is 2. |
 
 **A pickup cap of 8 strongly favours Forest, Fire and the Training Ground.** Only the three pairs among them stay under
 8 on average (6.4–6.8). Pairs with Water, Spirit or Shadow average 8.1 or more, so they only fit in the seeds where they
@@ -150,8 +152,8 @@ Data: [individual cap](adult-link-quest-measurements.md#individual-cap).
 are often as long as a normal seed ([how many](#how-many-focus-dungeons)).
 
 **Locked area limit** (decided, configurable, default 10): on top of the caps, a dungeon only joins if at least 10 hint areas
-stay locked in the seed. This also applies to the first dungeon; if none meets the limit, the one that leaves the most
-areas locked is picked. See [child-adult reconciliation](child-adult-reconciliation.md#locked-area-limit).
+stay locked in the seed. This also applies to the first dungeon; if no [boss dungeon](#adult-boss) meets the limit, the one
+that leaves the most areas locked is picked. See [child-adult reconciliation](child-adult-reconciliation.md#locked-area-limit).
 
 #### Adult boss
 
@@ -163,7 +165,6 @@ that also opens the boss. Data: [adult boss](adult-link-quest-measurements.md#ad
   Container check, so the player has to beat the boss. It isn't possible when every candidate is itself needed to reach the
   boss; the check then stays a normal one.
 - If no boss dungeon meets the locked area limit, the fallback picks among the boss dungeons too.
-
 - Forest and Fire reach their boss with the "most" package in nearly every seed, so they cost nothing
   extra. Morpha needs the Longshot, Bongo Bongo Zelda's Lullaby (11 checks outside), and Twinrova the Bomb
   Bag (Bomb Bag seeds only).

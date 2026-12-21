@@ -104,7 +104,8 @@ The same figures with the Light trial banned, recomputed on 2026-12-21 from the 
 
 ### Limiting to a 4–8 unlock band
 
-An example of a [trial band](ganons-tower-logic.md#bands), used for the measurements. Not a decided value.
+The default [trial band](ganons-tower-logic.md#bands), used for the measurements. It is a
+[config value](implementation-notes.md#config-files), so it can still change.
 
 Measured with the [picking rule](ganons-tower-logic.md#bands) and the Light trial
 [banned](ganons-tower-logic.md#decisions). A selection is kept when any of its variant picks falls in
@@ -222,4 +223,4 @@ Chance that each item is required, without a ban and with Light banned:
 - The cost of banning Light: half the selections, and 30 distinct required sets instead of 53, so
   trial combinations repeat more often. The "neither" seeds, the weakest child phase, double to 10%.
 - Banning Light in one version only lands in between (Gauntlets 56–60%, 41–45 distinct sets).
-- The numbers are for the 4–8 example band; another band changes them.
+- The numbers are for the default 4–8 band; another band changes them.

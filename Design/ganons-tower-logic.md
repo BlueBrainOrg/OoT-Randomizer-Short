@@ -252,7 +252,7 @@ strings isn't practical: compiled rules are lambdas with settings already substi
 
 How much the required items vary between trial selections, computed from the
 [requirements per trial](#requirements-per-trial) and checked by probing the logic engine. Full tables,
-unlock counts and the example 4–8 band: [variance](ganons-tower-logic-measurements.md#variance).
+unlock counts and the default 4–8 band: [variance](ganons-tower-logic-measurements.md#variance).
 
 - 11 items can be required by the trials: Hookshot/Longshot, Golden Gauntlets, Megaton Hammer, Bottle,
   Bomb Bag, Mirror Shield, Fire Arrows, Din's Fire, Goron Tunic, Hover Boots.
@@ -263,7 +263,7 @@ unlock counts and the example 4–8 band: [variance](ganons-tower-logic-measurem
   Ocarina and Song of Time add 4 fixed pickups on top. For 2–4 trials the cheapest working set costs
   6.4 unlocks on average (1–11, without Light), about 2 more per extra trial; Golden Gauntlets drive most of the
   spread. MQ is cheaper than vanilla.
-- With Light [banned](#decisions), the example 4–8 band keeps 29 of the 50 selections of 2–4 trials
+- With Light [banned](#decisions), the default 4–8 band keeps 29 of the 50 selections of 2–4 trials
   (mean 6.0 unlocks): about half the seeds have 2 trials, 38% have 3, 10% have 4. Golden Gauntlets are
   forced in 12 of them (required in 42% of the seeds); Hover Boots are only ever an alternative. Three
   vanilla selections (Forest, Water and Shadow combinations) are kept only through a dearer variant;
@@ -294,7 +294,8 @@ These two only need tuning, because the bands are [config values](implementation
 
 - **How far the final band lies above the trial band.** The first idea was slightly higher, which fits about one
   adult focus dungeon. The [default caps](adult-link-quest.md#child-focus-weights) of the Adult Link quest
-  give two in most seeds: about 6.6 adult pickups and 2 for the child focus, on top of about 6 from the trials.
+  give two in most seeds: about 6.6 adult pickups, 2 for the child focus and the
+  [wallet pad](item-pooling-and-placement.md#wallet-pad), on top of about 6 from the trials.
 - **Whether key rings and boss keys count in the final band.** The adult pickup numbers include them; the band is
   defined as trial unlocks plus pads.
 

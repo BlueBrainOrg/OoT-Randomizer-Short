@@ -9,7 +9,8 @@ Status:
 
 - **Decided**: chosen in a design document, or here when no source is given.
 - **Player's choice**: left to the player; the ruleset doesn't pin it.
-- **Pinned, value open**: the ruleset must fix it, but the value isn't chosen yet.
+- **Config value**: fixed by the ruleset through its [config files](implementation-notes.md#config-files), with a default that
+  can still be tuned.
 - **Assumed**: used for measurements or reasoning, not decided. Results that depend on it may
   change.
 
@@ -74,19 +75,20 @@ Decided: any setting that adds checks or changes logic, and isn't listed above, 
 | `damage_multiplier`, `deadly_bonks`, `no_collectible_hearts` | `'normal'`, `'none'`, off | Difficulty options. The first two can change logic, mostly at `'quadruple'` and `'ohko'`, where some checks ask for a Fairy, Nayru's Love or the Goron Tunic. The ruleset probes the logic engine per seed, so it follows them; Nayru's Love isn't progression, so checks that only it makes safe get nothing required. The requirement tables and measurements use the defaults. | [Pinned to their default](#settings-pinned-to-their-default) |
 | Cosmetic and comfort settings | default | Everything that neither adds checks nor changes logic: hint texts and distribution, chest appearances, cutscene and speed options, ice traps. | |
 
-## Pinned, value open
+## Config values
 
 | Setting | Default | What depends on it | Source |
 |---|---|---|---|
-| Trial band | n/a | [Config value](implementation-notes.md#config-files), default 4–8. How many unlocks the chosen trials and variants may require, and with that the number of trials. The rule is decided: a selection is allowed when any of its variant picks falls in the band, and only in-band picks are chosen. The Light trial is banned. The measured example, 4–8, effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
+| Trial band | n/a | [Config value](implementation-notes.md#config-files), default 4–8. How many unlocks the chosen trials and variants may require, and with that the number of trials. The rule is decided: a selection is allowed when any of its variant picks falls in the band, and only in-band picks are chosen. The Light trial is banned. The default effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
 | Final band | n/a | [Config value](implementation-notes.md#config-files), not enforced until one is chosen. Unlocks of the whole seed, pads included. | [Ganon's Tower](ganons-tower-logic.md#bands) |
 
 ## Assumed in measurements
 
 From the [pad](item-pooling-and-placement-measurements.md#pad-sizes) and
 [coverage](item-pooling-and-placement-measurements.md#setup) setups, and the scripts in [`tools/`](tools/README.md)
-(`make_settings` in `ruleset.py`). Settings in [Decided](#decided) are not repeated here; all current measurements use them, and the
-[global rules](item-pooling-and-placement.md#global-rules). The values below were chosen for the measurements only.
+(`make_settings` in `ruleset.py`). Settings in [Decided](#decided) are only repeated here where the measurements
+deviate from them, because they were decided later; all other decided settings are used as they are, and so are the
+[global rules](item-pooling-and-placement.md#global-rules) unless a measurement says otherwise.
 
 | Setting | Assumed | Default | Notes |
 |---|---|---|---|
@@ -108,8 +110,8 @@ Behaviour the ruleset needs that no setting provides:
 | Coin flip vanilla / MQ for Ganon's Castle only | `mq_dungeons_mode` can't randomize one dungeon alone. The flip overrides the player's `mq_dungeons_mode` choice for the castle. | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
 | Detection of the trial variants, then selection of trials and one variant per trial inside the band; the Light trial is never selected | `trials_random` picks a count, not a selection filtered on unlocks, and can't exclude a trial. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
 | Key ring locked onto a castle scrub when an active trial needs it, removed otherwise; junk on the other scrubs | `shuffle_scrubs = 'off'` sells vanilla items; any other value shuffles every scrub. `shuffle_smallkeys` covers every dungeon at once, so the castle ring has to be taken out of the pool. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
-| Junk locked in skipped trials and the tower | `disabled_locations` still allows progression items as long as the game stays beatable. | [Ganon's Tower](ganons-tower-logic.md#junk-in-the-castle) |
-| Shaped pool: only the required items, the pads and the items that stay progression by design are progression; `advancement` is switched off for the rest | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#shaped-pool) |
+| Junk locked in skipped trials and the tower, except the skipped trial spots that get [tokens](#skulltula-side-quest) | `disabled_locations` still allows progression items as long as the game stays beatable. | [Ganon's Tower](ganons-tower-logic.md#junk-in-the-castle) |
+| Shaped pool: only the required items, their [spare copies](item-pooling-and-placement.md#global-rules), the pads and the items that stay progression by design are progression; `advancement` is switched off for the rest | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#shaped-pool) |
 | Active dungeons per seed; the keys of the others and the [leftover items](item-pooling-and-placement.md#leftover-items-that-open-areas) that would open them removed | Key settings cover every dungeon at once, and `reachable_locations = 'beatable'` only makes unneeded items unobtainable by chance. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
 | Child and adult focus dungeons picked by weights, caps, a maximum and the locked area limit; the first adult one has a boss | No setting picks dungeons to open per seed. | [Young Link quest](young-link-quest.md#focus-dungeon), [Adult Link quest](adult-link-quest.md#picking-by-exterior-checks) |
 | Ocarina or Song of Time placed in the child focus dungeon, and a required item behind an adult boss and in the second adult focus dungeon when possible | No setting ties a required item to a dungeon picked per seed. | [Young Link quest](young-link-quest.md#focus-dungeon), [Adult Link quest](adult-link-quest.md#adult-boss) |
@@ -141,7 +143,7 @@ Targets: the 40-token reward should be obtainable in nearly every seed, the 50-t
 has to offer every reward.
 
 Two token deals per shop aren't enough for that. With 60 tokens spread evenly, the 40-token reward is possible in only
-12–17% of the seeds, because most tokens land in closed areas ([measurements](configs-measurements.md#reward-chances)).
+11–16% of the seeds, because most tokens land in closed areas ([measurements](configs-measurements.md#reward-chances)).
 Therefore:
 
 - **Steering**: the ruleset places a configurable share, by default 60%, of the tokens left after the shops and skipped trials in checks the seed can reach, and the rest
@@ -206,7 +208,7 @@ seed can't reach, such as Zora's Domain while it is closed.
 
 Survey of the settings that open or close areas for Young Link. `open_forest`,
 `open_kakariko`, `zora_fountain`, `starting_age`, `shuffle_ocarinas`, `shuffle_child_trade` and entrance shuffles are
-[decided](#decided); the rest belongs to the Young Link quest.
+[decided](#decided); the rest is [pinned to its default](#settings-pinned-to-their-default).
 
 ### Settings that lock or unlock child areas
 
@@ -223,7 +225,7 @@ Settings that only create or remove forced visits: `shuffle_ocarinas`, `shuffle_
 (Weird Egg gates the castle garden; Zelda's Letter as a starting item skips child Zelda),
 `shuffle_kokiri_sword` ([decided](#decided)), `shuffle_beans` / `plant_beans`. Settings that reshape travel rather than
 lock areas (`spawn_positions`, `owl_drops`, `warp_songs`, entrance shuffles, `dungeon_shortcuts`)
-are out of scope for now.
+stay off or at their default as well.
 
 ### `open_forest`
 

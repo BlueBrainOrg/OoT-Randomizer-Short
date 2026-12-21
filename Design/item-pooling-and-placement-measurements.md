@@ -15,8 +15,8 @@ Setup:
 - Every variant pick in the [4–8 unlock band](ganons-tower-logic-measurements.md#limiting-to-a-48-unlock-band): 57
   picks from 29 trial selections (15 vanilla, 14 MQ), with 2 worlds each because shop prices are random: 114
   worlds. Averages count every selection equally, split evenly over its picks.
-- The settings that are still open use the [values assumed for measurements](configs.md#assumed-in-measurements):
-  2 special deals per shop at default prices, the other dungeons vanilla.
+- Settings decided after the measurement, or left to the player, use the
+  [values assumed for measurements](configs.md#assumed-in-measurements): 2 special deals per shop at default prices, the other dungeons vanilla.
 - The castle is locked as designed: junk in the skipped trials, the key ring on a castle scrub only when an active
   trial needs it. Gossip stones are not counted. 266 item locations remain on average (262–273).
 - **Kit**: the items of the seed's variant pick, plus Bow, Light Arrows, Ocarina, Song of Time, the Weird Egg and
@@ -320,8 +320,8 @@ In the shaped pools the trials decide the rest:
 
 - The later [leftover items](item-pooling-and-placement.md#leftover-items-that-open-areas) rule isn't applied: those items
   were in the pool as non-progression.
-- Several values are assumptions for settings that are still open (shop deals and prices, trial
-  band); see [configs](configs.md#assumed-in-measurements).
+- The shop prices and token deals were decided later and aren't in these numbers, and the trial band is a config value
+  that can still change; see [configs](configs.md#assumed-in-measurements).
 - No seed has the pads of a child or adult focus dungeon, so real seeds open and visit more.
 - The other dungeons are vanilla. With MQ dungeons, which the player may pick, the dungeon rows change.
 - Spare copies of a kit item (Bow, Bomb Bag, bottles) stay progression; only the

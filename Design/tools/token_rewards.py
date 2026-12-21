@@ -24,9 +24,9 @@ for r in rows:
     F=r[8]-ar.get('INSIDE_GANONS_CASTLE',[0]*5)[3]
     cand.append((r[1],r[2],r[7],F,r[9],tot,rch,r[13]))
 print('castle reach counts',castle.most_common(3),'samples',len(cand))
-# 85% of the weight on pairs where a child node has them ("two in most seeds"), even split otherwise
+# 72% of the weight on pairs where a child node has them (the measured share with the maximum of 2), even split otherwise
 cnt=Counter((x[0],x[1]) for x in cand)
-w=[x[2]*(.85 if x[1]==2 else .15)/cnt[x[0],x[1]] for x in cand]
+w=[x[2]*(.72 if x[1]==2 else .28)/cnt[x[0],x[1]] for x in cand]
 S=random.choices(cand,w,k=20000)
 q=lambda v,p:sorted(v)[int(p*len(v))]
 print('free normal spots mean',sum(x[3] for x in S)/len(S),'p10',q([x[3] for x in S],.1),'p90',q([x[3] for x in S],.9),'pairs',sum(x[1]==2 for x in S)/len(S))

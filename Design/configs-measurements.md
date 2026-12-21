@@ -59,24 +59,25 @@ the rewards from 30 tokens on depend on what the pads of the focus dungeons open
 ### Reward chances
 
 Estimated on 2026-12-21 with [`token_rewards.py`](tools/README.md) from the focus tree, focus dungeon pads included: 1–2 adult
-focus dungeons with a boss, at most 8 pickups, at least 10 locked areas, and 85% of the seeds with two dungeons (an assumption).
+focus dungeons with a boss, at most 8 pickups, at least 10 locked areas, and 72% of the seeds with two dungeons: the
+[measured share](adult-link-quest.md#child-focus-weights) of seeds with two or three, now that the maximum is 2.
 The exterior caps and adult focus weights aren't applied. The reachable normal checks without progression items, maps or
-compasses average 82 (69–95 in the middle 80% of the seeds). MQ trial spots all count as reachable.
+compasses average 80 (65–94 in the middle 80% of the seeds). MQ trial spots all count as reachable.
 
 "Skip" gives the tokens of unreachable token deals and trial spots to the normal checks. "Steered" is the share of the
 remaining tokens placed in reachable checks; the rest land anywhere. Each cell is the share of seeds in which the reward is possible.
 
 | Tokens | Token deals per shop | Skip | Steered | Reachable tokens | 30 | 40 | 50 |
 |---|---|---|---|---|---|---|---|
-| 60 | 1 | no | 0% | 30 | 52% | 2% | 0% |
-| 60 | 2 | no | 0% | 34 | 80% | 12% | 0% |
-| 60 | 2 | yes | 0% | 36 | 93% | 17% | 0% |
-| 80 | 2 | yes | 0% | 43 | 100% | 77% | 10% |
-| 100 | 2 | yes | 0% | 51 | 100% | 98% | 60% |
-| 60 | 2 | yes | 50% | 47 | 100% | 100% | 13% |
-| **60** | **2** | **yes** | **60%** | **49** | **100%** | **100%** | **41%** |
+| 60 | 1 | no | 0% | 29 | 49% | 2% | 0% |
+| 60 | 2 | no | 0% | 33 | 77% | 11% | 0% |
+| 60 | 2 | yes | 0% | 35 | 91% | 16% | 0% |
+| 80 | 2 | yes | 0% | 43 | 100% | 73% | 9% |
+| 100 | 2 | yes | 0% | 50 | 100% | 96% | 54% |
+| 60 | 2 | yes | 50% | 46 | 100% | 100% | 12% |
+| **60** | **2** | **yes** | **60%** | **49** | **100%** | **100%** | **38%** |
 | 60 | 2 | yes | 75% | 53 | 100% | 100% | 98% |
 
-With 60% steered, the player has to search about 33% of the reachable normal checks for the 30-token reward, 68% for 40 and
+With 60% steered, the player has to search about 33% of the reachable normal checks for the 30-token reward, 69% for 40 and
 96% for 50, on top of every reachable token deal and trial spot. About 6 of the tokens are in the skipped trials, so they only
 come in reach at the end of the run.
