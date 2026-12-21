@@ -26,6 +26,8 @@ They use the settings in [configs](../configs.md), including the values
 | `adult_combos.py` | `adult_combos.py collect`, then `adult_combos.py report`: exterior checks opened by every set of 1–3 adult focus dungeons (unions up to one pad above the cheapest), per kit and child focus, and simulations of picking rules with an exterior band, a pickup cap, an individual cap and the boss rule. Needs `adult_dungeons.json`. Collect about 15 seconds on 12 cores, report about 20 seconds; writes `adult_combos.json` (56 MB, exterior counts and areas; not in git, so run collect after cloning). |
 | `adult_weights.py` | Tunes the adult focus weights per child focus to the decided targets (Ice Cavern left out) and prints the picks per child focus. Reads `adult_combos.json`. Seconds. |
 | `adult_weighted.py` | Reads `adult_dungeons.json` and prints the adult focus costs, checks opened elsewhere and combinations weighted over the draft child focus shares. Seconds. |
+| `focus_tree.py` | `focus_tree.py [worlds_per_pick] [processes]`: builds the [focus tree](#focus-tree), the database with every combination of trials, child focus and adult focus dungeons. Needs `adult_dungeons.json`. 8 worlds take about 40 minutes on 12 threads; it can be stopped, resumed and extended with more worlds. Writes `focus_tree.sqlite` (not in git). |
+| `focus_query.py` | Answers questions from the focus tree in seconds: `summarize` (once after every collection), `tree`, `stats`, `areas`. Usage in the file. Needs only the standard library. |
 
 The stored pad and coverage results (`pads_decided.json`, `coverage_decided.json`) were made on 2026-12-21 with the current scripts: all the [global rules](../item-pooling-and-placement.md#global-rules), one variant pick per seed (57 picks), and the castle key ring only when an active trial needs it. `report.py` also reads the older files in the git history. The full rerun takes about 4 minutes with 10 processes side by side. `adult_dungeons.json` is older (2026-12-20), but doesn't depend on the rules added since: running `adult_combos.py collect` again on 2026-12-21 gave identical results.
 
@@ -36,7 +38,39 @@ The stored pad and coverage results (`pads_decided.json`, `coverage_decided.json
 | `coverage_decided.json` | 501 seeds per pool (seeds 0–500): trials, playthrough locations, accessible areas. |
 | `adult_dungeons.json` | 30 kits: minimal pad packages per adult dungeon, threshold and child focus. |
 | `adult_categories.json` | 30 kits × 3 pad categories: minimal pad packages per adult dungeon for entry and most, without child focus pads. |
+| `focus_tree.sqlite` (not in git) | The [focus tree](#focus-tree): tree nodes, packages, reach per world, fills, and the statistics per node and hint area. Table descriptions in `SCHEMA` of `focus_tree.py` and `focus_query.py`. |
 | `adult_combos.json` (not in git) | 30 kits × child focus: every set of 1–3 adult dungeons with its unions up to one pad above the cheapest, their exterior counts and areas. |
+
+## Focus tree
+
+`focus_tree.sqlite` holds the decisions of a seed as a tree, in the order the ruleset takes them, with everything
+measured at each node:
+
+1. **trials**: castle version, selection and variant pick (57 picks). The seed's core items, no pads.
+2. **child**: the child focus dungeon, with and without the optional Slingshot in seeds without the Bomb Bag.
+3. **adult**: every set of 1–3 adult focus dungeons, with no cap, band or weight applied. A child node itself
+   stands for "no adult focus". Under each set, its pad packages up to one pad above the cheapest.
+
+Two kinds of measurement, in several worlds per pick (different shops, prices, maps and compasses):
+
+- **Static reach**, for every package: which checks child Link reaches before becoming adult, and which both ages reach,
+  if every progression item can be found.
+- **One real fill** per node and world, with one of the cheapest packages: where each progression item lands, which ones
+  the playthrough needs, and which other items lie in reachable checks. The Ocarina or Song of Time is placed in the
+  child focus dungeon as [decided](../young-link-quest.md#decisions), at an even pick among the checks child Link
+  reaches (deeper checks aren't favoured yet). Required items are not forced into the adult focus dungeons.
+
+What the measurements mean:
+
+- **Free spots**: reachable checks left after the progression items, maps and compasses are placed. This is the room for heart
+  pieces and other items.
+- **Items and equipment** are counted distinct: a second Bow or bottle doesn't count, each tier of a progressive item does.
+  Songs and keys are counted separately; health, rupees and refills are left out. Three versions: `prog` (the seed's
+  progression items, all of them findable), `needed` (what the culled playthrough uses), and `found` (everything in
+  reachable checks, so what a player who checks everything ends up with).
+- An area is **open** when at least one of its checks can be reached.
+
+Not modelled: MQ dungeons, tokens, hints. Everything else follows [configs](../configs.md), 2 deals per shop included.
 
 ## First run (2026-12-18)
 

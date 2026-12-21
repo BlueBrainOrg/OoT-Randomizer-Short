@@ -4,6 +4,7 @@
 .idea
 /ASM/build/bin
 /Design/tools/results/adult_combos.json
+/Design/tools/results/focus_tree.sqlite
 /Output
 /build
 /dist
