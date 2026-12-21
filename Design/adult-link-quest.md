@@ -13,7 +13,8 @@ the possible adult focus dungeons and the questions they raise; the data is in
 | Pads | Trial items the seed doesn't need can be adult pads, including the lower Strength tiers and the Longshot (see [pads](item-pooling-and-placement.md#pads)). The Bomb Bag stays excluded. The Slingshot can be in an adult package in any seed, Bomb Bag seeds included; the [limit of the Young Link quest](young-link-quest.md#optional-slingshot) is only for its optional child pad. The costs below therefore use the "unused trial items" column of the measurements. |
 | Candidates | Forest, Fire, Water, Shadow and Spirit Temple and Gerudo Training Ground. The Shadow Temple only in seeds that require the Bomb Bag. The Ice Cavern is not a focus dungeon: its package opens more checks outside (about 12) than it has inside (5). |
 | Gerudo card | Progression when it is picked as a pad, for example with the Training Ground as focus; [removed from the pool](item-pooling-and-placement.md#global-rules) otherwise. |
-| Weights per child focus (**provisional**) | Depends on the [picking proposal](#picking-by-exterior-checks-proposal), which isn't decided. The adult focus dungeons are drawn with weights that depend on the child focus. Targets: after a Spirit child focus, the adult half of Spirit is an adult focus dungeon in 50% of the seeds, whatever the seed requires; after Dodongo's Cavern, Shadow in 35% and Spirit in 30%; after the Deku Tree and the Bottom of the Well, the Forest Temple gets a lower weight (draft 0.5). Weights that meet them: [child focus weights](#child-focus-weights). |
+| Number of adult focus dungeons | Not a fixed number: [caps](#picking-by-exterior-checks) decide per seed how many fit, with a configurable maximum of 2. The first one is always picked, so a seed has one or two. The values of the caps are open. |
+| Weights per child focus (**provisional**) | Depends on the values of the [caps](#picking-by-exterior-checks), which are open. The adult focus dungeons are drawn with weights that depend on the child focus. Targets: after a Spirit child focus, the adult half of Spirit is an adult focus dungeon in 50% of the seeds, whatever the seed requires; after Dodongo's Cavern, Shadow in 35% and Spirit in 30%; after the Deku Tree and the Bottom of the Well, the Forest Temple gets a lower weight (draft 0.5). Weights that meet them: [child focus weights](#child-focus-weights). |
 
 ## Adult focus dungeons
 
@@ -74,8 +75,8 @@ What stands out:
 
 ### How many focus dungeons
 
-Packages hardly overlap, so each adult focus dungeon adds its own cost: 2–6 pickups for one
-(about 4 for a temple), 5–7 for two, 8.5–10 for three (see
+Packages hardly overlap, so each adult focus dungeon adds its own cost. Depending on the dungeons, the average is 3–6 pickups
+for one, 6.4–10.8 for two and 9.4–14.7 for three, keys included (see
 [several focus dungeons](adult-link-quest-measurements.md#several-focus-dungeons)).
 
 For scale, a seed now has about 13 progression pickups before any adult pad: 4 fixed (Bow, Light Arrows,
@@ -83,20 +84,31 @@ Ocarina, Song of Time), the Weird Egg, 6 from the trials on average, and about 2
 dungeon. For comparison, a full-pool playthrough needs about 23 items, keys not counted
 ([world coverage](item-pooling-and-placement-measurements.md#results)).
 
-| Adult focus dungeons | Pickups added | Progression pickups per seed | Notes |
-|---|---|---|---|
-| 0 | 0 | about 13 | Adult Link only visits the trial items' locations. |
-| 1 | 2–6, about 4 | about 17 | Fits a final band slightly above the trial band. How far above it lies is [open](ganons-tower-logic.md#open-questions). |
-| 2 | 5–7 | about 19–20 | Close to the full pool's item count once keys are included. |
-| 3 | 8.5–10 | about 22–23 | No shorter than a normal seed. |
+Compare the "without keys" column with those 23 items; the pickup cap counts the keys. The comparison leans slightly
+against the short ruleset: its numbers count every progression item placed, the 23 only what the playthrough needed.
 
-### Picking by exterior checks (proposal)
+| Adult focus dungeons | Pickups added, keys included | Progression pickups per seed, keys included | Per seed, without keys | Notes |
+|---|---|---|---|---|
+| 0 | 0 | about 13 | about 13 | Adult Link only visits the trial items' locations. |
+| 1 | 3–6 | about 16–19 | about 15–18 | Fits a final band slightly above the trial band. How far above it lies is [open](ganons-tower-logic.md#open-questions). |
+| 2 (maximum) | 6.4–10.8 | about 19–24 | about 17–22 | Shorter than a normal seed, but the most expensive pairs come close. |
+| 3 | 9.4–14.7 | about 22–28 | about 19–25 | Often as long as a normal seed. For reference: this is why the maximum is 2. |
 
-> **Proposal, not decided.** The values below are examples.
+**A pickup cap of 8 strongly favours Forest, Fire and the Training Ground.** Only the three pairs among them stay under
+8 on average (6.4–6.8). Pairs with Water, Spirit or Shadow average 8.1 or more, so they only fit in the seeds where they
+happen to be cheap. To be considered when the values of the [caps](#picking-by-exterior-checks) are set.
+
+### Picking by exterior checks
+
+> **Decided: caps set the number of adult focus dungeons, with a configurable maximum of 2.** The values of the caps
+> below are examples.
+>
+> The numbers here and under [child focus weights](#child-focus-weights) were measured without the maximum and the
+> [locked area limit](child-adult-reconciliation.md#locked-area-limit), so they have to be redone with both.
 
 Instead of a fixed number, the number of adult focus dungeons follows from how much they open outside
 themselves: a dungeon whose package opens a lot of the world stays alone, contained ones can come in
-pairs or threes. Data: [exterior checks of focus dungeon sets](adult-link-quest-measurements.md#exterior-checks-of-focus-dungeon-sets).
+pairs. Data: [exterior checks of focus dungeon sets](adult-link-quest-measurements.md#exterior-checks-of-focus-dungeon-sets).
 
 - **Exterior checks**: checks the set's packages open outside the set's own dungeons, for both ages, on top
   of the trial kit and the child focus pads. The ruleset probes the logic engine for them, as it does for
@@ -130,6 +142,13 @@ Data: [individual cap](adult-link-quest-measurements.md#individual-cap).
   ([data](adult-link-quest-measurements.md#without-the-ice-cavern)).
 - Below about 8, the set cap stops mattering and the Forest Temple dominates (picked in two thirds of
   the seeds). Per-dungeon weights, as in the child focus list, could even that out.
+
+**Maximum** (decided, configurable): never more than 2 adult focus dungeons, even if a third fits under the caps. Three
+are often as long as a normal seed ([how many](#how-many-focus-dungeons)).
+
+**Locked area limit** (decided, value temporary): on top of the caps, a dungeon only joins if at least 10 hint areas
+stay locked in the seed. This also applies to the first dungeon; if none meets the limit, the one that leaves the most
+areas locked is picked. See [child-adult reconciliation](child-adult-reconciliation.md#locked-area-limit).
 
 **Adult boss** (asked for, not decided yet): every seed includes at least one adult boss before Ganondorf.
 In the greedy fill the first adult focus dungeon is then drawn among the boss dungeons, with a package
@@ -169,15 +188,15 @@ joins, so a weight can't push a dungeon past a cap. Data:
   Training Ground 23%, Water 13%, Shadow 10%. The boss comes from Fire 33%, Forest 32%, Spirit 17%, Water
   11%, Shadow 8%.
 
-Open points of the proposal: the values of the three caps, how many pads above the cheapest the ruleset
+Open points: the values of the three caps, how many pads above the cheapest the ruleset
 may pay to stay under a cap, whether the band needs a lower bound (it would
 mostly push towards pairs), the weights per child focus, and whether exterior checks should be counted in areas
 instead of checks.
 
 ## Open questions
 
-- **Number of adult focus dungeons**: fixed, or from the [exterior check proposal](#picking-by-exterior-checks-proposal).
-  Either way the pickups follow from the final band, which is still open.
+- **Values of the caps** that set the [number of adult focus dungeons](#picking-by-exterior-checks). The pickup cap
+  follows from the final band, which is still open.
 - **Fire Temple in Golden Gauntlets seeds**: the Fire trial already opens at least 7–8 of its 15 checks. Count it as a
   cheap focus there, or exclude it so the adult focus adds something new.
 - **Keys**: the measurements assume the focus dungeon's key ring and boss key can be found. Keys of the

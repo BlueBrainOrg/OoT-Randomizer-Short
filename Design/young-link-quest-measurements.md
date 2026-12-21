@@ -56,7 +56,7 @@ rare: Fire and Spirit together fit the band only as vanilla Fire + Spirit (8 unl
 
 Over all seeds, child Link can reach a randomly placed Deku Shield in about two thirds in this run, and
 in 51–58% in the earlier ones; the difference is mostly shop placement noise. Either way the Deku Tree
-focus needs the [preset](configs.md#shopsanity).
+focus gets one [in the item pool](young-link-quest.md#deku-shield).
 
 ## Child dungeons
 

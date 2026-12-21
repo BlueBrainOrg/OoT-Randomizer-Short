@@ -5,6 +5,10 @@ findings; read this file only when the numbers themselves are needed.
 
 ## Variance
 
+> **Made before the [Light ban](ganons-tower-logic.md#decisions).** The tables up to the 4–8 band include the Light
+> trial and are kept because they led to the ban. The figures that apply now are under
+> [without Light](#without-light).
+
 Computed from the requirements per trial ([main document](ganons-tower-logic.md#requirements-per-trial)), with `open_door_of_time = 'sot'`:
 Ocarina and Song of Time are needed in every seed to become adult, so they don't count as trial
 requirements. MQ Forest needs nothing else and is free: "MQ Forest + X" requires the same items as
@@ -78,6 +82,25 @@ Number of selections per unlock count:
 - Each extra trial adds about 2 unlocks; the ranges overlap heavily.
 - Extremes: 1 unlock for MQ Forest+Water and MQ Forest+Shadow; 11 for vanilla
   Forest+Water+Fire+Spirit, vanilla Water+Shadow+Fire+Spirit and MQ Water+Fire+Spirit+Light.
+
+### Without Light
+
+The same figures with the Light trial banned, recomputed on 2026-12-21 from the item sets in
+`tools/results/trial_sets.json`. Cheapest working set per selection:
+
+| Trials | Version | Selections | Items (mean) | Unlocks | Mean unlocks | SD | Golden Gauntlets forced |
+|---|---|---|---|---|---|---|---|
+| 2 | Vanilla | 10 | 2–5 (4.1) | 2–8 | 5.3 | 2.2 | 4/10 |
+| 2 | MQ | 10 | 1–7 (3.5) | 1–9 | 4.3 | 2.3 | 4/10 |
+| 3 | Vanilla | 10 | 3–7 (5.7) | 3–10 | 7.5 | 2.2 | 6/10 |
+| 3 | MQ | 10 | 2–8 (5.1) | 2–10 | 6.3 | 2.3 | 6/10 |
+| 4 | Vanilla | 5 | 6–8 (7.0) | 6–11 | 9.4 | 1.9 | 4/5 |
+| 4 | MQ | 5 | 4–8 (6.6) | 6–10 | 8.2 | 1.8 | 4/5 |
+
+- Overall mean for 2–4 trials: 6.4 unlocks (SD 2.7), against 6.9 (SD 2.3) with Light.
+- All 62 selections of 1–5 trials (both versions) give 43 different requirement patterns and 60 different minimal
+  working sets; 14 leave exactly one working set.
+- No trial has the same requirements in both versions.
 
 ### Limiting to a 4–8 unlock band
 

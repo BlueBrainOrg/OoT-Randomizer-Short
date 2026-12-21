@@ -88,6 +88,43 @@ full tables and caveats: [pad sizes](item-pooling-and-placement-measurements.md#
 - Pads combine (two can open more than the sum), and the numbers grow once the pads of the child and adult focus
   dungeons are in the pool.
 
+### Leftover items that open areas (open)
+
+> **Not decided.** Whether these items stay in the pool as non-progression when the seed doesn't use them, or are
+> replaced by junk, gets a session of its own.
+
+If they stay, a lucky find can open an area where nothing required is placed. Items that the
+[global rules](#global-rules) already remove aren't listed. The scores are estimates:
+
+- **Checks alone**: average number of checks the item opens on its own, from the [pad sizes](#pad-sizes).
+- **New areas**: estimate of the hint areas it opens on its own, from what the pad sizes list as opened.
+- **Score alone**: 1 (under 2 checks), 2 (2–3), 3 (4–5), 4 (6–8), 5 (9 or more), one less (minimum 1) when it
+  usually opens no new area; 0 when it opens nothing.
+- **Score combined**: rough guess, not measured, on the same scale, for when other leftover items are found too.
+
+| Item | Checks alone | New areas | Score alone | Score combined | Mostly opens |
+|---|---|---|---|---|---|
+| Song of Storms | 11.4 | 1 | 5 | 5 | Bottom of the Well, storm grottos |
+| Saria's Song | 9.1 | 1 | 5 | 5 | Forest Temple |
+| Minuet of Forest | 8.1 | 1 | 4 | 5 | Forest Temple, the same checks as Saria's Song |
+| Requiem of Spirit | 7.1 | 2 | 4 | 5 | Desert Colossus, Spirit Temple |
+| Zelda's Lullaby | 6.0 | 1 | 4 | 5 | Zora's Domain, Royal Family's Tomb, Great Fairies; with Ruto's Letter also the Ice Cavern |
+| Progressive Wallet | 6.8 | 0 | 3 | 3 | Special deals of 100–200 rupees |
+| Kokiri Sword | 5.4 | 1 | 3 | 3 | Deku Tree, with a Deku Shield |
+| Silver Scale | 4.1 | 1 | 3 | 4 | Zora's Domain (child); with Ruto's Letter also Zora's Fountain |
+| Epona's Song | 3.8 | 0–1 | 2 | 2 | Thieves' Hideout without the Longshot; 13.6 checks when the Gerudo card is a pad |
+| Iron Boots | 2.7 | 0–1 | 2 | 4 | Part of the Water Temple |
+| Bolero of Fire | 1.7 | 0 | 1 | 1 | A few checks in the Fire Temple and Death Mountain Crater |
+| Slingshot | 1 | 0 | 1 | 2 | Lost Woods target; rest of the Deku Tree, Dodongo's Cavern in Bomb Bag seeds |
+| Sun's Song | 1 | 0 | 1 | 1 | One grave |
+| Nocturne of Shadow | 0.5 | 0–1 | 1 | 1 | Shadow Temple, but only 2 checks without its trial items |
+| Ruto's Letter | 0 | 0 | 0 | 4 | Zora's Fountain, Jabu-Jabu's Belly and the Ice Cavern, once Zora's Domain is open |
+| Boomerang | 0 | 0 | 0 | 2 | Jabu-Jabu's Belly past the first room, child half of Spirit |
+| Golden Scale | about 3 on top of the Silver Scale | 0 | 1 | 2 | Deep water checks, a way into the Water Temple |
+| Zora Tunic | 0 | 0 | 0 | 2 | More of the Water Temple, with the Iron Boots |
+| Bombchus, adult trade items | 0 | 0 | 0 | 1 | Single checks |
+| Serenade of Water, Prelude of Light, Double Magic, Farore's Wind, Nayru's Love, Ice Arrows, Biggoron Sword | 0 | 0 | 0 | 0 | Nothing found so far |
+
 ## World coverage
 
 How much of the world a run makes the player visit, counted in hint areas, and which areas are over-
@@ -146,24 +183,30 @@ Some things have to happen earlier, while the world is built, because the logic 
 1. Place the shop items (`Buy ...`), maps and compasses while the pool is still full (see [order](#order-matters)).
 2. Detect the required items from the active trials and their variants
    ([how](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items)).
-3. Pick the padding and the active dungeons for the seed.
-4. Apply the [global rules](#global-rules) to the pool: remove the second Ocarina, Zelda's Letter, the
+3. Pick the child [focus dungeon](young-link-quest.md#focus-dungeon) by its weights, and whether the seed gets the
+   optional Slingshot.
+4. Pick the [adult focus dungeons](adult-link-quest.md#picking-by-exterior-checks) with the caps, the maximum and the
+   locked area limit.
+5. Apply the [global rules](#global-rules) to the pool: remove the second Ocarina, Zelda's Letter, the
    Gerudo card unless it is a pad, the unneeded trial items and the keys of closed dungeons. Replace them with junk one for one, so the pool
-   still matches the number of locations.
-5. Switch off `advancement` for the other items the seed shouldn't depend on.
-6. Check with the logic engine that the seed is beatable and that there are enough reachable
+   still matches the number of locations. The pads of the focus dungeons stay, as progression. With the Deku Tree as
+   focus that includes a [Deku Shield](young-link-quest.md#deku-shield).
+6. Switch off `advancement` for the other items the seed shouldn't depend on.
+7. Place the Ocarina or Song of Time in the child focus dungeon, in a check child Link can reach, with deeper checks more
+   likely.
+8. Check with the logic engine that the seed is beatable and that there are enough reachable
    locations for the progression items. If not, go back to step 3.
 
 ### Why remove the keys
 
-| Keys of an inactive dungeon are | Can they gate a required item? | Can the player find them? |
+| Keys of a closed dungeon are | Can they gate a required item? | Can the player find them? |
 |---|---|---|
 | Progression | Yes | Always (`reachable_locations = 'all'`) |
 | In the pool, not progression | No | By luck |
 | Removed, replaced by junk | No | Never |
 
 Removing them leaves fewer places to search, and makes finding a key informative: that dungeon is
-active this seed.
+open this seed.
 
 ### Order matters
 
@@ -185,11 +228,10 @@ Found while building the measurement scripts; the ruleset step has to respect al
   items, which can close other places too (Iron Boots, for example).
 - Areas that are always open (Kokiri Forest, Kakariko, Market) can't be closed by removing items.
   Option: also pick active areas and place required items only there.
-- The player can't tell "removed" from "not found yet". Showing the active dungeons, by a hint or a
+- The player can't tell "removed" from "not found yet". Showing the focus dungeons, by a hint or a
   list, would solve that. How is open.
-- How many dungeons are active, and how they are picked.
-- Choosing trials by unlock count needs probing, but the trials are set while the world is built.
-  Either probe each trial earlier or rebuild the world after choosing.
+- Choosing trials by unlock count needs probing, but the trials are set while the world is built. See the
+  [implementation notes](implementation-notes.md#open-questions).
 - A failed fill rebuilds everything (up to 10 attempts), so the step runs again and may pick other
   dungeons.
 - `generate_itempool` saves a copy of the pool for plando (`ItemPool.py:454`); the step has to update
@@ -201,6 +243,8 @@ Found while building the measurement scripts; the ruleset step has to respect al
   the [trial and final bands](ganons-tower-logic.md#bands), whose values are open.
 - Coverage targets: how many areas a seed should visit, which dungeons a seed may switch on, and
   whether the fill picks areas before locations.
+- Whether [leftover items that open areas](#leftover-items-that-open-areas-open) are removed from the pool when the seed
+  doesn't use them.
 - [Shopsanity](configs.md#shopsanity) is decided, its details aren't: 1 or 2 special deals per shop
   (the same for every shop or not), the prices and whether wallets are pads, and which slots the
   ruleset presets and with what.

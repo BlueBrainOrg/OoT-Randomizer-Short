@@ -200,30 +200,49 @@ plus their keys. "Seeds" is the share where every dungeon of the set can reach "
 pads; the cost is the mean over those seeds. Weighted over the child focus, every unused trial item
 allowed:
 
-| Focus dungeons | Pickups | Seeds |
+| Focus dungeons | Pickups, keys included | Without keys | Seeds |
+|---|---|---|---|
+| Training Ground | 3.0 | 2.0 | 100% |
+| Fire Temple | 3.7 | 2.7 | 100% |
+| Forest Temple | 3.9 | 2.9 | 100% |
+| Spirit Temple | 5.8 | 4.8 | 100% |
+| Shadow Temple | 5.9 | 4.9 | 52% |
+| Water Temple | 6.0 | 5.0 | 100% |
+| Fire + Training Ground | 6.4 | 4.4 | 100% |
+| Forest + Training Ground | 6.5 | 4.5 | 100% |
+| Forest + Fire | 6.8 | 4.8 | 100% |
+| Water + Training Ground | 8.1 | 6.1 | 100% |
+| Spirit + Training Ground | 8.3 | 6.3 | 100% |
+| Shadow + Training Ground | 8.8 | 6.8 | 52% |
+| Fire + Spirit | 8.8 | 6.8 | 100% |
+| Forest + Shadow | 8.9 | 6.9 | 52% |
+| Forest + Spirit | 9.0 | 7.0 | 100% |
+| Fire + Shadow | 9.0 | 7.0 | 52% |
+| Fire + Water | 9.2 | 7.2 | 100% |
+| Forest + Water | 9.3 | 7.3 | 100% |
+| Shadow + Spirit | 10.0 | 8.0 | 52% |
+| Spirit + Water | 10.7 | 8.7 | 100% |
+| Shadow + Water | 10.8 | 8.8 | 52% |
+
+The 20 sets of three dungeons average 9.4 (Forest + Fire + Training Ground) to 14.7 (Shadow + Spirit + Water), or 6.4 to
+11.7 without keys. Recomputed on 2026-12-21 from `tools/results/adult_combos.json`.
+
+For reference only, because the Ice Cavern is [not a candidate](adult-link-quest.md#decisions):
+
+| Focus dungeons | Pickups, keys included | Seeds |
 |---|---|---|
 | Ice Cavern | 2.2 | 100% |
-| Training Ground | 3.0 | 100% |
-| Fire Temple | 3.7 | 100% |
-| Forest Temple | 3.9 | 100% |
-| Spirit Temple | 5.8 | 100% |
-| Shadow Temple | 5.9 | 52% |
-| Water Temple | 6.0 | 100% |
 | Ice Cavern + Training Ground | 5.2 | 100% |
 | Fire + Ice Cavern | 5.8 | 100% |
 | Forest + Ice Cavern | 6.0 | 100% |
-| Fire + Training Ground | 6.4 | 100% |
-| Forest + Training Ground | 6.5 | 100% |
-| Forest + Fire | 6.8 | 100% |
 | Water + Ice Cavern | 7.1 | 100% |
 | Shadow + Ice Cavern | 7.2 | 52% |
 | Fire + Ice Cavern + Training Ground | 8.5 | 100% |
 | Forest + Ice Cavern + Training Ground | 8.6 | 100% |
 | Forest + Fire + Ice Cavern | 8.9 | 100% |
 | Water + Ice Cavern + Training Ground | 9.3 | 100% |
-| Forest + Fire + Training Ground | 9.4 | 100% |
 
-The same per pad category, without child focus pads:
+The same per pad category, without child focus pads (rows with the Ice Cavern are for reference only):
 
 | Focus dungeons | Never required | + lower Strength tiers | + unused trial items |
 |---|---|---|---|

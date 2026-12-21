@@ -15,16 +15,17 @@ The numbers in this document were measured with the decided rules on 2026-12-20;
 | Topic | Decision |
 |---|---|
 | Deku Tree | Locked behind the Kokiri Sword and a Deku Shield (`open_forest = 'fast'`, see [configs](configs.md#open_forest)), so it can be opened or closed per seed. |
-| Completeness | A child dungeon doesn't have to be fully completable. Most of its checks reachable is enough. |
+| Completeness | A child dungeon doesn't have to be fully completable. It can be the focus when child Link can reach at least **50% of its checks** with the seed's pads. This is checked per seed, so a dungeon can be available in one seed and not in another. Adult focus dungeons use [75%](adult-link-quest.md#what-each-one-costs). |
+| Returning as child | The player may have to go back to child Link after becoming adult. Pads and the focus dungeon's other items can be anywhere, adult-only checks included. See [returning as child](#returning-as-child). |
 | Bottom of the Well | Can be opened for a seed, with Song of Storms as its only pad. |
 | Item to become adult | One of the two items needed to become adult, an Ocarina or Song of Time, is always placed in the [focus dungeon](#focus-dungeon). The seed picks which one at random, except in dungeons opened by a song, where it is always Song of Time. It can be in any check child Link can reach there, with deeper checks more likely. |
-| Spirit Temple | The child half can be the focus dungeon in every seed. In seeds without the Golden Gauntlets it is treated like any other dungeon. In seeds that require them it gets a lower chance. When it is picked, in any seed, the adult half becomes an adult focus dungeon in 50% of the seeds (provisional target, [Adult Link quest](adult-link-quest.md#decisions)). See [Spirit Temple](#spirit-temple). |
+| Spirit Temple | The child half can be the focus dungeon in every seed where at least half its checks open (see Completeness). In seeds without the Golden Gauntlets it is treated like any other dungeon. In seeds that require them it gets a lower chance. When it is picked, in any seed, the adult half becomes an adult focus dungeon in 50% of the seeds (provisional target, [Adult Link quest](adult-link-quest.md#decisions)). See [Spirit Temple](#spirit-temple). |
 | Slingshot | Optional extra pad for any focus dungeon, only in seeds that don't require the Bomb Bag. Starting chance: 75% with the Deku Tree as focus, 50% with the others. The limit is for this optional pad only: an [adult package](adult-link-quest.md#decisions) may use the Slingshot in any seed. See [optional Slingshot](#optional-slingshot). |
-| Key rings | The focus dungeon's key ring always stays in the pool and is findable before child Link becomes adult. Other rings follow the [key rule](item-pooling-and-placement.md#global-rules): removed only when the dungeon is closed to both ages. |
+| Key rings | The focus dungeon's key ring always stays in the pool. Like the pads, it [can be in an adult-only check](#returning-as-child). Other rings follow the [key rule](item-pooling-and-placement.md#global-rules): removed only when the dungeon is closed to both ages. |
 
 ## Focus dungeon
 
-Pads are chosen so that at least one child dungeon, the **focus dungeon**, opens up mostly or fully,
+Pads are chosen so that at least one child dungeon, the **focus dungeon**, opens up at least half,
 while the other dungeons stay as closed as possible. The [draft list](#draft-list)
 says which dungeons can be picked, and how often.
 
@@ -41,20 +42,32 @@ follows from that:
 - Either item forces the visit, because each exists only once. For the Ocarina that follows from the
   [one-Ocarina rule](item-pooling-and-placement.md#global-rules) in item pooling.
 
+### Returning as child
+
+Decided: it's fine if the player has to go back to child Link after becoming adult. The fill can put the focus
+dungeon's pads and key ring in adult-only checks, so it needs no extra rule for them.
+
+- **Becoming adult stays possible.** The Ocarina or Song of Time in the focus dungeon is placed before the fill, in a
+  check child Link can reach. The normal logic then keeps every item needed to reach that check
+  within child Link's reach.
+- **The rest of the dungeon may have to wait.** Items that only open other checks, such as the optional Slingshot, or
+  the key ring when the item sits before the first locked door, can turn up as adult.
+- **The numbers below are therefore a maximum** for the first visit: they assume child Link has all the pads.
+
 ### Draft list
 
 > **First draft.** Starting values, meant to be tuned once seeds can be generated with them.
 
 | Focus dungeon | Pads | Also needs | Available in |
 |---|---|---|---|
-| Deku Tree | Kokiri Sword | Deku Shield preset in a shop child Link can reach | every seed |
+| Deku Tree | Kokiri Sword + [Deku Shield](#deku-shield) | | every seed |
 | Bottom of the Well | Song of Storms | Ocarina, Bottom of the Well key ring | every seed |
 | Jabu-Jabu's Belly | Silver Scale + Ruto's Letter + Boomerang | | every seed |
 | Dodongo's Cavern | Slingshot | Bomb Bag (required by the trials) | seeds that require the Bomb Bag |
-| Spirit Temple, child half | Requiem of Spirit + Boomerang | Ocarina, Spirit key ring | every seed, see [Spirit Temple](#spirit-temple) |
+| Spirit Temple, child half | Requiem of Spirit + Boomerang | Ocarina, Spirit key ring | seeds where child Link reaches at least 4 of its 7 checks, see [Spirit Temple](#spirit-temple) |
 
-Everything under Pads and Also needs has to be findable before child Link becomes adult, so the ruleset
-can't let the fill put those items in adult-only checks.
+The items under Pads and Also needs don't have to be findable before child Link becomes adult, see
+[returning as child](#returning-as-child).
 
 The ruleset picks one of the available dungeons, with these weights:
 
@@ -74,8 +87,26 @@ weight, since they don't require the Golden Gauntlets.
 When Spirit is picked, whatever the seed requires, the adult half becomes an adult focus dungeon in 50% of the
 seeds (provisional target, see the [Adult Link quest](adult-link-quest.md#decisions)).
 
-The shares are calculated from the weights, for the 4–8 unlock band. The [Bomb Bag is never a
+The shares are calculated from the weights, for the 4–8 unlock band. They don't include the 50% rule, which lowers
+Spirit's share by less than 1%. The [Bomb Bag is never a
 pad](item-pooling-and-placement.md#pads), so the list doesn't use it.
+
+### Deku Shield
+
+Decided: when the Deku Tree is the focus dungeon, a Deku Shield goes into the regular item pool as progression, so it is
+found like any other item. This replaces the earlier idea of presetting it in a shop.
+
+- **The item exists.** `Deku Shield` is a normal item, separate from the shops' `Buy Deku Shield`, and the ROM already
+  opens the way to the Deku Tree when it is picked up (`handle_deku_shield`, `ASM/c/item_effects.c`).
+- **The logic has to learn it.** Today it isn't progression, and the `Deku_Shield` alias in `data/LogicHelpers.json` only
+  counts bought shields and drops. The ruleset has to make this one copy progression, and the alias has to include
+  `'Deku Shield'`.
+- **Shops keep selling the shield**, wherever the fill puts it. Child Link can reach one in about 50–67% of the seeds, so
+  the found copy isn't always needed. In return, a shield that burns or gets eaten by a Like Like can often be replaced.
+- **Other loose copies stay in the pool**, like the [spare copies](item-pooling-and-placement.md#global-rules) of other
+  required items.
+
+It adds one pickup to the Deku Tree's cost; the measurements still count the shield as preset.
 
 ### Optional Slingshot
 
@@ -110,11 +141,12 @@ unlock band with vanilla dungeons and the decided pool rules. Full table and the
 
 - Without any pad, child Link reaches about 53 checks in Bomb Bag seeds and 31–33 in the others
   ([seed types](young-link-quest-measurements.md#seed-types)).
-- Deku Tree: 6 of 7 checks with the Kokiri Sword and the preset shield, all 7 with the Slingshot added.
+- Deku Tree: 6 of 7 checks with the Kokiri Sword and the Deku Shield, all 7 with the Slingshot added.
 - Dodongo's Cavern: all 7 with the Slingshot in Bomb Bag seeds. 3 of them are open to child Link in
   every Bomb Bag seed, whatever the focus. Almost nothing without the Bomb Bag.
 - Jabu-Jabu's Belly: all 4 with Silver Scale + Ruto's Letter + Boomerang, plus 5–8 checks elsewhere.
-- Spirit Temple, child half: 7 of 7 in Bomb Bag seeds, 3.5–4 (2–4) in the others.
+- Spirit Temple, child half: 7 of 7 in Bomb Bag seeds, 3.5–4 (2–4) in the others. With only 2 it can't be the focus:
+  that happens in 11–26% of the seeds with the Golden Gauntlets and no Bomb Bag, where child Link has no Deku Sticks.
 - Bottom of the Well: 7–10 of 14 with Song of Storms alone. The rest needs Zelda's Lullaby, the Kokiri
   Sword (Lens of Truth Chest), the Bomb Bag, or for the Map Chest the Goron's Bracelet; progression
   never lands there.
@@ -127,7 +159,7 @@ unlock band with vanilla dungeons and the decided pool rules. Full table and the
   or Din's Fire also open through the Lost Woods.
 - The Deku Shield is a shop item. Placed at random, child Link can reach one in about 50–67% of the seeds
   (shop placement makes the measurement noisy),
-  so a seed that needs the Deku Tree needs the shield [preset](configs.md#shopsanity).
+  so a seed that needs the Deku Tree gets one [in the item pool](#deku-shield).
 
 ### Spirit Temple
 
@@ -137,7 +169,7 @@ Gauntlets the child half therefore gets a lower chance of being the focus. Once 
 follows in 50% of the seeds, whatever the seed requires.
 
 - The key ring belongs to the package: without it child Link reaches only 2 of his 7 checks (Bridge and
-  Early Torches Chest). It has to be findable before he becomes adult.
+  Early Torches Chest). It can turn up [after he becomes adult](#returning-as-child).
 - The adult half needs the Silver Gauntlets, which the trials only provide in seeds that require the
   Golden Gauntlets. With them, Requiem, the Boomerang and the key ring open 4–9 adult-only checks of 20
   ([per seed type](young-link-quest-measurements.md#spirit-temple)). When the Gerudo card is a

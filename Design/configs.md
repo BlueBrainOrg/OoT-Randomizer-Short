@@ -91,10 +91,10 @@ Behaviour the ruleset needs that no setting provides:
 | Mechanism | Why no setting does it | Source |
 |---|---|---|
 | Coin flip vanilla / MQ for Ganon's Castle only | `mq_dungeons_mode` can't randomize one dungeon alone. The flip overrides the player's `mq_dungeons_mode` choice for the castle. | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
-| Selection of trials and one variant per trial, then required item detection; the Light trial is never selected | `trials_random` picks a count, not a selection filtered on unlocks, and can't exclude a trial. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
+| Detection of the trial variants, then selection of trials and one variant per trial inside the band; the Light trial is never selected | `trials_random` picks a count, not a selection filtered on unlocks, and can't exclude a trial. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
 | Key ring locked onto a castle scrub when an active trial needs it, removed otherwise; junk on the other scrubs | `shuffle_scrubs = 'off'` sells vanilla items; any other value shuffles every scrub. `shuffle_smallkeys` covers every dungeon at once, so the castle ring has to be taken out of the pool. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
 | Junk locked in skipped trials and the tower | `disabled_locations` still allows progression items as long as the game stays beatable. | [Ganon's Tower](ganons-tower-logic.md#junk-in-the-castle) |
-| Shaped pool: only the required items, the padding and the items that stay progression by design are progression; `advancement` is switched off for the rest | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#shaped-pool) |
+| Shaped pool: only the required items, the pads and the items that stay progression by design are progression; `advancement` is switched off for the rest | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#shaped-pool) |
 | Active dungeons per seed, keys and entry items of the others removed (draft) | Key settings cover every dungeon at once, and `reachable_locations = 'beatable'` only makes unneeded items unobtainable by chance. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
 | Only one Ocarina in the pool, junk for the second | `shuffle_ocarinas` adds both. | [Item pooling](item-pooling-and-placement.md#global-rules) |
 | Key ring and boss key removed when their dungeon is closed to both ages in a seed | Key settings cover every dungeon at once. | [Item pooling](item-pooling-and-placement.md#global-rules) |
@@ -161,7 +161,7 @@ up, a third wallet joins the pool.
   visited often. The Market shops are child only, so they can send an adult player back.
 - The Deku Shield is not locked to the Kokiri Shop. Only one `Buy Deku Shield` is guaranteed, and it
   can land in an adult-only shop or Zora's Domain. With `open_forest = 'fast'` that closes the whole Deku
-  Tree for a seed, so a seed that needs the tree needs the shield preset in a shop child Link can reach.
+  Tree for a seed, so a seed that needs the tree gets a shield [in the item pool](young-link-quest.md#deku-shield).
 - The trial requirements don't change: bought Blue Fire still needs a Bottle, and bought Bombchus
   need the Bomb Bag first (`free_bombchu_drops` off).
 

@@ -10,10 +10,10 @@ trials and beats the game. Players are expected to know how each trial is solved
 
 | Topic | Decision |
 |---|---|
-| Order of generation | Pick the trials and one variant per trial first, then detect the items they require. |
+| Order of generation | Flip the castle version, detect the variants and unlock counts of the five usable trials, pick a selection of trials that fits the [trial band](#bands), then pick one in-band variant per trial. See [the steps](#picking-trials-and-detecting-the-required-items). |
 | Castle version | A coin flip per seed picks vanilla or MQ for Ganon's Castle only. The other dungeons follow the player's `mq_dungeons_mode`. |
 | Trials with several item sets | Each alternative item set is a **variant**, and the ruleset picks one variant per trial. Only the items of the chosen variant are placed as required items. An unused variant counts as a different trial; its items can come in as [pads](item-pooling-and-placement.md#pads). In game any working combination still clears the trial. The castle doesn't show which variant was picked: the player has to recognise that they have the items. |
-| Light trial | Banned: never selected, in either castle version, so it is always a skipped trial. Light needs Golden Gauntlets + Hookshot in both versions and fits into many selections, which made the Gauntlets required in 74% of the seeds. Without it they are required in 42%, and every trial item's chance of being required moves closer to 50%. The cost is fewer selections (29 instead of 65 in the 4–8 band). See [banning a trial](ganons-tower-logic-measurements.md#banning-a-trial). |
+| Light trial | Banned: never selected, in either castle version, so it is always a skipped trial. Light needs Golden Gauntlets + Hookshot in both versions and fits into many selections, which made the Gauntlets required in 74% of the seeds. Without it they are required in 42%, and every other trial item's chance of being required moves closer to 50%, except the Megaton Hammer's (54% to 65%). The cost is fewer selections (29 instead of 65 in the 4–8 band). See [banning a trial](ganons-tower-logic-measurements.md#banning-a-trial). |
 | Trial band filter | A selection of trials is allowed when any of its variant picks falls in the [trial band](#bands), not only its cheapest; only in-band picks are chosen, and a pick contains no item the active trials can do without. |
 | Lens of Truth | Starting item, so it is never a requirement (it can be bypassed by knowledge anyway). |
 | Stone of Agony | Starting item, for the same reason: hidden grottos can be found by knowledge. |
@@ -226,8 +226,7 @@ every other dungeon; for Ganon's Castle the flip always overrides that choice.
 ## Picking trials and detecting the required items
 
 1. Flip the castle version.
-2. Pick the active trials and set `World.skipped_trials` (`World.py:482-495`).
-3. Detect the variants of each active trial by probing the logic engine before fill:
+2. Detect the variants and unlock counts of the five usable trials (every trial except Light), by probing the logic engine before fill:
    - Candidate items: the items listed under [Variance](#variance) plus Bow, Light Arrows, Ocarina and Song of Time.
      Magic and Lens of Truth are starting items, so they are always owned.
    - `Search.max_explore(state_list, itempool=subset)` (`Search.py:87`) tells whether a trial's
@@ -236,11 +235,12 @@ every other dungeon; for Ganon's Castle the flip always overrides that choice.
    - Listing the minimal working subsets gives the variants.
    - Each trial can be probed on its own: with the keys on the scrubs, no trial depends on another. The
      probe has to own the castle keys, because the ring is only placed once Water is known to be active.
-4. Pick one variant per trial, among the picks allowed by the [trial band](#bands). Together their
-   items are the seed's required items.
+3. Pick a selection of trials with at least one variant pick in the [trial band](#bands), and set
+   `World.skipped_trials` (`World.py:482-495`).
+4. Pick one variant per trial, among the in-band picks. Together their items are the seed's required items.
 
-Picking trials inside a [band](#bands) needs the unlock counts of step 3, so the probing may have to
-happen before step 2 (see the [draft ruleset step](item-pooling-and-placement.md#limits-and-open-points)).
+The trials are set while the world is built, but step 2 needs a built world. How to solve that is left to the
+[implementation](implementation-notes.md#open-questions).
 
 Probing uses the same compiled rules as the fill, so it can't disagree with generation and needs no
 special cases for the castle version or for `blue_fire_arrows`. Reading items out of the rule
@@ -256,10 +256,10 @@ unlock counts and the example 4–8 band: [variance](ganons-tower-logic-measurem
   Bomb Bag, Mirror Shield, Fire Arrows, Din's Fire, Goron Tunic, Hover Boots.
 - Ocarina and Song of Time are needed in every seed for the Door of Time, so MQ Forest is free.
 - 2–4 trials give the most variety; with 5–6 nearly every seed needs nearly the same items. The coin
-  flip adds a lot: only Light means the same thing in both versions.
+  flip adds a lot: without Light, no trial has the same requirements in both versions.
 - **Unlocks** count pickups: Longshot is 2, Golden Gauntlets 3, everything else 1. Bow, Light Arrows,
   Ocarina and Song of Time add 4 fixed pickups on top. For 2–4 trials the cheapest working set costs
-  6.9 unlocks on average (1–11), about 2 more per extra trial; Golden Gauntlets drive most of the
+  6.4 unlocks on average (1–11, without Light), about 2 more per extra trial; Golden Gauntlets drive most of the
   spread. MQ is cheaper than vanilla.
 - With Light [banned](#decisions), the example 4–8 band keeps 29 of the 50 selections of 2–4 trials
   (mean 6.0 unlocks): about half the seeds have 2 trials, 38% have 3, 10% have 4. Golden Gauntlets are

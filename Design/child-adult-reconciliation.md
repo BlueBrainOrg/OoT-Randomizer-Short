@@ -5,17 +5,30 @@ Part of the [short ruleset design](index.md).
 In progress. Design notes that balance the game as a whole, instead of the child or the adult section on its own.
 Those have their own documents: [Young Link quest](young-link-quest.md) and [Adult Link quest](adult-link-quest.md).
 
-## Combination bans
+## Locked area limit
 
-> **Temporary.** A working list to see what a ban would do, not a decision.
+Decided: some child and adult focus dungeons open too much of the world together, so every seed should keep
+**at least 10 hint areas locked**, out of 35. An area is locked when neither age can reach any of its checks with every
+progression item of the seed. 17 areas are open in every seed, so at most 18 can be locked.
 
-Some child and adult focus dungeons open too much of the world together. A combination is banned when it leaves
-**fewer than 10 hint areas locked on average**, out of 35. An area is locked when neither age can reach any of its
-checks with every progression item of the seed. 17 areas are open in every seed, so at most 18 can be locked.
+> **The value 10 is temporary.** It was first used as a limit on the average of a combination, and may be too strict
+> as a minimum for every seed. It might require measurements for fine tuning.
 
-The number is the average of locked areas. Combinations of one or two adult focus dungeons were checked, three were not.
+- **Checked per seed, not per combination.** There is no fixed list of banned combinations: the same dungeons can be
+  fine in one seed and open too much in another, depending on the trials.
+- **Where it applies**: when the [adult focus dungeons are picked](adult-link-quest.md#picking-by-exterior-checks).
+  A dungeon only joins if the seed still has enough locked areas with it.
+- **Fallback**: if no single adult focus dungeon meets the limit, the seed gets the one that leaves the most areas
+  locked.
 
-| Child focus | Banned adult focus dungeons | Banned |
+The limit goes into the ruleset's [config files](implementation-notes.md#config-files).
+
+### Combinations most affected
+
+For reference, the combinations that lock fewer than 10 areas on average. They aren't banned, but the limit will reject
+them often. Combinations of one or two adult focus dungeons were measured, three were not.
+
+| Child focus | Adult focus dungeons below 10 on average | Share |
 |---|---|---|
 | Deku Tree | Training Ground + Water 8.6, Training Ground + Spirit 9.1, Spirit + Water 9.7 | 3 of 15 pairs |
 | Bottom of the Well | Training Ground + Water 8.6, Training Ground + Spirit 9.2, Spirit + Water 9.98 | 3 of 15 pairs |
@@ -23,17 +36,11 @@ The number is the average of locked areas. Combinations of one or two adult focu
 | Dodongo's Cavern | none | |
 | Spirit Temple, child half | Training Ground + Water 9.5 | 1 of 15 pairs |
 
-What to weigh before deciding:
+- **The averages cover different seeds**, so they can't be compared directly: the Shadow Temple only works in Bomb Bag
+  seeds. That is why Jabu-Jabu with Water alone (9.5) seems to lock less than with Water + Shadow (10.3).
+- **They hide the spread between seeds.** Jabu-Jabu with Spirit alone averages 10 or more, but locks fewer than 10 areas in
+  46% of its seeds; the child half of Spirit with Training Ground + Water averages 9.5, but locks 10 or more in 54%.
+- **Jabu-Jabu is affected the most**, so its seeds are the ones to look at when tuning the value.
 
-- **Jabu-Jabu loses most of its pairs.** Four of the five left need the Shadow Temple, which only works in Bomb Bag
-  seeds. In the other 62% of the Jabu-Jabu seeds, Fire + Forest is the only pair left.
-- **Some are close to the line**: the Well with Spirit + Water is banned at 9.98, the Deku Tree with Forest + Training
-  Ground passes at 10.05.
-- **The average hides the spread between seeds.** Jabu-Jabu with Spirit alone passes, but locks fewer than 10 areas in 46%
-  of its seeds; the child half of Spirit with Training Ground + Water is banned, but locks 10 or more in 54%.
-- **Alternative**: count the locked areas of each seed and reject the seeds below the limit, instead of a fixed list. That
-  would leave Jabu-Jabu more variety.
-
-The bans go into the ruleset's [config files](implementation-notes.md#config-files). Measured on 2026-12-21 with the
-[focus tree](tools/README.md#focus-tree); to repeat it for pairs (`--n-adults 1` for singles):
-`focus_query.py stats --by focus,adults --n-adults 2 --metric locked_areas`.
+Measured on 2026-12-21 with the [focus tree](tools/README.md#focus-tree); to repeat it for pairs (`--n-adults 1` for
+singles): `focus_query.py stats --by focus,adults --n-adults 2 --metric locked_areas`.

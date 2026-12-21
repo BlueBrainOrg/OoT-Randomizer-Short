@@ -202,7 +202,7 @@ the Gerudo card: 81 shuffled locations. Pads are what opens them.
 | Forest Temple | 56% | Saria's Song or Minuet of Forest, in 43 of the 57 picks |
 | Shadow Temple | 51% | Nocturne of Shadow, only when the kit has Din's Fire (16 of 57 picks) |
 | Deku Tree | 44% | Kokiri Sword + a Deku Shield child Link can reach |
-| Water Temple | 41% | a way past King Zora, plus Iron Boots or Longshot + Golden Scale; Zelda's Lullaby inside |
+| Water Temple | 41% | Hookshot + Iron Boots, or Longshot + Golden Scale; Zora Tunic and Zelda's Lullaby for most of the inside |
 | Zora's Fountain | 20% | Zora's Domain access, Ruto's Letter |
 | Jabu Jabu's Belly | 18% | Zora's Domain access, Ruto's Letter, a fish; Slingshot or Boomerang past the first room |
 | Ice Cavern | 15% | Zelda's Lullaby + Ruto's Letter, with explosives for the child to deliver it |
