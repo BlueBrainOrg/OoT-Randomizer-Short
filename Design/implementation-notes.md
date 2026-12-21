@@ -7,16 +7,28 @@ documents decide.
 
 ## Config files
 
-The ruleset runs on config files, so these can be tuned without changing code:
+Decided: the ruleset runs on config files, so its values can be tuned without changing code. The draft and example values
+in the documents are the defaults. Tuning them later doesn't hold up the first implementation.
 
-- **Adult focus dungeon caps**: the limits that decide how many adult focus dungeons fit in a seed (individual, exterior
-  and pickup cap).
-- **Maximum number of adult focus dungeons**: 2. The caps can give fewer, never more.
-- **Locked area limit**: how many hint areas have to stay locked in every seed. Temporary value: 10.
+| Value | Default | Belongs to |
+|---|---|---|
+| Trial band | 4–8 unlocks | [Ganon's Tower](ganons-tower-logic.md#bands) |
+| Number of trials | 2–4 | [Ganon's Tower](ganons-tower-logic.md#variance) |
+| Final band, and whether keys count in it | not enforced until a value is chosen; the pickup cap limits the adult part | [Ganon's Tower](ganons-tower-logic.md#bands) |
+| Individual cap | 10 exterior checks | [Adult Link quest](adult-link-quest.md#picking-by-exterior-checks) |
+| Exterior cap of the set | 12 exterior checks | same |
+| Pickup cap | 8, keys included | same |
+| Extra pads the ruleset may pay to stay under a cap | 1 | same |
+| Maximum number of adult focus dungeons | 2; the caps can give fewer, never more | same |
+| Adult focus weights per child focus | the draft weights | [Adult Link quest](adult-link-quest.md#child-focus-weights) |
+| Locked area limit | 10 hint areas | [Child-adult reconciliation](child-adult-reconciliation.md#locked-area-limit) |
+| Child focus weights | the draft weights | [Young Link quest](young-link-quest.md#draft-list) |
+| Chance of the optional Slingshot | 75% with the Deku Tree, 50% with the others | [Young Link quest](young-link-quest.md#optional-slingshot) |
+| Pads forced to gate a required item, or left to chance | left to chance, which is what the fill does on its own | [Item pooling](item-pooling-and-placement.md#how-the-fill-treats-extra-items) |
+| Maximum number of pad unlocks | no limit besides the caps above | [Item pooling](item-pooling-and-placement.md#pads) |
+| Share of steered Skulltula tokens | 60% | [Configs](configs.md#skulltula-side-quest) |
 
-The file format, location and exact fields are open. The caps and the maximum belong to
-the [Adult Link quest](adult-link-quest.md#picking-by-exterior-checks), the locked
-area limit to [child-adult reconciliation](child-adult-reconciliation.md#locked-area-limit).
+The file format, location and exact fields are open.
 
 ## Open questions
 

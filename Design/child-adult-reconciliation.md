@@ -11,7 +11,7 @@ Decided: some child and adult focus dungeons open too much of the world together
 **at least 10 hint areas locked**, out of 35. An area is locked when neither age can reach any of its checks with every
 progression item of the seed. 17 areas are open in every seed, so at most 18 can be locked.
 
-> **The value 10 is temporary.** It was first used as a limit on the average of a combination, and may be too strict
+> **10 is the default value**, [configurable](implementation-notes.md#config-files) and still to be tuned. It was first used as a limit on the average of a combination, and may be too strict
 > as a minimum for every seed. It might require measurements for fine tuning.
 
 - **Checked per seed, not per combination.** There is no fixed list of banned combinations: the same dungeons can be

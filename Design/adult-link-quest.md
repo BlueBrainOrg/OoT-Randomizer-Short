@@ -13,8 +13,11 @@ the possible adult focus dungeons and the questions they raise; the data is in
 | Pads | Trial items the seed doesn't need can be adult pads, including the lower Strength tiers and the Longshot (see [pads](item-pooling-and-placement.md#pads)). The Bomb Bag stays excluded. The Slingshot can be in an adult package in any seed, Bomb Bag seeds included; the [limit of the Young Link quest](young-link-quest.md#optional-slingshot) is only for its optional child pad. The costs below therefore use the "unused trial items" column of the measurements. |
 | Candidates | Forest, Fire, Water, Shadow and Spirit Temple and Gerudo Training Ground. The Shadow Temple only in seeds that require the Bomb Bag. The Ice Cavern is not a focus dungeon: its package opens more checks outside (about 12) than it has inside (5). |
 | Gerudo card | Progression when it is picked as a pad, for example with the Training Ground as focus; [removed from the pool](item-pooling-and-placement.md#global-rules) otherwise. |
-| Number of adult focus dungeons | Not a fixed number: [caps](#picking-by-exterior-checks) decide per seed how many fit, with a configurable maximum of 2. The first one is always picked, so a seed has one or two. The values of the caps are open. |
-| Weights per child focus (**provisional**) | Depends on the values of the [caps](#picking-by-exterior-checks), which are open. The adult focus dungeons are drawn with weights that depend on the child focus. Targets: after a Spirit child focus, the adult half of Spirit is an adult focus dungeon in 50% of the seeds, whatever the seed requires; after Dodongo's Cavern, Shadow in 35% and Spirit in 30%; after the Deku Tree and the Bottom of the Well, the Forest Temple gets a lower weight (draft 0.5). Weights that meet them: [child focus weights](#child-focus-weights). |
+| Number of adult focus dungeons | Not a fixed number: [caps](#picking-by-exterior-checks) decide per seed how many fit, with a configurable maximum of 2. The first one is always picked, so a seed has one or two. The values of the caps are [configurable](implementation-notes.md#config-files). |
+| Adult boss | Every seed includes at least one adult boss before Ganondorf: the first adult focus dungeon is drawn among the boss dungeons, with a package that also opens the boss. A required item is placed behind that boss when possible. See [adult boss](#adult-boss). |
+| Required item in the second dungeon | When a seed has a second adult focus dungeon, a required item is placed in it too, when possible. See [required item in the second dungeon](#required-item-in-the-second-dungeon). |
+| Fire Temple | Stays a candidate in seeds that require the Golden Gauntlets, although the Fire trial's items already open at least 7–8 of its 15 checks there. It is cheap, opens little outside, and often supplies the boss. |
+| Weights per child focus (**default values**) | Configurable, and tuned for the default [caps](#picking-by-exterior-checks). The adult focus dungeons are drawn with weights that depend on the child focus. Targets: after a Spirit child focus, the adult half of Spirit is an adult focus dungeon in 50% of the seeds, whatever the seed requires; after Dodongo's Cavern, Shadow in 35% and Spirit in 30%; after the Deku Tree and the Bottom of the Well, the Forest Temple gets a lower weight (draft 0.5). Weights that meet them: [child focus weights](#child-focus-weights). |
 
 ## Adult focus dungeons
 
@@ -96,12 +99,12 @@ against the short ruleset: its numbers count every progression item placed, the 
 
 **A pickup cap of 8 strongly favours Forest, Fire and the Training Ground.** Only the three pairs among them stay under
 8 on average (6.4–6.8). Pairs with Water, Spirit or Shadow average 8.1 or more, so they only fit in the seeds where they
-happen to be cheap. To be considered when the values of the [caps](#picking-by-exterior-checks) are set.
+happen to be cheap. To be considered when the values of the [caps](#picking-by-exterior-checks) are tuned.
 
 ### Picking by exterior checks
 
 > **Decided: caps set the number of adult focus dungeons, with a configurable maximum of 2.** The values of the caps
-> below are examples.
+> are [configurable](implementation-notes.md#config-files). Defaults: individual cap 10, exterior cap 12, pickup cap 8, one extra pad allowed.
 >
 > The numbers here and under [child focus weights](#child-focus-weights) were measured without the maximum and the
 > [locked area limit](child-adult-reconciliation.md#locked-area-limit), so they have to be redone with both.
@@ -146,13 +149,20 @@ Data: [individual cap](adult-link-quest-measurements.md#individual-cap).
 **Maximum** (decided, configurable): never more than 2 adult focus dungeons, even if a third fits under the caps. Three
 are often as long as a normal seed ([how many](#how-many-focus-dungeons)).
 
-**Locked area limit** (decided, value temporary): on top of the caps, a dungeon only joins if at least 10 hint areas
+**Locked area limit** (decided, configurable, default 10): on top of the caps, a dungeon only joins if at least 10 hint areas
 stay locked in the seed. This also applies to the first dungeon; if none meets the limit, the one that leaves the most
 areas locked is picked. See [child-adult reconciliation](child-adult-reconciliation.md#locked-area-limit).
 
-**Adult boss** (asked for, not decided yet): every seed includes at least one adult boss before Ganondorf.
-In the greedy fill the first adult focus dungeon is then drawn among the boss dungeons, with a package
+#### Adult boss
+
+Decided: every seed includes at least one adult boss before Ganondorf.
+In the greedy fill the first adult focus dungeon is therefore drawn among the boss dungeons, with a package
 that also opens the boss. Data: [adult boss](adult-link-quest-measurements.md#adult-boss).
+
+- **Required item behind the boss**: when possible, the ruleset places one of the seed's required items on the boss's Heart
+  Container check, so the player has to beat the boss. It isn't possible when every candidate is itself needed to reach the
+  boss; the check then stays a normal one.
+- If no boss dungeon meets the locked area limit, the fallback picks among the boss dungeons too.
 
 - Forest and Fire reach their boss with the "most" package in nearly every seed, so they cost nothing
   extra. Morpha needs the Longshot, Bongo Bongo Zelda's Lullaby (11 checks outside), and Twinrova the Bomb
@@ -161,9 +171,20 @@ that also opens the boss. Data: [adult boss](adult-link-quest-measurements.md#ad
   most), and never fails. It shifts the picks to Forest (62%) and Fire (51%); the boss comes from Forest in
   38% of the seeds, Fire 31%, Spirit 15%, Water 10%, Shadow 6%.
 
+#### Required item in the second dungeon
+
+Decided: the second adult focus dungeon also gets one of the seed's required items, when possible. Otherwise the player
+could collect its pads and never have a reason to go in.
+
+- **Where**: any check inside that the seed's progression items can reach.
+- **Which item**: not the one behind the [adult boss](#adult-boss), and only one with no spare copy in the pool. With a
+  spare Bow elsewhere, for example, a Bow in the dungeon wouldn't force the visit. The same goes for the item behind the boss.
+- **When it isn't possible**: every candidate is itself needed to reach the check. The dungeon then only gets what the
+  fill puts there.
+
 ### Child focus weights
 
-> **Draft weights.** They meet the [provisional targets](#decisions) with the example caps (individual 10, set
+> **Default weights**, [configurable](implementation-notes.md#config-files). They meet the [targets](#decisions) with the default caps (individual 10, set
 > 12, pickups 8, one extra pad) and the boss rule; other caps need them tuned again.
 
 In the greedy fill the first adult focus dungeon, and then the order of the others, are drawn in proportion
@@ -188,16 +209,10 @@ joins, so a weight can't push a dungeon past a cap. Data:
   Training Ground 23%, Water 13%, Shadow 10%. The boss comes from Fire 33%, Forest 32%, Spirit 17%, Water
   11%, Shadow 8%.
 
-Open points: the values of the three caps, how many pads above the cheapest the ruleset
-may pay to stay under a cap, whether the band needs a lower bound (it would
-mostly push towards pairs), the weights per child focus, and whether exterior checks should be counted in areas
-instead of checks.
+Open points: whether the band needs a lower bound (it would mostly push towards pairs), and whether exterior checks
+should be counted in areas instead of checks.
 
 ## Open questions
 
-- **Values of the caps** that set the [number of adult focus dungeons](#picking-by-exterior-checks). The pickup cap
-  follows from the final band, which is still open.
-- **Fire Temple in Golden Gauntlets seeds**: the Fire trial already opens at least 7–8 of its 15 checks. Count it as a
-  cheap focus there, or exclude it so the adult focus adds something new.
 - **Keys**: the measurements assume the focus dungeon's key ring and boss key can be found. Keys of the
   other adult dungeons follow the [key rule](item-pooling-and-placement.md#global-rules).

@@ -12,6 +12,9 @@ dungeons, 2 special deals per shop and no focus dungeon pads. The pace is an est
 Space: there are 265 normal item spots on average (262–270) besides the Skulltulas, the rewards and the skipped
 trials. What fills them:
 
+> **To be re-measured.** Counted before the [leftover items](item-pooling-and-placement.md#leftover-items-that-open-areas)
+> rule, which replaces some of the 47 other items below with junk. The 130 stays the same, the split into 47 and 80 doesn't.
+
 | Items | Spots |
 |---|---|
 | Maps and compasses | 20 |
@@ -47,5 +50,33 @@ The other 44 or so are spread over the normal checks, about 18% each (maps, comp
 | 40 | about 140 |
 | 50 | about 195 |
 
+> **Outdated.** This table assumes the token takes one of 2 deals per shop. Tokens now get
+> [two deals of their own](configs.md#shopsanity) on top of the 2 open ones. See [reward chances](#reward-chances).
+
 The seed's items alone reach only [78 locations](item-pooling-and-placement-measurements.md#pad-sizes) (60–91), so
 the rewards from 30 tokens on depend on what the pads of the focus dungeons open.
+
+### Reward chances
+
+Estimated on 2026-12-21 with [`token_rewards.py`](tools/README.md) from the focus tree, focus dungeon pads included: 1–2 adult
+focus dungeons with a boss, at most 8 pickups, at least 10 locked areas, and 85% of the seeds with two dungeons (an assumption).
+The exterior caps and adult focus weights aren't applied. The reachable normal checks without progression items, maps or
+compasses average 82 (69–95 in the middle 80% of the seeds). MQ trial spots all count as reachable.
+
+"Skip" gives the tokens of unreachable token deals and trial spots to the normal checks. "Steered" is the share of the
+remaining tokens placed in reachable checks; the rest land anywhere. Each cell is the share of seeds in which the reward is possible.
+
+| Tokens | Token deals per shop | Skip | Steered | Reachable tokens | 30 | 40 | 50 |
+|---|---|---|---|---|---|---|---|
+| 60 | 1 | no | 0% | 30 | 52% | 2% | 0% |
+| 60 | 2 | no | 0% | 34 | 80% | 12% | 0% |
+| 60 | 2 | yes | 0% | 36 | 93% | 17% | 0% |
+| 80 | 2 | yes | 0% | 43 | 100% | 77% | 10% |
+| 100 | 2 | yes | 0% | 51 | 100% | 98% | 60% |
+| 60 | 2 | yes | 50% | 47 | 100% | 100% | 13% |
+| **60** | **2** | **yes** | **60%** | **49** | **100%** | **100%** | **41%** |
+| 60 | 2 | yes | 75% | 53 | 100% | 100% | 98% |
+
+With 60% steered, the player has to search about 33% of the reachable normal checks for the 30-token reward, 68% for 40 and
+96% for 50, on top of every reachable token deal and trial spot. About 6 of the tokens are in the skipped trials, so they only
+come in reach at the end of the run.

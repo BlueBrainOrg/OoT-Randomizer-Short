@@ -12,7 +12,8 @@ Decided: the item pool is shaped. The progression items are:
 
 - the items of the chosen trials and [variants](ganons-tower-logic.md#decisions);
 - the fixed set: Bow, Light Arrows, Ocarina and Song of Time;
-- whatever [pads](#pads) the seed gets, the Gerudo card included when it is one;
+- one Progressive Wallet, the [wallet pad](#wallet-pad);
+- whatever other [pads](#pads) the seed gets, the Gerudo card included when it is one;
 - the key rings and boss keys that stay in the pool, see the [global rules](#global-rules);
 - the Weird Egg.
 
@@ -30,6 +31,7 @@ Decided. These apply to every seed, whatever the trials, pads or focus dungeon.
 | Spare copies of other required items (Bow, Bomb Bag, bottles) stay in the pool. | They open nothing new, the Bow and Bomb Bag upgrades are useful, and a second copy makes a required item easier to find. |
 | Zelda's Letter is removed from the pool. Junk replaces it. | It opens Death Mountain and Goron City for child Link, which works against keeping areas closed; adult Link gets there without it. Zelda still gives a shuffled item. Side effect: the Mask Shop stays closed, so the Deku Theater Skull Mask check can't be reached. |
 | The Gerudo card is progression when it is picked as a [pad](#pads), and removed from the pool otherwise. Junk replaces it. | It opens the Training Ground, the Haunted Wasteland, the Desert Colossus and the Spirit Temple's desert entrance, so those stay closed unless the seed uses it. It is the main pad of the Training Ground as an [adult focus dungeon](adult-link-quest.md#what-each-one-costs). |
+| Shops never sell tunics. Other regular shop items replace `Buy Goron Tunic` and `Buy Zora Tunic`. | With the [wallet pad](#wallet-pad), adult Link could buy the Goron Tunic, skip the one placed in the seed and open Fire Temple checks. A tunic now has to be found. Nothing gets stuck: Like Likes don't steal tunics in the randomizer (`ASM/src/hacks.asm:1337`). A found tunic can still be a special deal. |
 | The Weird Egg is progression. | It opens 5 checks for child Link (Zelda's Letter, Impa, Malon, Saria, Talon's Chickens) and nothing else. |
 
 ## Pads
@@ -47,6 +49,22 @@ Goron's Bracelet or Silver Gauntlets when the Golden Gauntlets aren't required).
 requires were preferred, because the player reads a trial item as a requirement, but on their own they
 open most adult dungeons in only a minority of the seeds
 ([Adult Link quest](adult-link-quest.md#what-each-one-costs)).
+
+### Wallet pad
+
+Decided: every seed has exactly one Progressive Wallet as a pad, whatever the trials and focus dungeons.
+
+- **One copy is progression.** The other two wallets that [shopsanity](configs.md#shopsanity) leaves in the pool stay as
+  non-progression extras, so nothing required ever needs a second wallet.
+- **What it opens**: special deals of 100–200 rupees, and the [castle key scrub](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1)
+  at 120 rupees in the seeds that need the castle keys. With the [decided prices](configs.md#decided)
+  (uniform, 10–200) that is 54% of the open deals, about 9 of the 16.
+- **It is always findable, not always needed.** Like other pads it is left to chance by default
+  ([config value](implementation-notes.md#config-files)), so in some seeds nothing required ends up behind it.
+- **It doesn't buy tunics**: shops [never sell them](#global-rules). Of the regular stock it still puts `Buy Fish` and
+  `Buy Bombchu (20)` in logic, which need a bottle and the Bomb Bag as well.
+- It counts as one pad in the [final band](ganons-tower-logic.md#bands). The coverage and focus dungeon measurements
+  don't include it.
 
 ### How the fill treats extra items
 
@@ -75,7 +93,7 @@ that really gated something.
 ### Pad sizes
 
 How many locations each candidate pad opens in a shaped seed, measured with the logic engine on 2026-12-21 with
-the global rules and one variant pick per seed. The kit alone reaches 78 locations, 91 with the Gerudo card. Setup,
+the global rules, except the removal of [leftover items](#leftover-items-that-open-areas), and one variant pick per seed. The kit alone reaches 78 locations, 91 with the Gerudo card. Setup,
 full tables and caveats: [pad sizes](item-pooling-and-placement-measurements.md#pad-sizes).
 
 - **Small (up to 5)**: Nocturne of Shadow 0.5 (nothing in 73% of the seeds), Slingshot 1, Sun's Song 1, Bolero of
@@ -112,17 +130,17 @@ the other [global rules](#global-rules) already remove aren't listed.
 | Zelda's Lullaby | the seed has no Bomb Bag and Jabu-Jabu's Belly isn't the focus | it has the Bomb Bag, or Jabu-Jabu's Belly is the focus | Zora's Domain, Great Fairies: 6–9 checks. With Jabu-Jabu's Belly as focus the whole Ice Cavern: 9–14 checks |
 | Kokiri Sword, Deku Shield | one of the two, see [sword or shield](#sword-or-shield) | the other one | Deku Tree, when both are found |
 | Progressive Scale | Water Temple focus: both copies. Jabu-Jabu's Belly focus without the Longshot: the second copy (the first is a pad) | any other seed | Zora's Domain for child Link; the Golden Scale with the Longshot also gives a way into the Water Temple |
-| Iron Boots | the seed has no Hookshot | it has one | Water Temple: 2–4 chests, then a dead end |
+| Iron Boots | the seed has no Hookshot | it has one | Water Temple: 2–4 chests, then a dead end (to be re-measured: the data gives 0–1 checks, 2 more with a Zora Tunic) |
 | Ruto's Letter | never | always | Nothing alone, it would only take up inventory space. It opens Zora's Fountain, Jabu-Jabu's Belly and the Ice Cavern once child Link can reach Zora's Domain |
 | Bombchus (the 5 packs) | the seed has the Bomb Bag | it doesn't | Goron City and Death Mountain for child Link. The logic ignores Bombchus without the Bomb Bag, but the game lets the player use them. Shops only sell them with the Bomb Bag (`free_bombchu_drops` off) |
 | Bolero of Fire, Serenade of Water, Prelude of Light, Sun's Song | always | never | |
-| Progressive Wallet, Slingshot, Boomerang, Zora Tunic, Double Magic, Farore's Wind, Nayru's Love, Ice Arrows, Biggoron Sword, adult trade items | always | never | |
+| Progressive Wallet (the two copies that aren't the [wallet pad](#wallet-pad)), Slingshot, Boomerang, Zora Tunic, Double Magic, Farore's Wind, Nayru's Love, Ice Arrows, Biggoron Sword, adult trade items | always | never | |
 
 - **Accepted**: Zelda's Lullaby still opens Zora's Domain for adult Link when it stays and the seed has a Bottle (one check,
-  thawing King Zora). A wallet lets the player buy a Goron Tunic, which can open a few Fire Temple checks. The Scales can
+  thawing King Zora), and the one check outside Ganon's Castle when the seed has the Golden Gauntlets. The Scales can
   open Zora's Domain in the Water Temple seeds where it is still closed (24%).
 - **Consequence**: the Song of Storms and Ruto's Letter only appear as pads, so finding one points to its dungeon. Checks
-  that need a removed item hold junk.
+  that need a removed item only get non-progression items.
 
 Data: [leftover items](item-pooling-and-placement-measurements.md#leftover-items).
 
@@ -134,14 +152,16 @@ When the Deku Tree isn't the focus dungeon, the seed flips a coin, so that the t
   (another regular shop item replaces it) and the one the ruleset puts on the Deku Scrub in the Dodongo's Cavern lobby.
 - **Shield**: the Deku Shields stay and the Kokiri Sword is removed.
 
-Finding one of them is only a hint; having both means that the Deku Tree is the focus. Neither choice costs child Link any
-other check. MQ dungeons weren't checked: other scrubs can sell the shield there.
+Finding one of them is only a hint; having both means that the Deku Tree is the focus. The Kokiri Sword
+also matters in two other places, so the Shield choice can cost child Link a check there: the Lens of Truth Chest in the
+Bottom of the Well (with Zelda's Lullaby), and the Child Bridge Chest in the Spirit Temple (with the Boomerang, when he has
+no Deku Sticks, Slingshot or Bomb Bag). Nothing required lands there because of the sword, since it isn't progression. MQ dungeons weren't checked: other scrubs can sell the shield there.
 
 ## World coverage
 
 How much of the world a run makes the player visit, counted in hint areas, and which areas are over-
 or under-represented. Measured with the real fill over 501 seeds per pool on 2026-12-21, with the global rules but
-without focus dungeon pads. Setup, per-area tables and
+without focus dungeon pads and without removing the [leftover items](#leftover-items-that-open-areas), which were only non-progression. Setup, per-area tables and
 caveats: [world coverage](item-pooling-and-placement-measurements.md#world-coverage).
 
 - A shaped seed visits about 9–10 areas (5–15) and can access about 24–25; the full pool visits 18
@@ -187,27 +207,36 @@ Some things have to happen earlier, while the world is built, because the logic 
 
 - the castle coin flip, the active trials and the scrub prices;
 - the locked castle placements, in `ItemPool.py`: the key ring on its scrub if needed, junk on the other scrubs,
-  and the fill of the skipped trials and the tower. The scrubs have to be done before `set_shop_rules`
+  and the fill of the tower and the skipped trials. The skipped trial spots that get tokens are left open here, because
+  which ones the seed can reach is only known in the ruleset step. The scrubs have to be done before `set_shop_rules`
   (see [order](#order-matters)). The fill skips filled locations.
 
 ### Steps
 
-1. Place the shop items (`Buy ...`), maps and compasses while the pool is still full (see [order](#order-matters)).
+1. Swap the two `Buy ... Tunic` items for other regular shop items, then place the shop items (`Buy ...`), maps and
+   compasses while the pool is still full (see [order](#order-matters)).
 2. Detect the required items from the active trials and their variants
    ([how](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items)).
 3. Pick the child [focus dungeon](young-link-quest.md#focus-dungeon) by its weights, and whether the seed gets the
-   optional Slingshot.
+   optional Slingshot. If it isn't the Deku Tree, flip the coin for [sword or shield](#sword-or-shield).
 4. Pick the [adult focus dungeons](adult-link-quest.md#picking-by-exterior-checks) with the caps, the maximum and the
-   locked area limit.
+   locked area limit. The first one is a [boss dungeon](adult-link-quest.md#adult-boss).
 5. Apply the [global rules](#global-rules) to the pool: remove the second Ocarina, Zelda's Letter, the
    Gerudo card unless it is a pad, the unneeded trial items, the keys of closed dungeons and the
    [leftover items](#leftover-items-that-open-areas) that would open closed areas. Replace them with junk one for one, so
    the pool still matches the number of locations. The pads of the focus dungeons stay, as progression. With the Deku Tree as
-   focus that includes a [Deku Shield](young-link-quest.md#deku-shield).
-6. Switch off `advancement` for the other items the seed shouldn't depend on.
+   focus that includes a [Deku Shield](young-link-quest.md#deku-shield). When the coin flip removes the shields, two are
+   already placed by now: another regular shop item replaces the shop's `Buy Deku Shield`, and junk replaces the one on the
+   scrub in the Dodongo's Cavern lobby.
+6. Switch off `advancement` for the other items the seed shouldn't depend on, including all but one Progressive Wallet
+   (the [wallet pad](#wallet-pad)).
 7. Place the Ocarina or Song of Time in the child focus dungeon, in a check child Link can reach, with deeper checks more
-   likely.
-8. Check with the logic engine that the seed is beatable and that there are enough reachable
+   likely. When possible, place a required item behind the [adult boss](adult-link-quest.md#adult-boss), and another in the
+   [second adult focus dungeon](adult-link-quest.md#required-item-in-the-second-dungeon) if there is one.
+8. Place what the [Skulltula side quest](configs.md#skulltula-side-quest) needs: junk on the Gold Skulltulas, Heart Containers on the
+   rewards, and 60 tokens. Tokens go in the token deals and skipped trial spots the seed can reach (junk in the others), then
+   the steered share in other reachable checks. The rest stay in the pool for the fill, not as progression. Remove the other 40.
+9. Check with the logic engine that the seed is beatable and that there are enough reachable
    locations for the progression items. If not, go back to step 3.
 
 ### Why remove the keys
@@ -252,10 +281,7 @@ Found while building the measurement scripts; the ruleset step has to respect al
 
 ## Open questions
 
-- Forced pads vs. pads left to chance, and how many pad unlocks a seed may get. The second follows from
-  the [trial and final bands](ganons-tower-logic.md#bands), whose values are open.
+- Tuning only: forced pads or pads left to chance, and how many pad unlocks a seed may get. Both are
+  [config values](implementation-notes.md#config-files).
 - Coverage targets: how many areas a seed should visit, which dungeons a seed may switch on, and
   whether the fill picks areas before locations.
-- [Shopsanity](configs.md#shopsanity) is decided, its details aren't: 1 or 2 special deals per shop
-  (the same for every shop or not), the prices and whether wallets are pads, and which slots the
-  ruleset presets and with what.

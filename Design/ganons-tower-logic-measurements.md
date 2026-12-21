@@ -17,7 +17,7 @@ requirements. MQ Forest needs nothing else and is free: "MQ Forest + X" requires
 Checked again with the [decided settings](configs.md#decided) by probing the logic engine
 ([`variance.py`](tools/README.md)): it finds the same item sets as the tables, so none of the numbers
 below changed. The Goron Tunic has one alternative the tables leave out: a wallet and the tunic from a
-shop.
+shop. That alternative is gone since the shops [no longer sell tunics](item-pooling-and-placement.md#global-rules).
 
 The numbers count selections of trials, each with all its variants. They were made before the decision
 that the ruleset picks one variant per trial.

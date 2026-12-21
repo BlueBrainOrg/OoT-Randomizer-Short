@@ -22,10 +22,10 @@ trials and beats the game. Players are expected to know how each trial is solved
 | Small keys | When an active trial needs the keys (only MQ Water, since Light is banned), the castle key ring is locked onto a Deku Scrub in the castle. In every other seed it is removed from the pool. Every other key ring can be anywhere. |
 | Ganon's boss key | Vanilla chest in the tower, not randomized. |
 | Selected trials | Their locations stay normal checks and can hold any item, including progression. |
-| Skipped trials, other scrubs, tower | Junk is locked in place (details below). If the [Skulltula side quest](configs.md#skulltula-side-quest) is adopted, the skipped trials get tokens instead; the scrubs keep their junk. |
+| Skipped trials, other scrubs, tower | Junk is locked in place (details below). Exception: spots in the skipped trials that the seed can reach get [Skulltula tokens](configs.md#skulltula-side-quest). |
 | Scrubs elsewhere | The player-facing `shuffle_scrubs` stays `off` (details below). |
 
-Settings the ruleset has to pin: logic tricks (all off), `blue_fire_arrows` (value open),
+Settings the ruleset has to pin: logic tricks (all off), `blue_fire_arrows` (off),
 `free_bombchu_drops` (off), `shuffle_silver_rupees = 'vanilla'`, `trials`/`trials_random` (controlled
 by the ruleset), `shuffle_ganon_bosskey = 'vanilla'`, `open_door_of_time = 'sot'` (any Ocarina +
 Song of Time opens the Door of Time). [Configs](configs.md) has the full list.
@@ -142,8 +142,8 @@ Conditional cases:
 ### Never required
 
 - Equipment: Kokiri Sword, Biggoron Sword / Giant's Knife, Deku Shield, Hylian Shield, Slingshot,
-  Boomerang, Iron Boots, Zora Tunic, Silver / Golden Scale, wallets (unless the key scrub gets a
-  [high price](#scrubs-without-the-shuffle_scrubs-setting-approach-1)), Bombchu pickups, capacity upgrades (quivers, bullet bags, Deku Stick / Nut capacity), Double Magic.
+  Boomerang, Iron Boots, Zora Tunic, Silver / Golden Scale, wallets (except one for the key scrub, which
+  [costs 120 rupees](#scrubs-without-the-shuffle_scrubs-setting-approach-1), when an active trial needs the keys), Bombchu pickups, capacity upgrades (quivers, bullet bags, Deku Stick / Nut capacity), Double Magic.
 - Magic: Farore's Wind, Nayru's Love, Ice Arrows, Lens of Truth (starting item).
 - Songs: Zelda's Lullaby (only needed with vanilla keys; MQ's Lullaby chest is off the trial
   route), Epona's Song, Saria's Song, Sun's Song, Song of Storms, and all six warp songs. Song of
@@ -187,11 +187,13 @@ Approach 1 (chosen): when the ruleset is active, use the shuffled-scrub ROM beha
 while the player-facing setting stays `off`.
 
 - `ItemPool.py` (business scrub handling): lock the key ring onto a castle scrub when an active trial needs it, and junk onto the
-  others; lock every other scrub in the game to its normal replacement from `deku_scrubs_items`.
+  others; lock every other scrub in the game to its normal replacement from `deku_scrubs_items`. Exception: the scrub in
+  the Dodongo's Cavern lobby loses its Deku Shield when the [sword or shield](item-pooling-and-placement.md#sword-or-shield)
+  coin flip removes the shields.
 - `Patches.py` (scrub section): run the item table rebuild and `set_deku_salesman_data` when the
-  ruleset is active; set prices (cheap for the castle scrubs, vanilla elsewhere). Exception: when a
-  wallet is a pad, the key scrub may get a high price so the wallet gates the keys. Only when an active
-  trial needs the keys: only MQ Water, since Light is banned. Otherwise the wallet gates nothing.
+  ruleset is active; set prices: 20 rupees for the castle scrubs, vanilla elsewhere. Exception: the
+  key scrub costs 120 rupees, so the [wallet pad](item-pooling-and-placement.md#wallet-pad) gates the keys. Only when an active
+  trial needs the keys: only MQ Water, since Light is banned. Otherwise the wallet gates nothing in the castle.
 - `Rules.py` already gives scrubs a price/wallet rule.
 - Side effect: every scrub in the game sells its item only once.
 - Python only, no ASM rebuild.
@@ -201,8 +203,8 @@ A later alternative is a ROM change that limits the shuffled behaviour to the ca
 
 ## Junk in the castle
 
-Locked junk (in `ItemPool`, the same mechanism as the scrubs) goes onto the locations below. The skipped
-trials get Skulltula tokens instead if the [side quest](configs.md#skulltula-side-quest) is adopted.
+Locked junk (in `ItemPool`, the same mechanism as the scrubs) goes onto the locations below. Spots in
+the skipped trials that the seed can reach get [Skulltula tokens](configs.md#skulltula-side-quest) instead.
 
 - every location in the skipped trials: chests always; pots, freestanding items and wonder items
   only when those shuffles are on;
@@ -271,10 +273,10 @@ unlock counts and the example 4–8 band: [variance](ganons-tower-logic-measurem
 
 ### Bands
 
-There are two separate bands, and the values of both are undecided:
+There are two separate bands. Both values are [configurable](implementation-notes.md#config-files):
 
 - **Trial band**: the unlocks the chosen trials and variants require. The ruleset filters its selection
-  on it (decided rule, values open):
+  on it. Default: 4–8 unlocks.
   - A **pick** is one variant per trial in which every item is needed: no item can be left out and still
     clear the active trials. Its unlocks are what the player has to collect. Combining variants can give
     a set where one trial's items already clear another trial a cheaper way; that is not a pick.
@@ -283,19 +285,22 @@ There are two separate bands, and the values of both are undecided:
   - The ruleset then chooses only among the selection's in-band picks.
 - **Final band**: the unlocks of the whole seed, so the trial unlocks plus the
   [pads](item-pooling-and-placement.md#pads). How far it lies above the trial band is
-  [open](#open-questions). The difference adds variance to the game, and is probably needed to make the
+  not set yet, so by default it isn't enforced. The difference adds variance to the game, and is probably needed to make the
   child Link section meaningful.
 
 ## Open questions
 
-- **Values of the trial band and the final band** (see [bands](#bands)).
+These two only need tuning, because the bands are [config values](implementation-notes.md#config-files):
+
 - **How far the final band lies above the trial band.** The first idea was slightly higher, which fits about one
-  adult focus dungeon. The [example caps](adult-link-quest.md#child-focus-weights) of the Adult Link quest
+  adult focus dungeon. The [default caps](adult-link-quest.md#child-focus-weights) of the Adult Link quest
   give two in most seeds: about 6.6 adult pickups and 2 for the child focus, on top of about 6 from the trials.
 - **Whether key rings and boss keys count in the final band.** The adult pickup numbers include them; the band is
   defined as trial unlocks plus pads.
+
+Still to decide:
+
 - **Hidden requirements.** The trials show what clears them, not what is needed to reach those
   items (for example the Hammer behind Fire Temple progression). The item pool is
   [shaped](item-pooling-and-placement.md#shaped-pool), so the fill may need to prefer locations reachable with only the shown items plus basic adult access.
-- **Number of trials per seed**, and whether the picker avoids overlapping selections.
-- Values for the pinned settings: `blue_fire_arrows`, scrub prices.
+- **Overlapping selections**: whether the picker avoids them. The number of trials per seed is a config value (default 2–4).

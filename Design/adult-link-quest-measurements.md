@@ -56,6 +56,7 @@ Not modelled:
   be found, so it is an upper bound.
 - One shop placement per kit. With shopsanity the Goron Tunic can be bought, so a wallet sometimes
   shows up as a Fire Temple pad. That depends on where `Buy Goron Tunic` landed and is noisy.
+  Measured before the decision that shops [no longer sell tunics](item-pooling-and-placement.md#global-rules), so those packages no longer exist.
 - MQ dungeons, which the player may pick.
 - Whether a package also opens other adult dungeons: each dungeon is measured on its own, and
   combinations are taken as the union of the packages.

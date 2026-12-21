@@ -29,6 +29,7 @@ Status:
 | `shuffle_ocarinas` | on | off | Removes the forced Lost Woods visit for Saria's Ocarina. Both Ocarina locations are shuffled, but only [one Ocarina](item-pooling-and-placement.md#global-rules) goes into the pool. It is always required, so the ruleset must keep it progression. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
 | `shuffle_child_trade` | Weird Egg, Zelda's Letter | none | Adds two checks (Malon's egg, Zelda's Letter) and removes most forced Hyrule Castle visits. The egg gates Zelda's courtyard, Song from Malon and Talon's chickens. Masks stay unshuffled. Zelda's Letter itself is [removed from the pool](item-pooling-and-placement.md#global-rules); the setting stays on so that Zelda's check is shuffled. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
 | `shuffle_gerudo_card` | on | off | Gerudo Training Ground opens only once the card is found, wherever it is. The gate to the Wasteland needs it too. The card is progression when it is a pad and [removed from the pool](item-pooling-and-placement.md#global-rules) otherwise, which closes four areas for a seed: the Training Ground, Haunted Wasteland, Desert Colossus and Spirit Temple (still reachable with Requiem of Spirit). | [Item pooling](item-pooling-and-placement.md#global-rules) |
+| Every other setting that adds checks or changes logic, except the [difficulty options](#players-choice) | default | see [the list](#settings-pinned-to-their-default) | Extra checks would shift the caps, which count checks, and other logic would change the requirement tables. | [Pinned to their default](#settings-pinned-to-their-default) |
 | Entrance shuffles | all off | off | All measurements assume the vanilla world layout. | |
 | `logic_rules` | `'glitchless'` | `'glitchless'` | Every requirement table uses the glitchless logic. | [Ganon's Tower](ganons-tower-logic.md#requirements-per-trial) |
 | `reachable_locations` | `'all'` | `'all'` | Every progression item left in the pool can be found. Areas are closed by shaping the pool, not by this setting: areas nobody can reach just get non-progression items. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
@@ -43,27 +44,42 @@ Status:
 | `gerudo_fortress` | `'normal'` | `'normal'` | Keeps five Thieves' Hideout checks: the four guard fights and the Gerudo card check (`'fast'` keeps two, `'open'` none). With the card and Hideout keys shuffled, the rescue is only needed for the card check, or to cross the Gerudo Valley bridge without Epona or Longshot. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
 | `shuffle_bosskeys` | `'keysanity'` | `'dungeon'` | Boss keys can be anywhere, including their own dungeon. Ganon's boss key has its own setting (`shuffle_ganon_bosskey`) and stays in the tower. | |
 | `shuffle_tcgkeys` | `'vanilla'` | `'vanilla'` | Only dungeon and Thieves' Hideout keys are shuffled; the Treasure Chest Game keeps its vanilla behaviour. | |
-| `shopsanity` | on, 1 or 2 special deals per shop | `'off'` | Adds checks without opening new areas, and lets the ruleset preset shop slots. The number of deals, the prices and the preset slots are still open. See [shopsanity](#shopsanity). | [Item pooling](item-pooling-and-placement.md#open-questions) |
+| `shopsanity` | `'4'`: 2 open deals and 2 token deals per shop | `'off'` | Adds checks without opening new areas. Every shop has 2 special deals that any item can take. Deals reserved for the [Skulltula side quest](#skulltula-side-quest) come on top and never use up those 2. | [Shopsanity](#shopsanity) |
+| `tokensanity` | `'all'` | `'off'` | 60 tokens are found in checks; every Gold Skulltula holds junk. The ruleset removes the other 40 tokens. | [Skulltula side quest](#skulltula-side-quest) |
+| `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'uniform'`, 10, 200 | `'betavariate'`, 0, 300 | Prices go in steps of 5, so 46% of the open deals cost 95 or less and need no wallet; the other 54% need the [wallet pad](item-pooling-and-placement.md#wallet-pad). Nothing costs more than 200, because only one wallet is progression and a dearer deal could never hold a required item. [Token deals](#skulltula-side-quest) have their own prices: one below 100, one from 100 to 200. | [Shopsanity](#shopsanity) |
 | `shuffle_scrubs` | `'off'` (player-facing) | `'off'` | The ruleset uses the shuffled-scrub ROM behaviour internally (approach 1). Side effect: every scrub sells only once. The castle scrubs without the keys hold junk. | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
 | `disabled_locations` | all six Kak Gold Skulltula Rewards | none | Skulltula rewards stay out of logic. Otherwise any item that reaches more Skulltulas moves the rewards into reach and shows up as a false pad. | |
+| `blue_fire_arrows` | off | off | The Water trial then always asks for a Bottle. With it on, Blue Fire Arrows would replace Ice Arrows and be an alternative to the Bottle (both versions). | [Ganon's Tower](ganons-tower-logic.md#where-the-requirements-come-from) |
+| Scrub prices | castle scrubs 20 rupees, vanilla elsewhere; the key ring scrub 120 | n/a | 20 needs no wallet; 120 needs the Adult's Wallet (100–200), so the wallet gates the keys. That is safe because one wallet is [always a pad](item-pooling-and-placement.md#wallet-pad). Only when an active trial needs the castle keys: with Light banned, only MQ Water does, so never in the vanilla castle. In the measured 4–8 band, 8 of the 14 MQ selections include Water. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
 | `trials`, `trials_random` | controlled by the ruleset | `6`, off | The ruleset picks the trials. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
+
+### Settings pinned to their default
+
+Decided: any setting that adds checks or changes logic, and isn't listed above, keeps its default. The difficulty options are the exception: they are the
+[player's choice](#players-choice). The main ones:
+
+| Group | Settings |
+|---|---|
+| Extra checks, all off | `shuffle_pots`, `shuffle_empty_pots`, `shuffle_crates`, `shuffle_empty_crates`, `shuffle_cows`, `shuffle_beehives`, `shuffle_wonderitems`, `shuffle_freestanding_items`, `shuffle_expensive_merchants`, `shuffle_frog_song_rupees`, `shuffle_100_skulltula_rupee`, `shuffle_loach_reward`, `shuffle_beans` |
+| Goal and dungeons | `triforce_hunt`, `lacs_condition`, `shuffle_dungeon_rewards`, `empty_dungeons_mode`, `dungeon_shortcuts_choice`, `one_item_per_dungeon` |
+| Items and pool | `item_pool_value`, `shuffle_map`, `shuffle_compass`, `adult_trade_shuffle`, `starting_hearts`, random starting items, and any starting item not [listed above](#decided) |
+| Logic | `scarecrow_behavior`, `no_epona_race`, `fix_broken_drops`, `starting_tod`, `gold_skulls_ignore_daytime`, `logic_no_night_tokens_without_suns_song`, `chicken_count`, `big_poe_count`, `plant_beans`, `complete_mask_quest`, `shuffle_individual_ocarina_notes` |
 
 ## Player's choice
 
 | Setting | Default | Notes | Source |
 |---|---|---|---|
-| `mq_dungeons_mode` (and `mq_dungeons_count`, `mq_dungeons_specific`) | `'vanilla'` | Applies to every dungeon except Ganon's Castle, which always gets its own coin flip, whatever the player picks (see [mechanisms](#ruleset-mechanisms-instead-of-settings)). | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
+| `mq_dungeons_mode` (and `mq_dungeons_count`, `mq_dungeons_specific`) | `'vanilla'` | Applies to every dungeon except Ganon's Castle, which always gets its own coin flip, whatever the player picks (see [mechanisms](#ruleset-mechanisms-instead-of-settings)). Stays the player's choice although the focus dungeons are only measured with vanilla dungeons: most rules are limits checked per seed with the logic engine, so they adapt to MQ. The default weights and caps are tuned on vanilla and can be fine-tuned for MQ later. | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
 | `hints` | `'always'` | Gossip Stone hints. `'agony'` plays the same as `'always'`, because the Stone of Agony is a [starting item](#decided). | |
+| `damage_multiplier`, `deadly_bonks`, `no_collectible_hearts` | `'normal'`, `'none'`, off | Difficulty options. The first two can change logic, mostly at `'quadruple'` and `'ohko'`, where some checks ask for a Fairy, Nayru's Love or the Goron Tunic. The ruleset probes the logic engine per seed, so it follows them; Nayru's Love isn't progression, so checks that only it makes safe get nothing required. The requirement tables and measurements use the defaults. | [Pinned to their default](#settings-pinned-to-their-default) |
+| Cosmetic and comfort settings | default | Everything that neither adds checks nor changes logic: hint texts and distribution, chest appearances, cutscene and speed options, ice traps. | |
 
 ## Pinned, value open
 
 | Setting | Default | What depends on it | Source |
 |---|---|---|---|
-| `blue_fire_arrows` | off | On: Blue Fire Arrows replace Ice Arrows and are an alternative to the Bottle for the Water trial (both versions). The tables assume off. | [Ganon's Tower](ganons-tower-logic.md#where-the-requirements-come-from) |
-| Scrub prices | n/a | Cheap for the castle scrubs, vanilla elsewhere. Exception: if a wallet is added as a pad item, the ruleset may give the key ring scrub a high price so the wallet gates the keys: 100–200 needs the Adult's Wallet, 201–500 the Giant's Wallet. Only when an active trial needs the castle keys: with Light banned, only MQ Water does, so never in the vanilla castle. In the measured 4–8 band, 8 of the 14 MQ selections include Water. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
-| `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | Whether wallets lock shop checks. Idea: 99 or less, except where a wallet is a deliberate pad. | [Shopsanity](#shopsanity) |
-| Trial band | n/a | How many unlocks the chosen trials and variants may require, and with that the number of trials. The rule is decided: a selection is allowed when any of its variant picks falls in the band, and only in-band picks are chosen. The Light trial is banned. The measured example, 4–8, effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
-| Final band | n/a | Unlocks of the whole seed, pads included. Higher than the trial band; how much, and whether keys count, is [open](ganons-tower-logic.md#open-questions). | [Ganon's Tower](ganons-tower-logic.md#bands) |
+| Trial band | n/a | [Config value](implementation-notes.md#config-files), default 4–8. How many unlocks the chosen trials and variants may require, and with that the number of trials. The rule is decided: a selection is allowed when any of its variant picks falls in the band, and only in-band picks are chosen. The Light trial is banned. The measured example, 4–8, effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
+| Final band | n/a | [Config value](implementation-notes.md#config-files), not enforced until one is chosen. Unlocks of the whole seed, pads included. | [Ganon's Tower](ganons-tower-logic.md#bands) |
 
 ## Assumed in measurements
 
@@ -75,14 +91,13 @@ From the [pad](item-pooling-and-placement-measurements.md#pad-sizes) and
 | Setting | Assumed | Default | Notes |
 |---|---|---|---|
 | `hints` | `'none'` | `'always'` | Player's choice in the ruleset. The scripts must keep setting it to `'none'`, to skip hint generation. |
-| `shopsanity` deals per shop | 2 | n/a | The decided range is 1 or 2. |
-| `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | same | 74% of the deals cost 100 rupees or more and need a wallet. |
+| `shopsanity` deals per shop | 2 | n/a | Matches the 2 open deals. Token deals would come on top and aren't in the measurements. |
+| `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | same | 74% of the deals cost 100 rupees or more and need a wallet. Not the [decided prices](#decided) (uniform, 10–200), so the wallet and shop numbers have to be re-measured. |
 | Trials | all selections of 2–4 trials without Light with a variant pick in the 4–8 unlock band, equal odds per castle version, then per in-band pick | n/a | The pad measurement covers every pick instead of drawing them. |
 | `mq_dungeons_mode` | `'vanilla'` | `'vanilla'` | Player's choice in the ruleset. Ganon's Castle gets its coin flip. |
-| `blue_fire_arrows` | off | off | |
 | Gerudo card | out of the seed; pads and coverage also with it as a pad | n/a | Follows the [global rules](item-pooling-and-placement.md#global-rules): progression only as a pad. |
 | Dungeon and Hideout keys | all in the pool in the pad, child and adult measurements | n/a | Only the coverage simulation removes the [keys of closed dungeons](item-pooling-and-placement.md#global-rules); it changes no reachability. |
-| `tokensanity`, `shuffle_pots` | off | same | Tower pots only get junk if pot shuffle is on. |
+| `tokensanity` | off | same | Decided since: `'all'`, for the [Skulltula side quest](#skulltula-side-quest). Tokens aren't in the measurements. |
 
 ## Ruleset mechanisms instead of settings
 
@@ -96,53 +111,60 @@ Behaviour the ruleset needs that no setting provides:
 | Junk locked in skipped trials and the tower | `disabled_locations` still allows progression items as long as the game stays beatable. | [Ganon's Tower](ganons-tower-logic.md#junk-in-the-castle) |
 | Shaped pool: only the required items, the pads and the items that stay progression by design are progression; `advancement` is switched off for the rest | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#shaped-pool) |
 | Active dungeons per seed; the keys of the others and the [leftover items](item-pooling-and-placement.md#leftover-items-that-open-areas) that would open them removed | Key settings cover every dungeon at once, and `reachable_locations = 'beatable'` only makes unneeded items unobtainable by chance. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
+| Child and adult focus dungeons picked by weights, caps, a maximum and the locked area limit; the first adult one has a boss | No setting picks dungeons to open per seed. | [Young Link quest](young-link-quest.md#focus-dungeon), [Adult Link quest](adult-link-quest.md#picking-by-exterior-checks) |
+| Ocarina or Song of Time placed in the child focus dungeon, and a required item behind an adult boss and in the second adult focus dungeon when possible | No setting ties a required item to a dungeon picked per seed. | [Young Link quest](young-link-quest.md#focus-dungeon), [Adult Link quest](adult-link-quest.md#adult-boss) |
+| Coin flip that removes the Kokiri Sword or every Deku Shield when the Deku Tree isn't the focus | Pool settings can't remove single items per seed. | [Item pooling](item-pooling-and-placement.md#sword-or-shield) |
+| No tunics in the shops | `shopsanity` always adds one `Buy Goron Tunic` and one `Buy Zora Tunic` (`min_shop_items`, `ItemPool.py:258`). | [Item pooling](item-pooling-and-placement.md#global-rules) |
 | Only one Ocarina in the pool, junk for the second | `shuffle_ocarinas` adds both. | [Item pooling](item-pooling-and-placement.md#global-rules) |
 | Key ring and boss key removed when their dungeon is closed to both ages in a seed | Key settings cover every dungeon at once. | [Item pooling](item-pooling-and-placement.md#global-rules) |
 | Unneeded trial items, Zelda's Letter and the Gerudo card (unless it is a pad) removed from the pool | Pool settings can't remove single items based on the trials or pads. | [Item pooling](item-pooling-and-placement.md#global-rules) |
 
-## Under consideration
+The ruleset's own values (bands, caps, limits, weights and chances) aren't randomizer settings. They live in its
+[config files](implementation-notes.md#config-files), listed there with their defaults.
 
-Settings named as levers but not decided.
+## Skulltula side quest
 
-| Setting | Default | Idea |
-|---|---|---|
-| `tokensanity` | `'off'` | `'all'`, with 60 tokens in the pool and junk on every Gold Skulltula. See [Skulltula side quest](#skulltula-side-quest). |
-
-### Skulltula side quest
-
-An optional quest for extra health: tokens are found in checks instead of on Gold Skulltulas, and
+Decided. A quest for extra health the player can ignore: tokens are found in checks instead of on Gold Skulltulas, and
 the Skulltula House pays out Heart Containers. It never affects whether a seed can be beaten. Needs
 only Python changes.
 
-| Part | Plan |
+| Part | Decision |
 |---|---|
 | Tokens | 60 in the pool, not progression. `tokensanity = 'all'` adds 100, so the ruleset takes out 40. As progression, `reachable_locations = 'all'` would force every token into a reachable spot. |
 | Gold Skulltulas | Junk locked on all 100 locations, so they can be skipped. |
 | Rewards at 10, 20, 30, 40 and 50 | A Heart Container locked on each, taken from the 8 in the pool. They stay in [`disabled_locations`](#decided), otherwise the generator counts them as goals that need tokens (`World.py:265`). |
 | Reward at 100 | Left at its default 200 rupees; can't be reached with 60 tokens. |
-| Skipped trials | Tokens instead of locked junk. |
-| Shops | One special deal per shop holds a token, at 99 rupees or less. Needs [shopsanity](#shopsanity). |
+| Skipped trials | Tokens instead of locked junk, in the spots the seed can reach. |
+| Shops | Two extra special deals per shop each hold a token. One costs 10–95 rupees and needs no wallet, the other 100–200 and needs the [wallet pad](item-pooling-and-placement.md#wallet-pad). They come on top of the 2 open deals of [shopsanity](#shopsanity), so a shop then has 4, the most the randomizer supports. |
 
-Accepted: not every seed offers every reward. The 10 spare tokens make up for some tokens landing in
-closed areas, but don't guarantee 50 reachable ones.
+Targets: the 40-token reward should be obtainable in nearly every seed, the 50-token reward in fewer. Not every seed
+has to offer every reward.
 
-Counts ([measurements](configs-measurements.md#skulltula-side-quest)): about 130 item spots are left for
-junk and other items even with all 60 tokens placed, before focus dungeon pads. The skipped trials hold about 9 tokens per seed
-(1–14; about 6 the seed's items can reach, since the vanilla Light trial is always skipped and its 8
-spots need the Golden Gauntlets), and about 15 tokens come from them and the shops; the 20-token reward then needs about 30
-normal checks, the 50-token reward about 195. The seed's items alone reach about 78 locations, so the rewards from 30
-tokens on depend on the focus dungeon pads.
+Two token deals per shop aren't enough for that. With 60 tokens spread evenly, the 40-token reward is possible in only
+12–17% of the seeds, because most tokens land in closed areas ([measurements](configs-measurements.md#reward-chances)).
+Therefore:
+
+- **Steering**: the ruleset places a configurable share, by default 60%, of the tokens left after the shops and skipped trials in checks the seed can reach, and the rest
+  anywhere. With the default, the 40-token reward is possible in practically every seed and the 50-token reward in about 40%. The player
+  has to search about two thirds of the reachable checks for the 40-token reward, and nearly all of them for the 50-token one.
+- **Unreachable spots**: token deals and skipped trial spots the seed can't reach get junk, and their tokens go to the normal checks.
 
 The castle scrubs get no tokens; the ones without the keys keep their junk.
 
-Open: a second token deal per shop, to bring the middle rewards closer.
-
 ## Shopsanity
 
-[Decided](#decided), with the details left to
-[item pooling](item-pooling-and-placement.md#open-questions). From reading the code, not measured. Adds up to 4 checks (special deals) in each of 8 shops. It opens
+[Decided](#decided), prices and number of deals included. From reading the code, not measured. The randomizer supports up to 4 checks (special deals) in each of 8 shops. They open
 no new areas. The remaining `Buy ...` items are shuffled between all shops, even at `'0'`. From `'1'`
 up, a third wallet joins the pool.
+
+Decided, per shop:
+
+| Deals | Number | Contents |
+|---|---|---|
+| Open deals | always 2 (16 in total) | Any item from the pool, required items included. Never reserved. |
+| Token deals | always 2 (16 in total) | A Gold Skulltula Token for the [side quest](#skulltula-side-quest), locked there; junk in shops the seed can't reach. One deal at 10–95 rupees, one at 100–200 |
+
+The `shopsanity` value is the sum of the two: `'4'`.
 
 | Shop | Access with the decided settings |
 |---|---|
@@ -155,13 +177,16 @@ up, a third wallet joins the pool.
 | Zora's Domain Shop | child: Zelda's Lullaby or Silver Scale; adult: Zelda's Lullaby + Blue Fire. Closed with the shaped kit. |
 
 - Price is the only other lock on a special deal: 100–200 needs one wallet, 201–500 two, 501–999
-  three. Wallets become pads; if they aren't progression, no required item can land in a slot of 100
-  or more. Logic ignores the time spent farming rupees.
+  three. One wallet is [always a pad](item-pooling-and-placement.md#wallet-pad), and the [decided prices](#decided) stop at 200, so
+  required items can land in every open deal the seed can reach. Logic ignores the time spent farming rupees.
 - Four shops are open to child Link from the start, which adds weight to areas that are already
   visited often. The Market shops are child only, so they can send an adult player back.
-- The Deku Shield is not locked to the Kokiri Shop. Only one `Buy Deku Shield` is guaranteed, and it
-  can land in an adult-only shop or Zora's Domain. With `open_forest = 'fast'` that closes the whole Deku
-  Tree for a seed, so a seed that needs the tree gets a shield [in the item pool](young-link-quest.md#deku-shield).
+- Shops [never sell tunics](item-pooling-and-placement.md#global-rules); other regular items take their two slots.
+- The Deku Shield is not locked to the Kokiri Shop. Only one `Buy Deku Shield` is guaranteed
+  before the ruleset runs. In an adult-only shop it opens the Deku Tree only after becoming adult, by going back as
+  child; in Zora's Domain it can leave the tree closed for the whole seed. A seed that needs the tree therefore gets a
+  shield [in the item pool](young-link-quest.md#deku-shield). In the other seeds the
+  [sword or shield](item-pooling-and-placement.md#sword-or-shield) coin flip can remove the shop's shield too.
 - The trial requirements don't change: bought Blue Fire still needs a Bottle, and bought Bombchus
   need the Bomb Bag first (`free_bombchu_drops` off).
 
@@ -174,8 +199,8 @@ The ruleset can preset slots:
    place the item, lock the location and take the item out of the pool (or one junk item, if the item
    is extra). Special deals take anything except `Buy ...` items; regular slots take only those.
 
-Candidates: junk in the Zora's Domain deals unless that area is active, and a required item or key
-ring in a shop the player sees early, since shops show their stock before the sale.
+Only the token deals are preset. The 2 open deals are left to the fill, which already keeps required items out of shops the
+seed can't reach, such as Zora's Domain while it is closed.
 
 ## Child access
 
@@ -226,9 +251,9 @@ to Hyrule Field (`can_leave_forest`, `LogicHelpers.json:48`).
   entrance shuffle.
 - Beating Gohma as child in vanilla Deku Tree needs Kokiri Sword, Deku Shield, Slingshot and sticks,
   so `closed` puts the sword and Slingshot inside the forest area.
-- `closed_deku` / `fast` make the Deku Tree a switchable area: keep the Kokiri Sword out of
-  progression and nothing required lands there. A player who finds a non-progression sword can still
-  open it.
+- `closed_deku` / `fast` make the Deku Tree a switchable area. When it isn't the focus dungeon, the ruleset
+  removes either the Kokiri Sword or every Deku Shield ([sword or shield](item-pooling-and-placement.md#sword-or-shield)),
+  so it stays closed even for a player with lucky finds.
 
 ### Item gates for child areas
 

@@ -56,7 +56,7 @@ dungeon's pads and key ring in adult-only checks, so it needs no extra rule for 
 
 ### Draft list
 
-> **First draft.** Starting values, meant to be tuned once seeds can be generated with them.
+> **Default values**, [configurable](implementation-notes.md#config-files). Meant to be tuned once seeds can be generated with them.
 
 | Focus dungeon | Pads | Also needs | Available in |
 |---|---|---|---|
@@ -114,7 +114,7 @@ It adds one pickup to the Deku Tree's cost; the measurements still count the shi
 ### Optional Slingshot
 
 In seeds that don't require the Bomb Bag (48%), the Slingshot can be added to the pads of any focus
-dungeon. Starting values, part of the first draft:
+dungeon. Default values, [configurable](implementation-notes.md#config-files):
 
 | Focus dungeon | Chance of the Slingshot |
 |---|---|
@@ -188,4 +188,5 @@ follows in 50% of the seeds, whatever the seed requires.
 
 ## Open questions
 
-- The final focus list, weights and Slingshot chances: the [draft list](#draft-list) is a starting point.
+- None that hold up a first implementation. The weights and Slingshot chances of the [draft list](#draft-list) are
+  [config values](implementation-notes.md#config-files), to be tuned with generated seeds.

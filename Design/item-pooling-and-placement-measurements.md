@@ -16,7 +16,7 @@ Setup:
   picks from 29 trial selections (15 vanilla, 14 MQ), with 2 worlds each because shop prices are random: 114
   worlds. Averages count every selection equally, split evenly over its picks.
 - The settings that are still open use the [values assumed for measurements](configs.md#assumed-in-measurements):
-  2 special deals per shop at default prices, `blue_fire_arrows` off, the other dungeons vanilla.
+  2 special deals per shop at default prices, the other dungeons vanilla.
 - The castle is locked as designed: junk in the skipped trials, the key ring on a castle scrub only when an active
   trial needs it. Gossip stones are not counted. 266 item locations remain on average (262–273).
 - **Kit**: the items of the seed's variant pick, plus Bow, Light Arrows, Ocarina, Song of Time, the Weird Egg and
@@ -87,6 +87,7 @@ Water, Zora Tunic, Double Magic, Bombchus, Ruto's Letter
 
 Caveats:
 
+- The later [leftover items](item-pooling-and-placement.md#leftover-items-that-open-areas) rule isn't applied.
 - The numbers depend on the kit. The pads of the child and adult focus dungeons aren't in it; with them, some pads
   open more.
 - Pads combine: two pads together can open more than the sum of each alone. The generator should
@@ -132,6 +133,8 @@ What the items a seed doesn't use open when they are found anyway; the basis of 
 | | neither (27%) | 0–1 | none |
 | Ruto's Letter | all | 0 | none |
 | | Water Temple as focus | 0–10 | Zora's Fountain, Jabu-Jabu's Belly and Ice Cavern in 52% |
+
+The Iron Boots row has to be measured again: it doesn't match the 2–4 chests in the main document.
 
 The child focus dungeons hardly change these numbers, except where listed. Of the adult packages, only simplified versions for
 the Training Ground, the Forest Temple and the Water Temple were tried.
@@ -315,8 +318,10 @@ In the shaped pools the trials decide the rest:
 
 ### Caveats
 
-- Several values are assumptions for settings that are still open (shop deals and prices, trial band,
-  `blue_fire_arrows`); see [configs](configs.md#assumed-in-measurements).
+- The later [leftover items](item-pooling-and-placement.md#leftover-items-that-open-areas) rule isn't applied: those items
+  were in the pool as non-progression.
+- Several values are assumptions for settings that are still open (shop deals and prices, trial
+  band); see [configs](configs.md#assumed-in-measurements).
 - No seed has the pads of a child or adult focus dungeon, so real seeds open and visit more.
 - The other dungeons are vanilla. With MQ dungeons, which the player may pick, the dungeon rows change.
 - Spare copies of a kit item (Bow, Bomb Bag, bottles) stay progression; only the
