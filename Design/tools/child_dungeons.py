@@ -1,7 +1,7 @@
 # usage: child_dungeons.py
 # What each focus dungeon's pads open for child Link before he becomes adult, in the dungeon and elsewhere.
 # One variant per trial, every in-band combination, with the decided pool rules: Zelda's Letter removed, one Ocarina,
-# trial items the seed doesn't need off, Weird Egg and Gerudo card progression, every key ring and boss key kept
+# trial items the seed doesn't need and the Gerudo card (a pad, not used here) removed, Weird Egg progression, every key ring and boss key kept
 # (removing the keys of closed dungeons changes no reachability). Assumes child Link can find every progression item
 # of the seed. The Deku Shield is only given with the Deku Tree as focus (preset); otherwise the shops decide.
 from collections import defaultdict
@@ -24,7 +24,6 @@ PACKAGES = (
     ('Bottom of the Well', 'BOTTOM_OF_THE_WELL', ('Song of Storms', 'Zeldas Lullaby', 'Kokiri Sword'), ()),
 )
 GROUPS = ('Bomb Bag, no GG', 'Bomb Bag + GG', 'GG, no Bomb Bag', 'neither')
-KEPT_ENTRY_ITEMS = {'Weird Egg': 1, 'Gerudo Membership Card': 1}
 TABLES = trial_sets()
 
 
@@ -43,23 +42,13 @@ def group_of(variant) -> str:
     return GROUPS[0 if bomb_bag and not golden else 1 if bomb_bag else 2 if golden else 3]
 
 
-def remove_from_pool(world: World, name: str, keep: int) -> None:
-    # Global rules: replace all but `keep` copies with junk.
-    copies = [i for i in world.itempool if i.name == name]
-    for item in copies[keep:]:
-        world.itempool.remove(item)
-        world.itempool.append(ItemFactory(get_junk_item()[0], world))
-
-
 rows = defaultdict(list)
 for n, (version, sel, variant, weight) in enumerate(combinations_in_band()):
     world = build_world(resolved_settings(f'child{n}', version == 'mq', sel))
     place_shops(world)
     spots = open_locations(world)
     areas = {l: area(l) for l in spots}
-    remove_from_pool(world, 'Ocarina', 1)
-    remove_from_pool(world, 'Zeldas Letter', 0)
-    shape_pool(world, merge([ENDGAME, variant, KEPT_ENTRY_ITEMS]))
+    apply_global_rules(world, kit_for(variant))
     kit = [i for i in world.itempool if i.advancement]
     progression = [l for l in world.get_locations() if l.item and l.item.advancement]
     child_phase = [l for l in progression if l.item.name != 'Time Travel']

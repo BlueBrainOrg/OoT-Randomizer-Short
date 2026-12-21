@@ -18,8 +18,8 @@ The numbers in this document were measured with the decided rules on 2026-12-20;
 | Completeness | A child dungeon doesn't have to be fully completable. Most of its checks reachable is enough. |
 | Bottom of the Well | Can be opened for a seed, with Song of Storms as its only pad. |
 | Item to become adult | One of the two items needed to become adult, an Ocarina or Song of Time, is always placed in the [focus dungeon](#focus-dungeon). The seed picks which one at random, except in dungeons opened by a song, where it is always Song of Time. It can be in any check child Link can reach there, with deeper checks more likely. |
-| Spirit Temple | The child half can be the focus dungeon in every seed. In seeds without the Golden Gauntlets it is treated like any other dungeon. In seeds that require them it gets a lower chance, and when it is picked, the adult half very likely becomes the, or one of the, adult focus dungeons. See [Spirit Temple](#spirit-temple). |
-| Slingshot | Optional extra pad for any focus dungeon, only in seeds that don't require the Bomb Bag. Starting chance: 75% with the Deku Tree as focus, 50% with the others. See [optional Slingshot](#optional-slingshot). |
+| Spirit Temple | The child half can be the focus dungeon in every seed. In seeds without the Golden Gauntlets it is treated like any other dungeon. In seeds that require them it gets a lower chance. When it is picked, in any seed, the adult half becomes an adult focus dungeon in 50% of the seeds (provisional target, [Adult Link quest](adult-link-quest.md#decisions)). See [Spirit Temple](#spirit-temple). |
+| Slingshot | Optional extra pad for any focus dungeon, only in seeds that don't require the Bomb Bag. Starting chance: 75% with the Deku Tree as focus, 50% with the others. The limit is for this optional pad only: an [adult package](adult-link-quest.md#decisions) may use the Slingshot in any seed. See [optional Slingshot](#optional-slingshot). |
 | Key rings | The focus dungeon's key ring always stays in the pool and is findable before child Link becomes adult. Other rings follow the [key rule](item-pooling-and-placement.md#global-rules): removed only when the dungeon is closed to both ages. |
 
 ## Focus dungeon
@@ -71,8 +71,8 @@ Dodongo's Cavern counts double because it was only available in about 40% of the
 (Deku Tree, Well and Jabu-Jabu 25% each, Spirit 15%). In the "neither" seeds Spirit gets the normal
 weight, since they don't require the Golden Gauntlets.
 
-When Spirit is picked in a seed with the Golden Gauntlets, the adult half becomes an adult focus dungeon
-80% of the time.
+When Spirit is picked, whatever the seed requires, the adult half becomes an adult focus dungeon in 50% of the
+seeds (provisional target, see the [Adult Link quest](adult-link-quest.md#decisions)).
 
 The shares are calculated from the weights, for the 4–8 unlock band. The [Bomb Bag is never a
 pad](item-pooling-and-placement.md#pads), so the list doesn't use it.
@@ -99,7 +99,8 @@ Queen Gohma heart and the target. Details:
 [optional Slingshot](young-link-quest-measurements.md#optional-slingshot).
 
 It is left out of seeds with the Bomb Bag, because there it also opens the last 4 checks of Dodongo's
-Cavern. The exception is Dodongo's Cavern as the focus, where the Slingshot is the regular pad.
+Cavern. The exceptions are Dodongo's Cavern as the focus, where the Slingshot is the regular pad, and an adult
+focus package that uses it.
 
 ## Child dungeons
 
@@ -131,22 +132,24 @@ unlock band with vanilla dungeons and the decided pool rules. Full table and the
 ### Spirit Temple
 
 The child and adult halves share their way in (Requiem of Spirit) and their key ring, so opening one
-half pays for much of the other once adult Link has the Silver Gauntlets. That is why the special
-treatment only applies to seeds that require the Golden Gauntlets.
+half pays for much of the other once adult Link has the Silver Gauntlets. In seeds that require the Golden
+Gauntlets the child half therefore gets a lower chance of being the focus. Once it is picked, the adult half
+follows in 50% of the seeds, whatever the seed requires.
 
 - The key ring belongs to the package: without it child Link reaches only 2 of his 7 checks (Bridge and
   Early Torches Chest). It has to be findable before he becomes adult.
 - The adult half needs the Silver Gauntlets, which the trials only provide in seeds that require the
   Golden Gauntlets. With them, Requiem, the Boomerang and the key ring open 4–9 adult-only checks of 20
-  ([per seed type](young-link-quest-measurements.md#spirit-temple)). In many of these seeds adult Link
-  also gets in without Requiem, through the Desert Colossus: about 5 checks on average.
+  ([per seed type](young-link-quest-measurements.md#spirit-temple)). When the Gerudo card is a
+  pad, adult Link also gets in without Requiem in many of these seeds, through the Desert Colossus: about 5
+  checks on average.
 
-| Seed requires | Share of seeds | Treatment |
+| Seed requires | Share of seeds | Chance as child focus |
 |---|---|---|
-| Bomb Bag, no Golden Gauntlets | 48% | Normal |
-| Bomb Bag and Golden Gauntlets | 3% | Special |
-| Golden Gauntlets, no Bomb Bag | 38% | Special |
-| Neither | 10% | Normal |
+| Bomb Bag, no Golden Gauntlets | 48% | Normal (weight 1) |
+| Bomb Bag and Golden Gauntlets | 3% | Lower (weight 0.5) |
+| Golden Gauntlets, no Bomb Bag | 38% | Lower (weight 0.25) |
+| Neither | 10% | Normal (weight 1) |
 
 ## Open questions
 

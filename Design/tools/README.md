@@ -13,22 +13,30 @@ They use the settings in [configs](../configs.md), including the values
 
 | Script | Used for |
 |---|---|
-| `ruleset.py` | Shared setup, imported by the others: settings, castle coin flip, trial selection (`band_selections`, `band_picks`: the band's picking rule; `BANNED_TRIALS`: Light), locked castle items, shop placement, pool shaping. Change settings here. |
+| `ruleset.py` | Shared setup, imported by the others: settings, castle coin flip, trial selection (`band_selections`, `band_picks`: the band's picking rule; `BANNED_TRIALS`: Light), locked castle items, shop, map and compass placement, global rules (`apply_global_rules`, `remove_closed_keys`), pool shaping. Change settings here. |
 | `variance.py` | Probes each trial for its minimal item sets and prints the variance tables. Writes `trial_sets.json`, so run it first. About 10 seconds. |
-| `pads.py` | `pads.py <vanilla\|mq> <out.json> [worlds_per_selection]`: what each extra item opens and locks, for every selection in the band. |
-| `simulate.py` | `simulate.py <shaped-none\|shaped-all\|full> <n_seeds> <out.json> [start]`: coverage simulation with the real fill. `none` / `all`: entry items off / on. Under a second per seed; run chunks with different `start` values side by side. |
+| `pads.py` | `pads.py <vanilla\|mq> <out.json> [worlds_per_pick]`: what each extra item opens and locks, for every variant pick in the band, without the Gerudo card in the kit (`none`) and with it (`card`). |
+| `simulate.py` | `simulate.py <shaped\|shaped-card\|full> <n_seeds> <out.json> [start]`: coverage simulation with the real fill. `shaped` / `shaped-card`: global rules without pads / with the Gerudo card as a pad. About a second per seed; run chunks with different `start` values side by side. |
 | `collect.py` | `collect.py <dir>`: merges `pads_<version>.json` and `<mode>_<chunk>.json` files into `results/` and reports failed or inconsistent seeds. |
 | `report.py` | Prints the pad and coverage tables from `results/`. |
 | `areas.py` | Areas the whole kit can't enter, and which areas single items open. Also the shop price shares. |
-| `child_dungeons.py` | What each focus dungeon's pads open in the child dungeons and elsewhere, before becoming adult, with the decided pool rules (one Ocarina, no Zelda's Letter, Deku Shield only as the Deku Tree preset). Prints the numbers in the [Young Link quest](../young-link-quest-measurements.md#child-dungeons), per seed type. Under 2 minutes; results aren't stored. |
+| `child_dungeons.py` | What each focus dungeon's pads open in the child dungeons and elsewhere, before becoming adult, with the decided pool rules (one Ocarina, no Zelda's Letter, no Gerudo card, Deku Shield only as the Deku Tree preset). Prints the numbers in the [Young Link quest](../young-link-quest-measurements.md#child-dungeons), per seed type. Under 2 minutes; results aren't stored. |
+| `adult_dungeons.py` | `adult_dungeons.py collect`, then `adult_dungeons.py report`: the minimal pad packages that open each adult dungeon (entry, most, max, and most with the boss reachable), per child focus, every unused trial item allowed; leaves out each found item in turn to find alternative routes. Numbers in the [Adult Link quest](../adult-link-quest-measurements.md). About 12 minutes on 12 cores; writes `adult_dungeons.json`. |
+| `adult_categories.py` | `adult_categories.py collect`, then `adult_categories.py report`: pads needed per adult dungeon, per seed type and pad category (never required, plus lower Strength tiers, plus every unused trial item), without child focus pads, and the cheapest packages. About 2 minutes on 12 cores; writes `adult_categories.json`. |
+| `adult_combos.py` | `adult_combos.py collect`, then `adult_combos.py report`: exterior checks opened by every set of 1–3 adult focus dungeons (unions up to one pad above the cheapest), per kit and child focus, and simulations of picking rules with an exterior band, a pickup cap, an individual cap and the boss rule. Needs `adult_dungeons.json`. Collect about 15 seconds on 12 cores, report about 20 seconds; writes `adult_combos.json` (56 MB, exterior counts and areas; not in git, so run collect after cloning). |
+| `adult_weights.py` | Tunes the adult focus weights per child focus to the decided targets (Ice Cavern left out) and prints the picks per child focus. Reads `adult_combos.json`. Seconds. |
+| `adult_weighted.py` | Reads `adult_dungeons.json` and prints the adult focus costs, checks opened elsewhere and combinations weighted over the draft child focus shares. Seconds. |
 
-The stored pad and coverage results were made with `open_forest = 'open'` and the old band filter (cheapest working set, Light included, 62 selections); `ruleset.py` now uses `'fast'`, the picking rule and the Light ban (29 selections). Rerunning `pads.py` / `simulate.py` picks up the new selections, but their kit (`kit_for`) is still the union of all working sets, not one pick.
+The stored pad and coverage results (`pads_decided.json`, `coverage_decided.json`) were made on 2026-12-21 with the current scripts: all the [global rules](../item-pooling-and-placement.md#global-rules), one variant pick per seed (57 picks), and the castle key ring only when an active trial needs it. `report.py` also reads the older files in the git history. The full rerun takes about 4 minutes with 10 processes side by side. `adult_dungeons.json` is older (2026-12-20), but doesn't depend on the rules added since: running `adult_combos.py collect` again on 2026-12-21 gave identical results.
 
 | Result | Contents |
 |---|---|
 | `trial_sets.json`, `variance.txt` | Minimal item sets per trial, and the output of `variance.py`. |
-| `pads_decided.json` | 124 worlds: 62 selections, 2 each. |
+| `pads_decided.json` | 114 worlds: 57 variant picks of 29 selections, 2 each, with their weights. |
 | `coverage_decided.json` | 501 seeds per pool (seeds 0–500): trials, playthrough locations, accessible areas. |
+| `adult_dungeons.json` | 30 kits: minimal pad packages per adult dungeon, threshold and child focus. |
+| `adult_categories.json` | 30 kits × 3 pad categories: minimal pad packages per adult dungeon for entry and most, without child focus pads. |
+| `adult_combos.json` (not in git) | 30 kits × child focus: every set of 1–3 adult dungeons with its unions up to one pad above the cheapest, their exterior counts and areas. |
 
 ## First run (2026-12-18)
 

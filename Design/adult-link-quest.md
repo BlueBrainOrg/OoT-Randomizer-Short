@@ -1,0 +1,184 @@
+# Adult Link quest
+
+Part of the [short ruleset design](index.md).
+
+In progress. Only what is listed under Decisions is decided. This document holds the measurements of
+the possible adult focus dungeons and the questions they raise; the data is in
+[measurements](adult-link-quest-measurements.md).
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| Pads | Trial items the seed doesn't need can be adult pads, including the lower Strength tiers and the Longshot (see [pads](item-pooling-and-placement.md#pads)). The Bomb Bag stays excluded. The Slingshot can be in an adult package in any seed, Bomb Bag seeds included; the [limit of the Young Link quest](young-link-quest.md#optional-slingshot) is only for its optional child pad. The costs below therefore use the "unused trial items" column of the measurements. |
+| Candidates | Forest, Fire, Water, Shadow and Spirit Temple and Gerudo Training Ground. The Shadow Temple only in seeds that require the Bomb Bag. The Ice Cavern is not a focus dungeon: its package opens more checks outside (about 12) than it has inside (5). |
+| Gerudo card | Progression when it is picked as a pad, for example with the Training Ground as focus; [removed from the pool](item-pooling-and-placement.md#global-rules) otherwise. |
+| Weights per child focus (**provisional**) | Depends on the [picking proposal](#picking-by-exterior-checks-proposal), which isn't decided. The adult focus dungeons are drawn with weights that depend on the child focus. Targets: after a Spirit child focus, the adult half of Spirit is an adult focus dungeon in 50% of the seeds, whatever the seed requires; after Dodongo's Cavern, Shadow in 35% and Spirit in 30%; after the Deku Tree and the Bottom of the Well, the Forest Temple gets a lower weight (draft 0.5). Weights that meet them: [child focus weights](#child-focus-weights). |
+
+## Adult focus dungeons
+
+The idea, carried over from the [Young Link quest](young-link-quest.md#focus-dungeon): pads are chosen
+so that one or more adult dungeons, the **adult focus dungeons**, open up mostly or fully, while the rest
+stays as closed as possible. Required items can then be placed in them, so the player has a reason to go.
+
+Candidates: Forest, Fire, Water, Shadow and Spirit Temple and Gerudo Training Ground. The Ice Cavern was
+measured too and is listed for reference, but it is [not a candidate](#decisions).
+
+### What each one costs
+
+Measured with the logic engine over every trial combination in the 4–8 band. Every seed has a child
+focus dungeon, so the numbers are weighted over the [draft child focus shares](young-link-quest.md#draft-list):
+its pads are already in the seed and make some packages cheaper. "Most" means 75% of the dungeon's
+checks. Pickups include the dungeon's key ring and boss key. "Elsewhere" counts the checks the package
+opens outside the dungeon, for both ages. Full tables:
+[weighted over the child focus](adult-link-quest-measurements.md#weighted-over-the-child-focus) and
+[packages](adult-link-quest-measurements.md#packages).
+
+| Dungeon | Checks | Typical package for "most" | Pickups | Elsewhere (lowest–highest) | Works in |
+|---|---|---|---|---|---|
+| Ice Cavern | 5 | Zelda's Lullaby + Ruto's Letter (+ Silver Scale without the Bomb Bag) | 2.2 | 12.1 (4–20) | every seed |
+| Gerudo Training Ground | 22 | Gerudo card (+ Epona's Song without the Longshot) | 3.0 | 6.2 (0–13) | every seed |
+| Fire Temple | 15 | Golden Gauntlets seeds: Megaton Hammer (+ Hookshot if missing), free when the trials already require the Hammer; else Goron Tunic + Goron's Bracelet | 3.7 | 3.3 (0–12) | every seed |
+| Forest Temple | 14 | Minuet or Saria's Song (+ Goron's Bracelet without the Gauntlets, + Hookshot if missing) | 3.9 | 2.4 (1–7) | every seed |
+| Spirit Temple | 20 | Requiem + Silver Gauntlets + Boomerang / Slingshot / Lullaby | 5.8 | 4.9 (0–14) | every seed |
+| Water Temple | 11 | Iron Boots + Zora Tunic + Zelda's Lullaby (+ Longshot, or Hover Boots + Goron's Bracelet, if missing) | 6.0 | 12.0 (2–25) | every seed |
+| Shadow Temple | 18 | Nocturne + Din's Fire + Hover Boots (+ Bracelet or Lullaby) | 5.9 | 1.5 (0–4) | Bomb Bag seeds only (52%) |
+
+What stands out:
+
+- **Never-required pads aren't enough.** With only items the castle never requires, the Ice Cavern
+  is the only dungeon that works in every seed. The Training Ground works in 72%, Water 41%, Forest 32%,
+  Fire 10% and Spirit 3%. The temples are gated by lower-tier or other trial items the seed doesn't need.
+- **The Goron's Bracelet and Silver Gauntlets are the key items.** The castle only ever requires the
+  Golden Gauntlets, never a lower tier. Allowing the two lower tiers as pads in seeds without the Golden
+  Gauntlets raises Forest to 72%, Fire to 65% and Spirit to 52%. They are the Forest Temple block puzzle
+  and the way into the adult half of Spirit.
+- **The Shadow Temple needs the Bomb Bag**: without it 4 of 18 checks are reachable. It can only be a
+  focus in Spirit-trial seeds, and then needs two more trial items (Din's Fire, Hover Boots).
+- **The Fire Temple overlaps the Fire trial.** In Golden Gauntlets seeds the trial's Goron Tunic and
+  Gauntlets already open 7–8 of its 15 checks (11 with the Bomb Bag, 12 with the Hammer), so it is half a focus
+  dungeon without any pad. "Most" (12) also needs the Hammer: it is free in the 24% of these seeds whose trials require it, and costs 1 pad in 52%
+  and 2 (Hammer and Hookshot) in 24%.
+- **The Ice Cavern is cheap but small**: 5 checks, and its package opens about 12 checks elsewhere,
+  never fewer than 9 unless Jabu-Jabu is the child focus (then 4–9). It opens an area more than a
+  dungeon.
+- **Water and the Ice Cavern open the most outside**, both through Zelda's Lullaby. The fewest Water
+  opens is 2 with the Deku Tree or Spirit as child focus, 5 with the Well or Jabu-Jabu, 8 with
+  Dodongo's Cavern.
+- **The Water Temple doesn't need the Longshot for "most"**: 9 of its 11 checks are reachable without
+  it; only the Boss Key Chest and Morpha need it. In seeds with the Hookshot but no Longshot, Hover Boots +
+  Goron's Bracelet replace it for up to one pad more (0.8 on average), and open fewer checks outside. See
+  [Water without the Longshot](adult-link-quest-measurements.md#water-temple-without-the-longshot).
+- **Child focus pads help two adult dungeons**: a Jabu-Jabu child focus leaves the Ice Cavern needing only
+  Zelda's Lullaby, and a Spirit child focus cuts the adult half from about 4.6 pads to 2.5.
+
+### How many focus dungeons
+
+Packages hardly overlap, so each adult focus dungeon adds its own cost: 2–6 pickups for one
+(about 4 for a temple), 5–7 for two, 8.5–10 for three (see
+[several focus dungeons](adult-link-quest-measurements.md#several-focus-dungeons)).
+
+For scale, a seed now has about 13 progression pickups before any adult pad: 4 fixed (Bow, Light Arrows,
+Ocarina, Song of Time), the Weird Egg, 6 from the trials on average, and about 2 from the child focus
+dungeon. For comparison, a full-pool playthrough needs about 23 items, keys not counted
+([world coverage](item-pooling-and-placement-measurements.md#results)).
+
+| Adult focus dungeons | Pickups added | Progression pickups per seed | Notes |
+|---|---|---|---|
+| 0 | 0 | about 13 | Adult Link only visits the trial items' locations. |
+| 1 | 2–6, about 4 | about 17 | Fits a final band slightly above the trial band. How far above it lies is [open](ganons-tower-logic.md#open-questions). |
+| 2 | 5–7 | about 19–20 | Close to the full pool's item count once keys are included. |
+| 3 | 8.5–10 | about 22–23 | No shorter than a normal seed. |
+
+### Picking by exterior checks (proposal)
+
+> **Proposal, not decided.** The values below are examples.
+
+Instead of a fixed number, the number of adult focus dungeons follows from how much they open outside
+themselves: a dungeon whose package opens a lot of the world stays alone, contained ones can come in
+pairs or threes. Data: [exterior checks of focus dungeon sets](adult-link-quest-measurements.md#exterior-checks-of-focus-dungeon-sets).
+
+- **Exterior checks**: checks the set's packages open outside the set's own dungeons, for both ages, on top
+  of the trial kit and the child focus pads. The ruleset probes the logic engine for them, as it does for
+  the trials. They have to be measured on the whole set, because packages overlap.
+- **Rule (greedy fill)**: take the dungeons in random order. The first is always a focus dungeon; each next
+  one joins only if the set stays under the exterior cap and the pickup cap.
+- **Pickup cap**: needed as well. On their own the contained dungeons (Forest, Fire, Shadow) open little,
+  so an exterior cap alone lets them stack up to 3–4 dungeons. The pickup cap is the adult share of the
+  [final band](ganons-tower-logic.md#bands).
+- An even pick among all sets in a band, as for the trials, favours several dungeons, because there are
+  more pairs and triples than singles.
+
+Example: exterior cap 12, pickup cap 8 gives one dungeon in 36% of the seeds, two in 60%, three in 3%,
+6.7 adult pickups and 9.2 exterior checks on average. A Water or Shadow Temple drawn first stays alone in
+82% and 72% of the seeds; a Forest Temple, Fire Temple or Training Ground first gets a partner in over 90%.
+A cap of 8 shifts it to 54% / 45% / 1% at 6.1 pickups. These examples leave the Ice Cavern out
+([data](adult-link-quest-measurements.md#without-the-ice-cavern)).
+
+**Individual cap**: a third limit, per dungeon and per seed. A dungeon is eligible only if its own package
+opens at most the individual cap outside it in that seed, so an expensive dungeon is kept out where it
+opens too much and allowed where it is cheap. It also stops the first dungeon from exceeding the cap.
+Data: [individual cap](adult-link-quest-measurements.md#individual-cap).
+
+- The Water Temple opens 9 checks outside on average when the trials already give the Longshot (49% of
+  the seeds), and 17–18 when they don't. With an individual cap of 10 it is
+  eligible in 37% of the seeds, most of them Longshot seeds. Letting the ruleset pay one pad more to
+  stay under the cap (the route without the Longshot) raises that to 43%, and to 60% with a cap of 12.
+- Example: individual cap 10, set cap 12, pickup cap 8, one extra pad allowed gives one dungeon in 28% of
+  the seeds, two in 68%, three in 4%, 6.7 adult pickups and 7.2 exterior checks on average. Picked in:
+  Forest 50%, Fire 44%, Training Ground 33%, Spirit 25%, Shadow 13%, Water 11%
+  ([data](adult-link-quest-measurements.md#without-the-ice-cavern)).
+- Below about 8, the set cap stops mattering and the Forest Temple dominates (picked in two thirds of
+  the seeds). Per-dungeon weights, as in the child focus list, could even that out.
+
+**Adult boss** (asked for, not decided yet): every seed includes at least one adult boss before Ganondorf.
+In the greedy fill the first adult focus dungeon is then drawn among the boss dungeons, with a package
+that also opens the boss. Data: [adult boss](adult-link-quest-measurements.md#adult-boss).
+
+- Forest and Fire reach their boss with the "most" package in nearly every seed, so they cost nothing
+  extra. Morpha needs the Longshot, Bongo Bongo Zelda's Lullaby (11 checks outside), and Twinrova the Bomb
+  Bag (Bomb Bag seeds only).
+- With caps 10 / 12 / 8 the rule hardly changes the number of dungeons, pickups or exterior checks (by 0.2 at
+  most), and never fails. It shifts the picks to Forest (62%) and Fire (51%); the boss comes from Forest in
+  38% of the seeds, Fire 31%, Spirit 15%, Water 10%, Shadow 6%.
+
+### Child focus weights
+
+> **Draft weights.** They meet the [provisional targets](#decisions) with the example caps (individual 10, set
+> 12, pickups 8, one extra pad) and the boss rule; other caps need them tuned again.
+
+In the greedy fill the first adult focus dungeon, and then the order of the others, are drawn in proportion
+to these weights (1 when not listed). The caps still decide whether a dungeon is eligible and whether it
+joins, so a weight can't push a dungeon past a cap. Data:
+[child focus weights](adult-link-quest-measurements.md#child-focus-weights).
+
+| Child focus | Weights | Result |
+|---|---|---|
+| Deku Tree | Forest 0.5 | Forest 64% → 55% |
+| Bottom of the Well | Forest 0.5 | Forest 71% → 62% |
+| Jabu-Jabu's Belly | none | |
+| Dodongo's Cavern | Shadow 2.0, Spirit 1.0 | Shadow 22% → 35%, Spirit 36% → 30% |
+| Spirit Temple, child half | Spirit 2.3 | Spirit 34% → 49% |
+
+- The Forest Temple doesn't go much below 45–50% after the Deku Tree and the Well, even at a weight of
+  0.1: it is often the only dungeon that still fits under the caps as the second one. The weight mostly
+  changes which dungeon comes first, and with it the boss (Forest gives the boss in 29–32% of these seeds
+  at 0.5, 17–18% at 0.1, against 40–44% without the weight).
+- Without the Ice Cavern, and with these weights, over all seeds: one adult dungeon in 28%, two in 68%,
+  three in 4%; 6.6 pickups and 7.4 exterior checks on average. Picked in: Forest 56%, Fire 50%, Spirit 23%,
+  Training Ground 23%, Water 13%, Shadow 10%. The boss comes from Fire 33%, Forest 32%, Spirit 17%, Water
+  11%, Shadow 8%.
+
+Open points of the proposal: the values of the three caps, how many pads above the cheapest the ruleset
+may pay to stay under a cap, whether the band needs a lower bound (it would
+mostly push towards pairs), the weights per child focus, and whether exterior checks should be counted in areas
+instead of checks.
+
+## Open questions
+
+- **Number of adult focus dungeons**: fixed, or from the [exterior check proposal](#picking-by-exterior-checks-proposal).
+  Either way the pickups follow from the final band, which is still open.
+- **Fire Temple in Golden Gauntlets seeds**: the Fire trial already opens at least 7–8 of its 15 checks. Count it as a
+  cheap focus there, or exclude it so the adult focus adds something new.
+- **Keys**: the measurements assume the focus dungeon's key ring and boss key can be found. Keys of the
+  other adult dungeons follow the [key rule](item-pooling-and-placement.md#global-rules).

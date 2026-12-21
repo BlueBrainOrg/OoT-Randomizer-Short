@@ -3,6 +3,7 @@
 .vscode
 .idea
 /ASM/build/bin
+/Design/tools/results/adult_combos.json
 /Output
 /build
 /dist

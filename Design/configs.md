@@ -28,7 +28,7 @@ Status:
 | `shuffle_song_items` | `'any'` | `'song'` | With `'song'` every shaped seed fails: Song of Time has no song location the kit can reach. | |
 | `shuffle_ocarinas` | on | off | Removes the forced Lost Woods visit for Saria's Ocarina. Both Ocarina locations are shuffled, but only [one Ocarina](item-pooling-and-placement.md#global-rules) goes into the pool. It is always required, so the ruleset must keep it progression. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
 | `shuffle_child_trade` | Weird Egg, Zelda's Letter | none | Adds two checks (Malon's egg, Zelda's Letter) and removes most forced Hyrule Castle visits. The egg gates Zelda's courtyard, Song from Malon and Talon's chickens. Masks stay unshuffled. Zelda's Letter itself is [removed from the pool](item-pooling-and-placement.md#global-rules); the setting stays on so that Zelda's check is shuffled. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
-| `shuffle_gerudo_card` | on | off | Gerudo Training Ground opens only once the card is found, wherever it is. The gate to the Wasteland needs it too. Leaving the card out of progression closes four areas for a seed: the Training Ground, Haunted Wasteland, Desert Colossus and Spirit Temple. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
+| `shuffle_gerudo_card` | on | off | Gerudo Training Ground opens only once the card is found, wherever it is. The gate to the Wasteland needs it too. The card is progression when it is a pad and [removed from the pool](item-pooling-and-placement.md#global-rules) otherwise, which closes four areas for a seed: the Training Ground, Haunted Wasteland, Desert Colossus and Spirit Temple (still reachable with Requiem of Spirit). | [Item pooling](item-pooling-and-placement.md#global-rules) |
 | Entrance shuffles | all off | off | All measurements assume the vanilla world layout. | |
 | `logic_rules` | `'glitchless'` | `'glitchless'` | Every requirement table uses the glitchless logic. | [Ganon's Tower](ganons-tower-logic.md#requirements-per-trial) |
 | `reachable_locations` | `'all'` | `'all'` | Every progression item left in the pool can be found. Areas are closed by shaping the pool, not by this setting: areas nobody can reach just get non-progression items. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
@@ -36,9 +36,9 @@ Status:
 | `free_bombchu_drops` | off | on | Spirit needs the Bomb Bag (plus a Bombchu refill, which Bombchu Bowling always gives). With it on, found Bombchus would be enough. | [Ganon's Tower](ganons-tower-logic.md#where-the-requirements-come-from) |
 | `shuffle_silver_rupees` | `'vanilla'` | `'vanilla'` | Collected inside the trials. | [Ganon's Tower](ganons-tower-logic.md#decisions) |
 | `shuffle_ganon_bosskey` | `'vanilla'` | `'dungeon'` | Stays in its tower chest. | [Ganon's Tower](ganons-tower-logic.md#decisions) |
-| `key_rings_choice` | `'all'` | `'off'` | One pickup gives all keys of a dungeon. Includes Thieves' Hideout; the Treasure Chest Game ring has no effect because its keys stay vanilla. One scrub holds all castle keys, for either castle version. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
+| `key_rings_choice` | `'all'` | `'off'` | One pickup gives all keys of a dungeon. Includes Thieves' Hideout; the Treasure Chest Game ring has no effect because its keys stay vanilla. One scrub holds all castle keys, in the seeds that need them. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
 | `keyring_give_bk` | off | off | Boss keys are separate pickups from the key rings. | |
-| `shuffle_smallkeys` | `'keysanity'` | `'dungeon'` | Key rings can be anywhere, including their own dungeon. Exception: the Ganon's Castle ring is always locked onto a castle scrub (see [mechanisms](#ruleset-mechanisms-instead-of-settings)). | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
+| `shuffle_smallkeys` | `'keysanity'` | `'dungeon'` | Key rings can be anywhere, including their own dungeon. Exception: the Ganon's Castle ring is locked onto a castle scrub when an active trial needs it (only MQ Water), and removed from the pool otherwise (see [mechanisms](#ruleset-mechanisms-instead-of-settings)). | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
 | `shuffle_hideoutkeys` | `'keysanity'` | `'vanilla'` | The Thieves' Hideout key ring has no effect while the keys are vanilla (`World.keyring`, `World.py:1278`). | |
 | `gerudo_fortress` | `'normal'` | `'normal'` | Keeps five Thieves' Hideout checks: the four guard fights and the Gerudo card check (`'fast'` keeps two, `'open'` none). With the card and Hideout keys shuffled, the rescue is only needed for the card check, or to cross the Gerudo Valley bridge without Epona or Longshot. | [Item pooling](item-pooling-and-placement.md#ways-to-balance) |
 | `shuffle_bosskeys` | `'keysanity'` | `'dungeon'` | Boss keys can be anywhere, including their own dungeon. Ganon's boss key has its own setting (`shuffle_ganon_bosskey`) and stays in the tower. | |
@@ -63,26 +63,25 @@ Status:
 | Scrub prices | n/a | Cheap for the castle scrubs, vanilla elsewhere. Exception: if a wallet is added as a pad item, the ruleset may give the key ring scrub a high price so the wallet gates the keys: 100–200 needs the Adult's Wallet, 201–500 the Giant's Wallet. Only when an active trial needs the castle keys: with Light banned, only MQ Water does, so never in the vanilla castle. In the measured 4–8 band, 8 of the 14 MQ selections include Water. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
 | `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | Whether wallets lock shop checks. Idea: 99 or less, except where a wallet is a deliberate pad. | [Shopsanity](#shopsanity) |
 | Trial band | n/a | How many unlocks the chosen trials and variants may require, and with that the number of trials. The rule is decided: a selection is allowed when any of its variant picks falls in the band, and only in-band picks are chosen. The Light trial is banned. The measured example, 4–8, effectively means 2–3 trials, some 4. | [Ganon's Tower](ganons-tower-logic.md#bands) |
-| Final band | n/a | Unlocks of the whole seed, pads included. Slightly higher than the trial band. | [Ganon's Tower](ganons-tower-logic.md#bands) |
+| Final band | n/a | Unlocks of the whole seed, pads included. Higher than the trial band; how much, and whether keys count, is [open](ganons-tower-logic.md#open-questions). | [Ganon's Tower](ganons-tower-logic.md#bands) |
 
 ## Assumed in measurements
 
 From the [pad](item-pooling-and-placement-measurements.md#pad-sizes) and
 [coverage](item-pooling-and-placement-measurements.md#setup) setups, and the scripts in [`tools/`](tools/README.md)
-(`make_settings` in `ruleset.py`). Settings in [Decided](#decided) are not repeated here. The current
-measurements use all of them, except that they were made with `open_forest = 'open'`, before it became
-`'fast'`, and with two Ocarinas in the pool. The values below were chosen for the measurements only.
+(`make_settings` in `ruleset.py`). Settings in [Decided](#decided) are not repeated here; all current measurements use them, and the
+[global rules](item-pooling-and-placement.md#global-rules). The values below were chosen for the measurements only.
 
 | Setting | Assumed | Default | Notes |
 |---|---|---|---|
 | `hints` | `'none'` | `'always'` | Player's choice in the ruleset. The scripts must keep setting it to `'none'`, to skip hint generation. |
 | `shopsanity` deals per shop | 2 | n/a | The decided range is 1 or 2. |
-| `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | same | 73% of the deals cost 100 rupees or more and need a wallet. |
-| Trials | all selections of 2–4 trials without Light with a variant pick in the 4–8 unlock band, equal odds per castle version, then per in-band pick | n/a | The pad and coverage results predate the picking rule and the Light ban: they used the cheapest working set and included Light. |
+| `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | same | 74% of the deals cost 100 rupees or more and need a wallet. |
+| Trials | all selections of 2–4 trials without Light with a variant pick in the 4–8 unlock band, equal odds per castle version, then per in-band pick | n/a | The pad measurement covers every pick instead of drawing them. |
 | `mq_dungeons_mode` | `'vanilla'` | `'vanilla'` | Player's choice in the ruleset. Ganon's Castle gets its coin flip. |
 | `blue_fire_arrows` | off | off | |
-| Gerudo card, Weird Egg, Zelda's Letter as progression | measured both ways | n/a | |
-| Dungeon and Hideout keys | all progression | n/a | The rule that removes the [keys of closed dungeons](item-pooling-and-placement.md#global-rules) came later. |
+| Gerudo card | out of the seed; pads and coverage also with it as a pad | n/a | Follows the [global rules](item-pooling-and-placement.md#global-rules): progression only as a pad. |
+| Dungeon and Hideout keys | all in the pool in the pad, child and adult measurements | n/a | Only the coverage simulation removes the [keys of closed dungeons](item-pooling-and-placement.md#global-rules); it changes no reachability. |
 | `tokensanity`, `shuffle_pots` | off | same | Tower pots only get junk if pot shuffle is on. |
 
 ## Ruleset mechanisms instead of settings
@@ -93,13 +92,13 @@ Behaviour the ruleset needs that no setting provides:
 |---|---|---|
 | Coin flip vanilla / MQ for Ganon's Castle only | `mq_dungeons_mode` can't randomize one dungeon alone. The flip overrides the player's `mq_dungeons_mode` choice for the castle. | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
 | Selection of trials and one variant per trial, then required item detection; the Light trial is never selected | `trials_random` picks a count, not a selection filtered on unlocks, and can't exclude a trial. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
-| Key ring locked onto a castle scrub, junk on the other scrubs | `shuffle_scrubs = 'off'` sells vanilla items; any other value shuffles every scrub. `shuffle_smallkeys` covers every dungeon at once, so the castle ring has to be taken out of the pool. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
+| Key ring locked onto a castle scrub when an active trial needs it, removed otherwise; junk on the other scrubs | `shuffle_scrubs = 'off'` sells vanilla items; any other value shuffles every scrub. `shuffle_smallkeys` covers every dungeon at once, so the castle ring has to be taken out of the pool. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
 | Junk locked in skipped trials and the tower | `disabled_locations` still allows progression items as long as the game stays beatable. | [Ganon's Tower](ganons-tower-logic.md#junk-in-the-castle) |
 | Shaped pool: only the required items, the padding and the items that stay progression by design are progression; `advancement` is switched off for the rest | Pool settings can't make an item non-progression. | [Item pooling](item-pooling-and-placement.md#shaped-pool) |
 | Active dungeons per seed, keys and entry items of the others removed (draft) | Key settings cover every dungeon at once, and `reachable_locations = 'beatable'` only makes unneeded items unobtainable by chance. | [Ruleset step](item-pooling-and-placement.md#ruleset-step-before-the-fill-draft) |
 | Only one Ocarina in the pool, junk for the second | `shuffle_ocarinas` adds both. | [Item pooling](item-pooling-and-placement.md#global-rules) |
 | Key ring and boss key removed when their dungeon is closed to both ages in a seed | Key settings cover every dungeon at once. | [Item pooling](item-pooling-and-placement.md#global-rules) |
-| Unneeded trial items and Zelda's Letter removed from the pool | Pool settings can't remove single items based on the trials. | [Item pooling](item-pooling-and-placement.md#global-rules) |
+| Unneeded trial items, Zelda's Letter and the Gerudo card (unless it is a pad) removed from the pool | Pool settings can't remove single items based on the trials or pads. | [Item pooling](item-pooling-and-placement.md#global-rules) |
 
 ## Under consideration
 
@@ -127,11 +126,12 @@ only Python changes.
 Accepted: not every seed offers every reward. The 10 spare tokens make up for some tokens landing in
 closed areas, but don't guarantee 50 reachable ones.
 
-Counts ([measurements](configs-measurements.md#skulltula-side-quest)): about 60 item spots are left for
-junk and other items even with all 60 tokens placed. The skipped trials hold about 9 tokens per seed
+Counts ([measurements](configs-measurements.md#skulltula-side-quest)): about 130 item spots are left for
+junk and other items even with all 60 tokens placed, before focus dungeon pads. The skipped trials hold about 9 tokens per seed
 (1–14; about 6 the seed's items can reach, since the vanilla Light trial is always skipped and its 8
 spots need the Golden Gauntlets), and about 15 tokens come from them and the shops; the 20-token reward then needs about 30
-normal checks, the 50-token reward about 195.
+normal checks, the 50-token reward about 195. The seed's items alone reach about 78 locations, so the rewards from 30
+tokens on depend on the focus dungeon pads.
 
 The castle scrubs get no tokens; the ones without the keys keep their junk.
 

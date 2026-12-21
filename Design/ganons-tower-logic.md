@@ -12,14 +12,14 @@ trials and beats the game. Players are expected to know how each trial is solved
 |---|---|
 | Order of generation | Pick the trials and one variant per trial first, then detect the items they require. |
 | Castle version | A coin flip per seed picks vanilla or MQ for Ganon's Castle only. The other dungeons follow the player's `mq_dungeons_mode`. |
-| Trials with several item sets | Each alternative item set is a **variant**, and the ruleset picks one variant per trial. Only the items of the chosen variant are placed as required items. An unused variant counts as a different trial; whether its items can come in as padding is undecided. In game any working combination still clears the trial. The castle doesn't show which variant was picked: the player has to recognise that they have the items. |
+| Trials with several item sets | Each alternative item set is a **variant**, and the ruleset picks one variant per trial. Only the items of the chosen variant are placed as required items. An unused variant counts as a different trial; its items can come in as [pads](item-pooling-and-placement.md#pads). In game any working combination still clears the trial. The castle doesn't show which variant was picked: the player has to recognise that they have the items. |
 | Light trial | Banned: never selected, in either castle version, so it is always a skipped trial. Light needs Golden Gauntlets + Hookshot in both versions and fits into many selections, which made the Gauntlets required in 74% of the seeds. Without it they are required in 42%, and every trial item's chance of being required moves closer to 50%. The cost is fewer selections (29 instead of 65 in the 4–8 band). See [banning a trial](ganons-tower-logic-measurements.md#banning-a-trial). |
 | Trial band filter | A selection of trials is allowed when any of its variant picks falls in the [trial band](#bands), not only its cheapest; only in-band picks are chosen, and a pick contains no item the active trials can do without. |
 | Lens of Truth | Starting item, so it is never a requirement (it can be bypassed by knowledge anyway). |
 | Stone of Agony | Starting item, for the same reason: hidden grottos can be found by knowledge. |
 | Magic Meter | The first one is a starting item, so Lens of Truth works from the start. Double Magic stays in the pool. |
 | Silver rupees | Vanilla: collected inside the trials, not shuffled. |
-| Small keys | The castle key ring is locked onto a Deku Scrub in the castle. Every other key ring can be anywhere. |
+| Small keys | When an active trial needs the keys (only MQ Water, since Light is banned), the castle key ring is locked onto a Deku Scrub in the castle. In every other seed it is removed from the pool. Every other key ring can be anywhere. |
 | Ganon's boss key | Vanilla chest in the tower, not randomized. |
 | Selected trials | Their locations stay normal checks and can hold any item, including progression. |
 | Skipped trials, other scrubs, tower | Junk is locked in place (details below). If the [Skulltula side quest](configs.md#skulltula-side-quest) is adopted, the skipped trials get tokens instead; the scrubs keep their junk. |
@@ -162,11 +162,12 @@ Conditional cases:
 | MQ | 3 | Forest trial freestanding, Shadow trial Eye Switch chest, Spirit trial Sun Back Left chest | Water, Light | 5 |
 
 With Light banned, no active trial needs the keys in the vanilla castle, and only Water does in MQ.
-Whether the vanilla castle still gets its key ring on a scrub is [open](#open-questions).
+The key ring is therefore only placed in MQ seeds with an active Water trial (8 of the 14 MQ selections in the
+4–8 band, 29% of the seeds). In all other seeds it is removed from the pool, junk replaces it, and every castle
+scrub holds junk.
 
-The castle uses its **key ring** (`key_rings_choice = 'all'`), so one scrub holds all the keys for
-either version. `shuffle_smallkeys = 'keysanity'` would put this ring in the item pool with the
-others, so the ruleset has to take it out and lock it onto the scrub. The remaining scrubs hold junk. Scrubs name their item
+The castle uses its **key ring** (`key_rings_choice = 'all'`), so one scrub holds all the keys. `shuffle_smallkeys = 'keysanity'` would put this ring in the item pool with the
+others, so the ruleset has to take it out, and lock it onto the scrub when it is needed. The remaining scrubs hold junk. Scrubs name their item
 before the sale, so the player can see the keys.
 
 ### Scrubs without the `shuffle_scrubs` setting (approach 1)
@@ -185,7 +186,7 @@ vanilla item, and the scrub would never sell out.
 Approach 1 (chosen): when the ruleset is active, use the shuffled-scrub ROM behaviour internally
 while the player-facing setting stays `off`.
 
-- `ItemPool.py` (business scrub handling): lock the key ring onto a castle scrub and junk onto the
+- `ItemPool.py` (business scrub handling): lock the key ring onto a castle scrub when an active trial needs it, and junk onto the
   others; lock every other scrub in the game to its normal replacement from `deku_scrubs_items`.
 - `Patches.py` (scrub section): run the item table rebuild and `set_deku_salesman_data` when the
   ruleset is active; set prices (cheap for the castle scrubs, vanilla elsewhere). Exception: when a
@@ -205,7 +206,7 @@ trials get Skulltula tokens instead if the [side quest](configs.md#skulltula-sid
 
 - every location in the skipped trials: chests always; pots, freestanding items and wonder items
   only when those shuffles are on;
-- the castle scrubs that don't hold the keys;
+- the castle scrubs that don't hold the keys (all of them when the key ring isn't needed);
 - the 18 tower pots, if pot shuffle is on.
 
 `Ganons Tower Boss Key Chest` keeps the vanilla boss key. Silver rupees are vanilla and already
@@ -233,7 +234,8 @@ every other dungeon; for Ganon's Castle the flip always overrides that choice.
      `X Trial Clear` event is reachable with a subset of items.
    - Removing items one at a time gives the items every working set needs.
    - Listing the minimal working subsets gives the variants.
-   - Each trial can be probed on its own: with the keys on the scrubs, no trial depends on another.
+   - Each trial can be probed on its own: with the keys on the scrubs, no trial depends on another. The
+     probe has to own the castle keys, because the ring is only placed once Water is known to be active.
 4. Pick one variant per trial, among the picks allowed by the [trial band](#bands). Together their
    items are the seed's required items.
 
@@ -280,18 +282,20 @@ There are two separate bands, and the values of both are undecided:
     selection whose cheapest variant is below the band can still be chosen through a dearer variant.
   - The ruleset then chooses only among the selection's in-band picks.
 - **Final band**: the unlocks of the whole seed, so the trial unlocks plus the
-  [pads](item-pooling-and-placement.md#pads). Its values are slightly higher than the trial band's. The
-  difference adds variance to the game, and is probably needed to make the child Link section
-  meaningful.
+  [pads](item-pooling-and-placement.md#pads). How far it lies above the trial band is
+  [open](#open-questions). The difference adds variance to the game, and is probably needed to make the
+  child Link section meaningful.
 
 ## Open questions
 
 - **Values of the trial band and the final band** (see [bands](#bands)).
+- **How far the final band lies above the trial band.** The first idea was slightly higher, which fits about one
+  adult focus dungeon. The [example caps](adult-link-quest.md#child-focus-weights) of the Adult Link quest
+  give two in most seeds: about 6.6 adult pickups and 2 for the child focus, on top of about 6 from the trials.
+- **Whether key rings and boss keys count in the final band.** The adult pickup numbers include them; the band is
+  defined as trial unlocks plus pads.
 - **Hidden requirements.** The trials show what clears them, not what is needed to reach those
   items (for example the Hammer behind Fire Temple progression). The item pool is
   [shaped](item-pooling-and-placement.md#shaped-pool), so the fill may need to prefer locations reachable with only the shown items plus basic adult access.
 - **Number of trials per seed**, and whether the picker avoids overlapping selections.
-- **Vanilla castle keys.** With Light banned, no active trial in the vanilla castle needs the keys.
-  Locking the ring on a scrub anyway keeps one rule for both versions; leaving it out (junk on every
-  scrub) removes a pickup that gates nothing.
 - Values for the pinned settings: `blue_fire_arrows`, scrub prices.

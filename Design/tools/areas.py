@@ -1,5 +1,5 @@
 # usage: areas.py
-# Areas the whole shaped kit can enter, over every selection in the band, and what single items add (Zora branch, songs).
+# Areas the shaped kit can enter ('none' without the Gerudo card, 'card' with it), over every selection and variant pick in the band, and what single items add (Zora branch, songs).
 from collections import Counter, defaultdict
 
 from ruleset import *
@@ -14,20 +14,22 @@ def entered(world, items):
     return {age: {area(r) for r in search.reachable_regions(age)} for age in ('child', 'adult')}
 
 
-closed = {e: Counter() for e in ('none', 'all')}
+closed = {e: Counter() for e in ('none', 'card')}
 added = defaultdict(Counter)
 prices, total = [], 0
 for version in VERSIONS:
-    for sel in band_selections(TABLES[version]):
+    for sel, pick in ((sel, pick) for sel in band_selections(TABLES[version]) for pick in band_picks(TABLES[version], sel)):
         world = build_world(resolved_settings('areas', version == 'mq', sel))
         place_shops(world)
         everything = {area(r) for r in world.regions}
         prices += world.shop_prices.values()
         total += 1
-        for entry in ('none', 'all'):
+        pool = list(world.itempool)
+        for entry in ('none', 'card'):
+            world.itempool = list(pool)
             for i in world.itempool:
                 i.advancement = i.info.advancement
-            shape_pool(world, kit_for(TABLES[version], sel, entry == 'all'))
+            apply_global_rules(world, kit_for(pick, entry == 'card'))
             kit = [i for i in world.itempool if i.advancement]
             base = entered(world, kit)
             closed[entry].update(everything - base['child'] - base['adult'])
@@ -36,7 +38,7 @@ for version in VERSIONS:
                 for age in ('child', 'adult'):
                     for a in got[age] - base[age]:
                         added[entry, extra][f'{a} {age}'] += 1
-print(total, 'selections; deals', len(prices), 'under 100:', sum(p < 100 for p in prices) / len(prices), '100-200:', sum(100 <= p <= 200 for p in prices) / len(prices))
+print(total, 'variant picks; deals', len(prices), 'under 100:', sum(p < 100 for p in prices) / len(prices), '100-200:', sum(100 <= p <= 200 for p in prices) / len(prices))
 for e, c in closed.items():
     print('closed', e, dict(c.most_common()))
 for (e, extra), c in added.items():

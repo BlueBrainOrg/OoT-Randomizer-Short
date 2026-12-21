@@ -27,8 +27,9 @@ Not applied, or assumed:
   Bow, Light Arrows, Ocarina, Song of Time, the pads, the Weird Egg and the key rings. This is an upper
   bound. In a real seed the Ocarina or Song of Time sits inside the focus dungeon, and the other items
   can land in adult-only checks.
-- The Gerudo card is progression (still [open](item-pooling-and-placement.md#open-questions)). Only
-  adult Link uses it.
+- The Gerudo card is not in the seed: it is only progression as a pad, and
+  [removed](item-pooling-and-placement.md#global-rules) otherwise. The numbers for both ages were rerun on
+  2026-12-21 without it. Only adult Link uses the card, so the child numbers didn't change.
 - Every key ring stays. Removing the keys of dungeons closed to both ages changes no reachability, and
   the focus dungeon's ring always stays.
 - Static reachability with the logic engine, no fill.
@@ -48,10 +49,10 @@ rare: Fire and Spirit together fit the band only as vanilla Fire + Spirit (8 unl
 
 | Seed requires | Share of seeds | Before the Light ban | Combinations | Child reaches without pads | Both ages without pads | Deku Shield reachable without preset |
 |---|---|---|---|---|---|---|
-| Bomb Bag, no Golden Gauntlets | 48% | 22% | 26 | 53 (50–56) | 82 | 83% |
-| Bomb Bag and Golden Gauntlets | 3% | 17% | 1 | 50 | 122 | 0% |
-| Golden Gauntlets, no Bomb Bag | 38% | 57% | 26 | 31 (28–37) | 94 | 48% |
-| Neither | 10% | 4.5% | 4 | 33 (29–35) | 94 | 83% |
+| Bomb Bag, no Golden Gauntlets | 48% | 22% | 26 | 53 (50–56) | 79 | 83% |
+| Bomb Bag and Golden Gauntlets | 3% | 17% | 1 | 50 | 88 | 0% |
+| Golden Gauntlets, no Bomb Bag | 38% | 57% | 26 | 31 (28–37) | 73 | 48% |
+| Neither | 10% | 4.5% | 4 | 33 (29–35) | 76 | 83% |
 
 Over all seeds, child Link can reach a randomly placed Deku Shield in about two thirds in this run, and
 in 51–58% in the earlier ones; the difference is mostly shop placement noise. Either way the Deku Tree
@@ -69,14 +70,14 @@ is given where it varies. The "Bomb Bag + GG" column is a single combination.
 | Deku Tree (7) | Kokiri Sword + Deku Shield + Slingshot | 7 / 5 / 1.1 | 7 / 5 / 1 | 7 / 1.5 / 1 | 7 / 1 / 1 |
 | Dodongo's Cavern (7) | none | 3 / 0 / 0 | 3 / 0 / 0 | 0.7 (0–3) / 0 / 0 | 0 / 0 / 0 |
 | Dodongo's Cavern (7) | Slingshot | 7 / 1 / 1 | 7 / 1 / 1 | 1 (0–4) / 1.3 / 1 | 0 / 1 / 1 |
-| Jabu-Jabu's Belly (4) | Silver Scale + Ruto's Letter + Boomerang | 4 / 4.9 / 4 | 4 / 5 / 5 | 4 / 8.2 / 6.2 | 4 / 7.8 / 5.5 |
-| Jabu-Jabu's Belly (4) | the same + Slingshot | 4 / 9.9 / 5 | 4 / 10 / 6 | 4 / 9.4 / 7.2 | 4 / 8.8 / 6.5 |
-| Spirit Temple, child half (7) | Requiem of Spirit + Boomerang | 7 / 2 / 1.8 | 7 / 2 / 1 | 3.5 (2–4) / 2 / 0.3 | 4 / 2 / 0 |
-| Spirit Temple, child half (7) | the same + Slingshot | 7 / 7 / 2.8 | 7 / 7 / 2 | 3.7 (3–4) / 3.5 / 1.3 | 4 / 3 / 1 |
+| Jabu-Jabu's Belly (4) | Silver Scale + Ruto's Letter + Boomerang | 4 / 4.9 / 4 | 4 / 5 / 4 | 4 / 8.2 / 6.2 | 4 / 7.8 / 5.5 |
+| Jabu-Jabu's Belly (4) | the same + Slingshot | 4 / 9.9 / 5 | 4 / 10 / 5 | 4 / 9.4 / 7.2 | 4 / 8.8 / 6.5 |
+| Spirit Temple, child half (7) | Requiem of Spirit + Boomerang | 7 / 2 / 2 | 7 / 2 / 3 | 3.5 (2–4) / 2 / 1 | 4 / 2 / 1 |
+| Spirit Temple, child half (7) | the same + Slingshot | 7 / 7 / 3 | 7 / 7 / 4 | 3.7 (3–4) / 3.5 / 2 | 4 / 3 / 2 |
 | **Bottom of the Well (14)** | **Song of Storms** | **10 / 3 / 3** | **10 / 3 / 3** | **8 / 1.5 / 2** | **7 / 1.8 / 2** |
 | Bottom of the Well (14) | Song of Storms + Slingshot | 10 / 8 / 4 | 10 / 8 / 4 | 8 / 2.7 / 3 | 7 / 2.8 / 3 |
-| Bottom of the Well (14) | Song of Storms + Zelda's Lullaby | 13 / 9.9 / 12.2 | 13 / 10 / 16 | 11 / 2.7 / 8.8 | 10 / 3.7 / 7 |
-| Bottom of the Well (14) | Song of Storms + Zelda's Lullaby + Kokiri Sword | 14 / 15.3 / 18.2 | 14 / 10 / 22 | 12 / 5.6 / 14.5 | 11 / 8.7 / 13 |
+| Bottom of the Well (14) | Song of Storms + Zelda's Lullaby | 13 / 9.9 / 12.1 | 13 / 10 / 11 | 11 / 2.7 / 5.8 | 10 / 3.7 / 7 |
+| Bottom of the Well (14) | Song of Storms + Zelda's Lullaby + Kokiri Sword | 14 / 15.3 / 18.1 | 14 / 10 / 17 | 12 / 5.6 / 11.6 | 11 / 8.7 / 13 |
 
 - In Bomb Bag seeds child Link reaches 3 Dodongo's Cavern checks without any pad, whatever the focus.
   The Slingshot opens the other 4 (Bomb Bag Chest, End of Bridge Chest, Boss Room Chest, King
@@ -108,15 +109,15 @@ Checks reachable with Requiem of Spirit, the Boomerang and the key ring, of 20. 
 the Silver Gauntlets, which the trials only provide in seeds that require the Golden Gauntlets. The
 treatment is decided in the [main document](young-link-quest.md#spirit-temple).
 
-| Seed requires | Share of seeds | Child | Adult only | Adult reaches without Requiem and Boomerang | Treatment |
+| Seed requires | Share of seeds | Child | Adult only | Adult reaches without Requiem and Boomerang, with the Gerudo card | Chance as child focus |
 |---|---|---|---|---|---|
 | Bomb Bag, no Golden Gauntlets | 48% | 7 | 0 | 0 | Normal |
-| Bomb Bag and Golden Gauntlets | 3% | 7 | 9 | 12 | Special |
-| Golden Gauntlets, no Bomb Bag | 38% | 3.5 (2–4) | 5.5 (4–8) | 5.4 | Special |
+| Bomb Bag and Golden Gauntlets | 3% | 7 | 9 | 12 | Lower |
+| Golden Gauntlets, no Bomb Bag | 38% | 3.5 (2–4) | 5.5 (4–8) | 5.4 | Lower |
 | Neither | 10% | 4 | 0 | 0 | Normal |
 
 Without Requiem, adult Link can still enter from the Desert Colossus in seeds whose kit crosses the
-Haunted Wasteland, hence the last but one column. In the Golden Gauntlets seeds he reaches about as
+Haunted Wasteland and when the Gerudo card is a pad, hence the last but one column. In the Golden Gauntlets seeds he reaches about as
 many checks that way as Requiem, the Boomerang and the key ring open for him on top of child Link's.
 
 Without the Bomb Bag, child Link gets past the metal bridges only with Deku Sticks, or the Boomerang

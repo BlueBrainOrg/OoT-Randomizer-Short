@@ -1,6 +1,6 @@
-# usage: simulate.py <shaped-none|shaped-all|full> <n_seeds> <out.json> [start]
+# usage: simulate.py <shaped|shaped-card|full> <n_seeds> <out.json> [start]
 # Coverage simulation: real fill with the decided settings, then the culled playthrough and what its items can reach.
-# shaped-none / shaped-all: Gerudo Card, Weird Egg and Zelda's Letter are not progression / are progression.
+# shaped: the global rules and the kit of one variant pick, no pads. shaped-card: the same with the Gerudo card as a pad. full: the normal pool.
 from time import time
 
 from ruleset import *
@@ -10,7 +10,7 @@ from Spoiler import Spoiler
 
 mode, n, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 start = int(sys.argv[4]) if len(sys.argv) > 4 else 0
-if mode not in ('shaped-none', 'shaped-all', 'full'):
+if mode not in ('shaped', 'shaped-card', 'full'):
     sys.exit(f'Unknown mode {mode}')
 
 TABLES = trial_sets()
@@ -22,14 +22,17 @@ def simulate(seed):
     rng = random.Random(f'trials{seed}')
     version = rng.choice(VERSIONS)
     trials = rng.choice(SELECTIONS[version])
+    pick = rng.choice(band_picks(TABLES[version], trials))
     s = resolved_settings(f'cov{seed}', version == 'mq', trials)
-    errors = []
+    errors, removed_keys = [], []
     for _ in range(10):
         try:
             world = build_world(s)
             place_shops(world)
             if mode != 'full':
-                shape_pool(world, kit_for(TABLES[version], trials, mode == 'shaped-all'))
+                place_maps_and_compasses(world)
+                apply_global_rules(world, kit_for(pick, mode == 'shaped-card'))
+                removed_keys = remove_closed_keys(world)
             place_items([world])
             spoiler = Spoiler([world])
             spoiler.create_playthrough()
@@ -50,7 +53,7 @@ def simulate(seed):
     search.collect_locations(keep)
     regions = search.reachable_regions('child') | search.reachable_regions('adult')
     return {
-        'seed': seed, 'version': version, 'trials': trials, 'retries': len(errors), 'errors': errors,
+        'seed': seed, 'version': version, 'trials': trials, 'pick': pick, 'removed_keys': removed_keys, 'retries': len(errors), 'errors': errors,
         'beatable': search.can_beat_game(False),
         'spheres': sum(1 for sphere in spheres if sphere),
         'locs': [(l.name, area(l), l.type, l.item.name, l.item.type) for l in locations],

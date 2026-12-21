@@ -11,7 +11,7 @@ from itertools import combinations, product
 sys.path.insert(0, os.getcwd())
 logging.getLogger('').setLevel(logging.ERROR)
 
-from Fill import fill_ownworld_restrictive
+from Fill import fill_dungeons_restrictive, fill_ownworld_restrictive
 from Hints import HintArea, HintAreaNotFound
 from Item import Item, ItemFactory
 from ItemPool import deku_scrubs_items, get_junk_item, remove_junk_items
@@ -30,7 +30,11 @@ VERSIONS = ('vanilla', 'mq')
 BAND = (4, 8)
 BANNED_TRIALS = ('Light',)  # never selected, in either castle version
 ENDGAME = {'Bow': 1, 'Light Arrows': 1, 'Ocarina': 1, 'Song of Time': 1}
-ENTRY_ITEMS = ('Gerudo Membership Card', 'Weird Egg', 'Zeldas Letter')
+CASTLE_KEY_TRIALS = {'vanilla': ('Light',), 'mq': ('Water', 'Light')}  # trials that need the castle's small keys
+FIXED_PROGRESSION = {'Weird Egg': 1}  # progression in every seed besides ENDGAME and the trial items
+CARD = 'Gerudo Membership Card'  # progression only as a pad, removed otherwise
+TRIAL_ITEMS = ('Progressive Hookshot', 'Progressive Strength Upgrade', 'Megaton Hammer', 'Bomb Bag', 'Mirror Shield', 'Fire Arrows', 'Dins Fire',
+               'Goron Tunic', 'Hover Boots', 'Bottle')
 KEY_TYPES = ('SmallKey', 'BossKey', 'HideoutSmallKey', 'SilverRupee', 'SmallKeyRing', 'HideoutSmallKeyRing', 'GanonBossKey')
 
 
@@ -118,7 +122,8 @@ def _put(world: World, location, item) -> None:
 
 
 def _lock_castle(world: World) -> None:
-    # Scrubs: key ring on one castle scrub, the usual replacement items on every other scrub that isn't shuffled anyway.
+    # Scrubs: key ring on one castle scrub if an active trial needs the keys (removed otherwise), the usual replacement items on every
+    # other scrub that isn't shuffled anyway.
     castle_scrubs = [l for l in world.get_locations() if l.type in ('Scrub', 'GrottoScrub') and 'Ganons Castle' in l.name]
     key_scrub = random.choice(castle_scrubs)
     ring = next(i for i in world.itempool if i.name == 'Small Key Ring (Ganons Castle)')
@@ -128,7 +133,14 @@ def _lock_castle(world: World) -> None:
         if location.type not in ('Scrub', 'GrottoScrub') or location.item is None:
             continue
         if location is key_scrub:
-            _put(world, location, ring)
+            if any(t in CASTLE_KEY_TRIALS['mq' if _castle['mq'] else 'vanilla'] for t in _castle['trials']):
+                _put(world, location, ring)
+            else:
+                # Placing junk can reroll the scrub's price. Keep that out of the shared random state, so the rest of the world
+                # doesn't depend on whether the ring is needed.
+                state = random.getstate()
+                _put(world, location, ItemFactory('Rupees (5)', world))
+                random.setstate(state)
             continue
         new = deku_scrubs_items[location.vanilla_item]
         if isinstance(new, list):
@@ -153,6 +165,17 @@ def place_shops(world: World) -> None:
     world.itempool = [i for i in world.itempool if i.type != 'Shop']
     fill_ownworld_restrictive([world], Search([world.state]), shops, shop_items, world.itempool, 'shop')
     set_shop_rules(world)
+
+
+def place_maps_and_compasses(world: World) -> None:
+    # They stay in their own dungeon, and the fill only uses spots it can reach. Closed dungeons have none once the pool is shaped, so
+    # like the shop items they have to be placed with the full pool.
+    items = list(world.get_restricted_dungeon_items())
+    if any(i.type not in ('Map', 'Compass') for i in items):
+        raise ValueError('Only maps and compasses are expected to be restricted to their dungeon')
+    fill_dungeons_restrictive([world], Search([world.state]), open_locations(world), items, world.itempool)
+    for dungeon in world.dungeons:
+        dungeon.maps, dungeon.compasses = [], []
 
 
 def open_locations(world: World) -> list:
@@ -207,14 +230,58 @@ def band_selections(table, sizes=(2, 3, 4), band=BAND) -> list[tuple[str, ...]]:
     return [sel for k in sizes for sel in combinations(allowed, k) if band_picks(table, sel, band)]
 
 
-def kit_for(table, trials, entry: bool) -> dict[str, int]:
-    kit = merge([ENDGAME, *working_sets(table, trials)])
-    if entry:
-        kit.update({name: 1 for name in ENTRY_ITEMS})
-    return kit
+def kit_for(pick: dict[str, int], card: bool = False) -> dict[str, int]:
+    # The seed's progression items for one variant pick (band_picks). `card`: the Gerudo card is a pad.
+    return merge([ENDGAME, FIXED_PROGRESSION, pick, {CARD: 1} if card else {}])
 
 
 # --- pool shaping ------------------------------------------------------------------------------
+
+def _is_item(item, name: str) -> bool:
+    return item.name == name or (name == 'Bottle' and item.name.startswith('Bottle'))
+
+
+def remove_from_pool(world: World, name: str, keep: int = 0) -> None:
+    # Replaces all but `keep` copies with junk.
+    for item in [i for i in world.itempool if _is_item(i, name)][keep:]:
+        world.itempool.remove(item)
+        world.itempool.append(ItemFactory(get_junk_item()[0], world))
+
+
+def apply_global_rules(world: World, kit: dict[str, int]) -> None:
+    # The global rules of Design/item-pooling-and-placement.md, then the shaped pool. Not included: the keys of closed dungeons, see
+    # remove_closed_keys.
+    remove_from_pool(world, 'Ocarina', 1)
+    remove_from_pool(world, 'Zeldas Letter')
+    # These removals don't touch the shared random state: adult_dungeons.json was made before they were added, and its minimal
+    # packages come from a random search that follows.
+    state = random.getstate()
+    if CARD not in kit:
+        remove_from_pool(world, CARD)
+    for name in TRIAL_ITEMS:
+        if name not in kit:
+            remove_from_pool(world, name)
+        elif name.startswith('Progressive'):
+            remove_from_pool(world, name, kit[name])
+    random.setstate(state)
+    shape_pool(world, kit)
+
+
+def remove_closed_keys(world: World) -> list[str]:
+    # Global rule: the key ring and boss key of a dungeon (and Thieves' Hideout) leave the pool when none of its checks can be reached
+    # with every progression item. Changes no reachability, so only the simulation with the real fill needs it. Returns the removed keys.
+    search = Search.max_explore([world.state], [i for i in world.itempool if i.advancement])
+    reached = {area(l) for l in open_locations(world) if search.spot_access(l)}
+    keys = {i.name: i.name[i.name.index('(') + 1:-1].upper().replace(' ', '_') for i in world.itempool
+            if i.type in ('SmallKeyRing', 'HideoutSmallKeyRing', 'BossKey')}
+    unknown = set(keys.values()) - set(HintArea.__members__)
+    if unknown:
+        raise KeyError(f'No hint area for the keys of {sorted(unknown)}')
+    removed = sorted(name for name, dungeon in keys.items() if dungeon not in reached)
+    for name in removed:
+        remove_from_pool(world, name)
+    return removed
+
 
 def shape_pool(world: World, kit: dict[str, int]) -> None:
     # Progressive items keep as many copies as the longest working set needs; spare copies of other items stay progression.
