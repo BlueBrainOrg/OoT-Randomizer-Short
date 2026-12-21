@@ -103,8 +103,11 @@ found like any other item. This replaces the earlier idea of presetting it in a 
   `'Deku Shield'`.
 - **Shops keep selling the shield**, wherever the fill puts it. Child Link can reach one in about 50–67% of the seeds, so
   the found copy isn't always needed. In return, a shield that burns or gets eaten by a Like Like can often be replaced.
-- **Other loose copies stay in the pool**, like the [spare copies](item-pooling-and-placement.md#global-rules) of other
+- **Other loose copies stay in the pool** when the Deku Tree is the focus, like the [spare copies](item-pooling-and-placement.md#global-rules) of other
   required items.
+
+In the other seeds a coin flip removes either every Deku Shield or the Kokiri Sword, see
+[sword or shield](item-pooling-and-placement.md#sword-or-shield).
 
 It adds one pickup to the Deku Tree's cost; the measurements still count the shield as preset.
 

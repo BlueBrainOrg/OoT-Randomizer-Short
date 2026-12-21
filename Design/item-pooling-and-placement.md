@@ -26,6 +26,7 @@ Decided. These apply to every seed, whatever the trials, pads or focus dungeon.
 | A dungeon's key ring and boss key are removed from the pool only when the dungeon is closed to both child and adult Link in that seed. Junk replaces them. The Thieves' Hideout key ring follows the same rule. | Finding a key then tells the player its dungeon is open this seed, and no keys go missing that adult Link could use. "Closed" means that no check inside can be reached with all the seed's progression items, so this is decided after the trials and pads are picked. The ring of the [focus dungeon](young-link-quest.md#focus-dungeon) always stays. Ganon's Castle isn't affected: its ring is [locked on a scrub](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) when an active trial needs it and removed otherwise, and its boss key stays in the tower. |
 | Every key ring and boss key that stays in the pool is progression. | It can always be found, and required items can be placed behind the doors it opens. |
 | [Trial items](ganons-tower-logic.md#sometimes-required-depends-on-the-castle-version-and-the-active-trials) the seed doesn't need are removed from the pool. Junk replaces them. | Otherwise the player could find one by luck, read it as a requirement, or open areas that are meant to stay closed (the Bomb Bag opens Death Mountain for child Link). Progressive items keep only the copies the seed needs: one Progressive Hookshot when the Hookshot is enough. Exception: an item picked as a [pad](#pads) stays, as progression. |
+| Other items that could open a closed area are removed in the seeds where they would do harm, unless they are [pads](#pads). Junk replaces them. The rule per item is under [leftover items](#leftover-items-that-open-areas). | Closed areas then stay closed even for a player with lucky finds. |
 | Spare copies of other required items (Bow, Bomb Bag, bottles) stay in the pool. | They open nothing new, the Bow and Bomb Bag upgrades are useful, and a second copy makes a required item easier to find. |
 | Zelda's Letter is removed from the pool. Junk replaces it. | It opens Death Mountain and Goron City for child Link, which works against keeping areas closed; adult Link gets there without it. Zelda still gives a shuffled item. Side effect: the Mask Shop stays closed, so the Deku Theater Skull Mask check can't be reached. |
 | The Gerudo card is progression when it is picked as a [pad](#pads), and removed from the pool otherwise. Junk replaces it. | It opens the Training Ground, the Haunted Wasteland, the Desert Colossus and the Spirit Temple's desert entrance, so those stay closed unless the seed uses it. It is the main pad of the Training Ground as an [adult focus dungeon](adult-link-quest.md#what-each-one-costs). |
@@ -88,42 +89,53 @@ full tables and caveats: [pad sizes](item-pooling-and-placement-measurements.md#
 - Pads combine (two can open more than the sum), and the numbers grow once the pads of the child and adult focus
   dungeons are in the pool.
 
-### Leftover items that open areas (open)
+### Leftover items that open areas
 
-> **Not decided.** Whether these items stay in the pool as non-progression when the seed doesn't use them, or are
-> replaced by junk, gets a session of its own.
+Decided. An item that isn't progression in the seed can still open an area when it is found by luck. Such an item stays in
+the pool, as non-progression, only when it does little harm in that seed; otherwise junk replaces it. The reasons:
 
-If they stay, a lucky find can open an area where nothing required is placed. Items that the
-[global rules](#global-rules) already remove aren't listed. The scores are estimates:
+- Left alone, these items open about 12 more areas on average, so the
+  [locked area limit](child-adult-reconciliation.md#locked-area-limit), which counts progression items only, would mean
+  little to the player.
+- Closed dungeons lose their keys, so a lucky find would often lead into a dungeon that can't be finished.
 
-- **Checks alone**: average number of checks the item opens on its own, from the [pad sizes](#pad-sizes).
-- **New areas**: estimate of the hint areas it opens on its own, from what the pad sizes list as opened.
-- **Score alone**: 1 (under 2 checks), 2 (2–3), 3 (4–5), 4 (6–8), 5 (9 or more), one less (minimum 1) when it
-  usually opens no new area; 0 when it opens nothing.
-- **Score combined**: rough guess, not measured, on the same scale, for when other leftover items are found too.
+"The seed has" an item when it is one of its progression items, pads included. A pad always stays, as progression. Items that
+the other [global rules](#global-rules) already remove aren't listed.
 
-| Item | Checks alone | New areas | Score alone | Score combined | Mostly opens |
-|---|---|---|---|---|---|
-| Song of Storms | 11.4 | 1 | 5 | 5 | Bottom of the Well, storm grottos |
-| Saria's Song | 9.1 | 1 | 5 | 5 | Forest Temple |
-| Minuet of Forest | 8.1 | 1 | 4 | 5 | Forest Temple, the same checks as Saria's Song |
-| Requiem of Spirit | 7.1 | 2 | 4 | 5 | Desert Colossus, Spirit Temple |
-| Zelda's Lullaby | 6.0 | 1 | 4 | 5 | Zora's Domain, Royal Family's Tomb, Great Fairies; with Ruto's Letter also the Ice Cavern |
-| Progressive Wallet | 6.8 | 0 | 3 | 3 | Special deals of 100–200 rupees |
-| Kokiri Sword | 5.4 | 1 | 3 | 3 | Deku Tree, with a Deku Shield |
-| Silver Scale | 4.1 | 1 | 3 | 4 | Zora's Domain (child); with Ruto's Letter also Zora's Fountain |
-| Epona's Song | 3.8 | 0–1 | 2 | 2 | Thieves' Hideout without the Longshot; 13.6 checks when the Gerudo card is a pad |
-| Iron Boots | 2.7 | 0–1 | 2 | 4 | Part of the Water Temple |
-| Bolero of Fire | 1.7 | 0 | 1 | 1 | A few checks in the Fire Temple and Death Mountain Crater |
-| Slingshot | 1 | 0 | 1 | 2 | Lost Woods target; rest of the Deku Tree, Dodongo's Cavern in Bomb Bag seeds |
-| Sun's Song | 1 | 0 | 1 | 1 | One grave |
-| Nocturne of Shadow | 0.5 | 0–1 | 1 | 1 | Shadow Temple, but only 2 checks without its trial items |
-| Ruto's Letter | 0 | 0 | 0 | 4 | Zora's Fountain, Jabu-Jabu's Belly and the Ice Cavern, once Zora's Domain is open |
-| Boomerang | 0 | 0 | 0 | 2 | Jabu-Jabu's Belly past the first room, child half of Spirit |
-| Golden Scale | about 3 on top of the Silver Scale | 0 | 1 | 2 | Deep water checks, a way into the Water Temple |
-| Zora Tunic | 0 | 0 | 0 | 2 | More of the Water Temple, with the Iron Boots |
-| Bombchus, adult trade items | 0 | 0 | 0 | 1 | Single checks |
-| Serenade of Water, Prelude of Light, Double Magic, Farore's Wind, Nayru's Love, Ice Arrows, Biggoron Sword | 0 | 0 | 0 | 0 | Nothing found so far |
+| Item | Stays as an extra when | Removed when | What it would open there |
+|---|---|---|---|
+| Minuet of Forest, Saria's Song | the seed has no Hookshot, or the Forest Temple is already open | the seed has a Hookshot and the temple is closed | Forest Temple: 5 chests, then a dead end without its keys |
+| Nocturne of Shadow | the seed doesn't have Din's Fire | it does | Shadow Temple: 2 chests, then a dead end |
+| Epona's Song | the seed has the Longshot | it doesn't | Thieves' Hideout, often Gerudo Fortress: 5–7 checks |
+| Requiem of Spirit | the Desert Colossus and the Spirit Temple are already open | either is closed | Both, for 1–5 checks |
+| Song of Storms | never | always | Bottom of the Well, storm grottos: 7–11 checks |
+| Zelda's Lullaby | the seed has no Bomb Bag and Jabu-Jabu's Belly isn't the focus | it has the Bomb Bag, or Jabu-Jabu's Belly is the focus | Zora's Domain, Great Fairies: 6–9 checks. With Jabu-Jabu's Belly as focus the whole Ice Cavern: 9–14 checks |
+| Kokiri Sword, Deku Shield | one of the two, see [sword or shield](#sword-or-shield) | the other one | Deku Tree, when both are found |
+| Progressive Scale | Water Temple focus: both copies. Jabu-Jabu's Belly focus without the Longshot: the second copy (the first is a pad) | any other seed | Zora's Domain for child Link; the Golden Scale with the Longshot also gives a way into the Water Temple |
+| Iron Boots | the seed has no Hookshot | it has one | Water Temple: 2–4 chests, then a dead end |
+| Ruto's Letter | never | always | Nothing alone, it would only take up inventory space. It opens Zora's Fountain, Jabu-Jabu's Belly and the Ice Cavern once child Link can reach Zora's Domain |
+| Bombchus (the 5 packs) | the seed has the Bomb Bag | it doesn't | Goron City and Death Mountain for child Link. The logic ignores Bombchus without the Bomb Bag, but the game lets the player use them. Shops only sell them with the Bomb Bag (`free_bombchu_drops` off) |
+| Bolero of Fire, Serenade of Water, Prelude of Light, Sun's Song | always | never | |
+| Progressive Wallet, Slingshot, Boomerang, Zora Tunic, Double Magic, Farore's Wind, Nayru's Love, Ice Arrows, Biggoron Sword, adult trade items | always | never | |
+
+- **Accepted**: Zelda's Lullaby still opens Zora's Domain for adult Link when it stays and the seed has a Bottle (one check,
+  thawing King Zora). A wallet lets the player buy a Goron Tunic, which can open a few Fire Temple checks. The Scales can
+  open Zora's Domain in the Water Temple seeds where it is still closed (24%).
+- **Consequence**: the Song of Storms and Ruto's Letter only appear as pads, so finding one points to its dungeon. Checks
+  that need a removed item hold junk.
+
+Data: [leftover items](item-pooling-and-placement-measurements.md#leftover-items).
+
+#### Sword or shield
+
+When the Deku Tree isn't the focus dungeon, the seed flips a coin, so that the tree stays closed:
+
+- **Sword**: the Kokiri Sword stays and every Deku Shield is removed: the 4 loose copies, the shop's `Buy Deku Shield`
+  (another regular shop item replaces it) and the one the ruleset puts on the Deku Scrub in the Dodongo's Cavern lobby.
+- **Shield**: the Deku Shields stay and the Kokiri Sword is removed.
+
+Finding one of them is only a hint; having both means that the Deku Tree is the focus. Neither choice costs child Link any
+other check. MQ dungeons weren't checked: other scrubs can sell the shield there.
 
 ## World coverage
 
@@ -188,8 +200,9 @@ Some things have to happen earlier, while the world is built, because the logic 
 4. Pick the [adult focus dungeons](adult-link-quest.md#picking-by-exterior-checks) with the caps, the maximum and the
    locked area limit.
 5. Apply the [global rules](#global-rules) to the pool: remove the second Ocarina, Zelda's Letter, the
-   Gerudo card unless it is a pad, the unneeded trial items and the keys of closed dungeons. Replace them with junk one for one, so the pool
-   still matches the number of locations. The pads of the focus dungeons stay, as progression. With the Deku Tree as
+   Gerudo card unless it is a pad, the unneeded trial items, the keys of closed dungeons and the
+   [leftover items](#leftover-items-that-open-areas) that would open closed areas. Replace them with junk one for one, so
+   the pool still matches the number of locations. The pads of the focus dungeons stay, as progression. With the Deku Tree as
    focus that includes a [Deku Shield](young-link-quest.md#deku-shield).
 6. Switch off `advancement` for the other items the seed shouldn't depend on.
 7. Place the Ocarina or Song of Time in the child focus dungeon, in a check child Link can reach, with deeper checks more
@@ -224,8 +237,8 @@ Found while building the measurement scripts; the ruleset step has to respect al
 
 ### Limits and open points
 
-- Keys only close a dungeon from its first locked door. Closing all of it also means removing entry
-  items, which can close other places too (Iron Boots, for example).
+- Keys only close a dungeon from its first locked door. The items that open it are removed too, by the rule for
+  [leftover items](#leftover-items-that-open-areas).
 - Areas that are always open (Kokiri Forest, Kakariko, Market) can't be closed by removing items.
   Option: also pick active areas and place required items only there.
 - The player can't tell "removed" from "not found yet". Showing the focus dungeons, by a hint or a
@@ -243,8 +256,6 @@ Found while building the measurement scripts; the ruleset step has to respect al
   the [trial and final bands](ganons-tower-logic.md#bands), whose values are open.
 - Coverage targets: how many areas a seed should visit, which dungeons a seed may switch on, and
   whether the fill picks areas before locations.
-- Whether [leftover items that open areas](#leftover-items-that-open-areas-open) are removed from the pool when the seed
-  doesn't use them.
 - [Shopsanity](configs.md#shopsanity) is decided, its details aren't: 1 or 2 special deals per shop
   (the same for every shop or not), the prices and whether wallets are pads, and which slots the
   ruleset presets and with what.

@@ -94,6 +94,48 @@ Caveats:
 - The wallet numbers follow from the prices: at the default distribution 26% of the special deals cost
   under 100 rupees, 57% cost 100–200 and the rest more. At 99 rupees or less wallets open almost nothing.
 
+## Leftover items
+
+What the items a seed doesn't use open when they are found anyway; the basis of the
+[rule per item](item-pooling-and-placement.md#leftover-items-that-open-areas). Measured on 2026-12-21 with the setup of the
+[pad sizes](#pad-sizes) (57 picks, 2 worlds each), without a focus dungeon unless listed, with throwaway scripts on top of
+`ruleset.py` that weren't kept.
+
+- With every leftover item found, 97 more checks and 12.2 more areas open, of the 16.4 that are locked. That run still had the
+  keys of closed dungeons in the pool, so it overstates the checks.
+- The table is without those keys, as the global rules demand, and with a Deku Shield child Link can reach.
+
+| Item | Seeds | Checks alone | Areas opened |
+|---|---|---|---|
+| Minuet of Forest | Hookshot or Longshot (73%) | 6–8 | Forest Temple |
+| | neither (27%) | 1 | none |
+| Saria's Song | Hookshot or Longshot (73%) | 7–9 | Forest Temple |
+| | neither (27%) | 2 | none |
+| Nocturne of Shadow | Din's Fire (27%) | 2 | Shadow Temple |
+| | no Din's Fire (73%) | 0 | none |
+| Epona's Song | no Longshot (50%) | 5–7 | Thieves' Hideout, Gerudo Fortress in 80% of them |
+| | Longshot (50%) | 0–1 | none |
+| Requiem of Spirit | all | 1–3; 3–5 with the Slingshot and Boomerang | Desert Colossus, Spirit Temple |
+| Bolero of Fire | all | 0–2 | none; Fire Temple in 9% with a bought Goron Tunic |
+| Serenade of Water, Prelude of Light | all | 0 | none |
+| Song of Storms | Bomb Bag (52%) | 11 | Bottom of the Well |
+| | no Bomb Bag (48%) | 7–8 | Bottom of the Well |
+| Zelda's Lullaby | Bomb Bag (52%) | 6–9 | Zora's Domain |
+| | no Bomb Bag, Bottle (24%) | 3–5 | Zora's Domain; outside Ganon's Castle with the Golden Gauntlets |
+| | neither (24%) | 2–5 | none; outside Ganon's Castle with the Golden Gauntlets |
+| | Jabu-Jabu's Belly as focus | 9–14 | Ice Cavern, Zora's Fountain |
+| Kokiri Sword | all | 6 | Deku Tree |
+| One Scale | all | 3–6 | Zora's Domain (child) |
+| Both Scales | all | 5–7 | Zora's Domain (child) |
+| | Water Temple as focus | 2–6 | Zora's Domain in 24% |
+| Iron Boots | Hookshot or Longshot (73%) | 0–1; 2 more with a Zora Tunic | Water Temple, with a Zora Tunic |
+| | neither (27%) | 0–1 | none |
+| Ruto's Letter | all | 0 | none |
+| | Water Temple as focus | 0–10 | Zora's Fountain, Jabu-Jabu's Belly and Ice Cavern in 52% |
+
+The child focus dungeons hardly change these numbers, except where listed. Of the adult packages, only simplified versions for
+the Training Ground, the Forest Temple and the Water Temple were tried.
+
 ## World coverage
 
 How much of the world a run makes the player visit, and which areas are over- or
