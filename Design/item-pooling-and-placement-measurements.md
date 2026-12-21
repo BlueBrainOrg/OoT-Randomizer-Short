@@ -323,7 +323,7 @@ In the shaped pools the trials decide the rest:
 - The shop prices and token deals were decided later and aren't in these numbers, and the trial band is a config value
   that can still change; see [configs](configs.md#assumed-in-measurements).
 - No seed has the pads of a child or adult focus dungeon, so real seeds open and visit more.
-- The other dungeons are vanilla. With MQ dungeons, which the player may pick, the dungeon rows change.
+- The other dungeons are vanilla. With MQ dungeons, which the first version doesn't use, the dungeon rows would change.
 - Spare copies of a kit item (Bow, Bomb Bag, bottles) stay progression; only the
   Hookshot and Strength upgrades are limited to the number the trials need.
 - The first run is not comparable one to one: it also had a vanilla castle only, 2–3 trials without

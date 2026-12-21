@@ -52,6 +52,7 @@ Status:
 | `disabled_locations` | all six Kak Gold Skulltula Rewards | none | Skulltula rewards stay out of logic. Otherwise any item that reaches more Skulltulas moves the rewards into reach and shows up as a false pad. | |
 | `blue_fire_arrows` | off | off | The Water trial then always asks for a Bottle. With it on, Blue Fire Arrows would replace Ice Arrows and be an alternative to the Bottle (both versions). | [Ganon's Tower](ganons-tower-logic.md#where-the-requirements-come-from) |
 | Scrub prices | castle scrubs 20 rupees, vanilla elsewhere; the key ring scrub 120 | n/a | 20 needs no wallet; 120 needs the Adult's Wallet (100–200), so the wallet gates the keys. That is safe because one wallet is [always a pad](item-pooling-and-placement.md#wallet-pad). Only when an active trial needs the castle keys: with Light banned, only MQ Water does, so never in the vanilla castle. In the measured 4–8 band, 8 of the 14 MQ selections include Water. The logic follows from the price on its own (`create_shop_rule`, `Rules.py:89`, applied to scrubs at `Rules.py:57`). | [Ganon's Tower](ganons-tower-logic.md#scrubs-without-the-shuffle_scrubs-setting-approach-1) |
+| `mq_dungeons_mode` | `'vanilla'` | `'vanilla'` | For the first version. The focus dungeons, weights and caps are only measured on vanilla dungeons, and the [sword or shield](item-pooling-and-placement.md#sword-or-shield) rule wasn't checked for MQ. It can become the player's choice once MQ is measured. Ganon's Castle isn't affected: it gets its own coin flip (see [mechanisms](#ruleset-mechanisms-instead-of-settings)). | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
 | `trials`, `trials_random` | controlled by the ruleset | `6`, off | The ruleset picks the trials. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
 
 ### Settings pinned to their default
@@ -70,7 +71,6 @@ Decided: any setting that adds checks or changes logic, and isn't listed above, 
 
 | Setting | Default | Notes | Source |
 |---|---|---|---|
-| `mq_dungeons_mode` (and `mq_dungeons_count`, `mq_dungeons_specific`) | `'vanilla'` | Applies to every dungeon except Ganon's Castle, which always gets its own coin flip, whatever the player picks (see [mechanisms](#ruleset-mechanisms-instead-of-settings)). Stays the player's choice although the focus dungeons are only measured with vanilla dungeons: most rules are limits checked per seed with the logic engine, so they adapt to MQ. The default weights and caps are tuned on vanilla and can be fine-tuned for MQ later. | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
 | `hints` | `'always'` | Gossip Stone hints. `'agony'` plays the same as `'always'`, because the Stone of Agony is a [starting item](#decided). | |
 | `damage_multiplier`, `deadly_bonks`, `no_collectible_hearts` | `'normal'`, `'none'`, off | Difficulty options. The first two can change logic, mostly at `'quadruple'` and `'ohko'`, where some checks ask for a Fairy, Nayru's Love or the Goron Tunic. The ruleset probes the logic engine per seed, so it follows them; Nayru's Love isn't progression, so checks that only it makes safe get nothing required. The requirement tables and measurements use the defaults. | [Pinned to their default](#settings-pinned-to-their-default) |
 | Cosmetic and comfort settings | default | Everything that neither adds checks nor changes logic: hint texts and distribution, chest appearances, cutscene and speed options, ice traps. | |
@@ -95,8 +95,7 @@ deviate from them, because they were decided later; all other decided settings a
 | `hints` | `'none'` | `'always'` | Player's choice in the ruleset. The scripts must keep setting it to `'none'`, to skip hint generation. |
 | `shopsanity` deals per shop | 2 | n/a | Matches the 2 open deals. Token deals would come on top and aren't in the measurements. |
 | `special_deal_price_distribution`, `special_deal_price_min`, `special_deal_price_max` | `'betavariate'`, 0, 300 | same | 74% of the deals cost 100 rupees or more and need a wallet. Not the [decided prices](#decided) (uniform, 10–200), so the wallet and shop numbers have to be re-measured. |
-| Trials | all selections of 2–4 trials without Light with a variant pick in the 4–8 unlock band, equal odds per castle version, then per in-band pick | n/a | The pad measurement covers every pick instead of drawing them. |
-| `mq_dungeons_mode` | `'vanilla'` | `'vanilla'` | Player's choice in the ruleset. Ganon's Castle gets its coin flip. |
+| Trials | all selections of 2–4 trials without Light with a variant pick in the 4–8 unlock band, with the [decided odds](ganons-tower-logic.md#decisions) | n/a | The pad measurement covers every pick instead of drawing them. |
 | Gerudo card | out of the seed; pads and coverage also with it as a pad | n/a | Follows the [global rules](item-pooling-and-placement.md#global-rules): progression only as a pad. |
 | Dungeon and Hideout keys | all in the pool in the pad, child and adult measurements | n/a | Only the coverage simulation removes the [keys of closed dungeons](item-pooling-and-placement.md#global-rules); it changes no reachability. |
 | `tokensanity` | off | same | Decided since: `'all'`, for the [Skulltula side quest](#skulltula-side-quest). Tokens aren't in the measurements. |
@@ -107,7 +106,7 @@ Behaviour the ruleset needs that no setting provides:
 
 | Mechanism | Why no setting does it | Source |
 |---|---|---|
-| Coin flip vanilla / MQ for Ganon's Castle only | `mq_dungeons_mode` can't randomize one dungeon alone. The flip overrides the player's `mq_dungeons_mode` choice for the castle. | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
+| Coin flip vanilla / MQ for Ganon's Castle only | `mq_dungeons_mode` can't randomize one dungeon alone. The flip overrides `mq_dungeons_mode` for the castle. | [Ganon's Tower](ganons-tower-logic.md#castle-version-coin-flip) |
 | Detection of the trial variants, then selection of trials and one variant per trial inside the band; the Light trial is never selected | `trials_random` picks a count, not a selection filtered on unlocks, and can't exclude a trial. | [Ganon's Tower](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) |
 | Key ring locked onto a castle scrub when an active trial needs it, removed otherwise; junk on the other scrubs | `shuffle_scrubs = 'off'` sells vanilla items; any other value shuffles every scrub. `shuffle_smallkeys` covers every dungeon at once, so the castle ring has to be taken out of the pool. | [Ganon's Tower](ganons-tower-logic.md#small-keys-on-the-deku-scrubs) |
 | Junk locked in skipped trials and the tower, except the skipped trial spots that get [tokens](#skulltula-side-quest) | `disabled_locations` still allows progression items as long as the game stays beatable. | [Ganon's Tower](ganons-tower-logic.md#junk-in-the-castle) |

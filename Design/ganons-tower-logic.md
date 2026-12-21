@@ -11,7 +11,8 @@ trials and beats the game. Players are expected to know how each trial is solved
 | Topic | Decision |
 |---|---|
 | Order of generation | Flip the castle version, detect the variants and unlock counts of the five usable trials, pick a selection of trials that fits the [trial band](#bands), then pick one in-band variant per trial. See [the steps](#picking-trials-and-detecting-the-required-items). |
-| Castle version | A coin flip per seed picks vanilla or MQ for Ganon's Castle only. The other dungeons follow the player's `mq_dungeons_mode`. |
+| Castle version | A coin flip per seed picks vanilla or MQ for Ganon's Castle only. The other dungeons are [vanilla in the first version](configs.md#decided). |
+| Odds | Every choice is an even pick: first the castle version, then a selection among those allowed for that version, then one of its in-band variant picks. |
 | Trials with several item sets | Each alternative item set is a **variant**, and the ruleset picks one variant per trial. Only the items of the chosen variant are placed as required items. An unused variant counts as a different trial; its items can come in as [pads](item-pooling-and-placement.md#pads). In game any working combination still clears the trial. The castle doesn't show which variant was picked: the player has to recognise that they have the items. |
 | Light trial | Banned: never selected, in either castle version, so it is always a skipped trial. Light needs Golden Gauntlets + Hookshot in both versions and fits into many selections, which made the Gauntlets required in 74% of the seeds. Without it they are required in 42%, and every other trial item's chance of being required moves closer to 50%, except the Megaton Hammer's (54% to 65%). The cost is fewer selections (29 instead of 65 in the 4–8 band). See [banning a trial](ganons-tower-logic-measurements.md#banning-a-trial). |
 | Trial band filter | A selection of trials is allowed when any of its variant picks falls in the [trial band](#bands), not only its cheapest; only in-band picks are chosen, and a pick contains no item the active trials can do without. |
@@ -222,8 +223,8 @@ item as long as the game is beatable without it (`Rules.py:82`, `Fill.py:482`).
 `mq_dungeons_mode` can't randomize Ganon's Castle alone (`specific` is a fixed list; `count` and
 `random` cover every dungeon). The ruleset adds a coin flip for Ganon's Castle where
 `World.dungeon_mq` is set (`World.py:498-555`). It has to happen before the regions load
-(`World.py:637`) and before the trials are picked. The player still picks `mq_dungeons_mode` for
-every other dungeon; for Ganon's Castle the flip always overrides that choice.
+(`World.py:637`) and before the trials are picked. Every other dungeon is
+vanilla in the first version; if the player gets to pick `mq_dungeons_mode` later, the flip still overrides it for Ganon's Castle.
 
 ## Picking trials and detecting the required items
 
@@ -237,9 +238,9 @@ every other dungeon; for Ganon's Castle the flip always overrides that choice.
    - Listing the minimal working subsets gives the variants.
    - Each trial can be probed on its own: with the keys on the scrubs, no trial depends on another. The
      probe has to own the castle keys, because the ring is only placed once Water is known to be active.
-3. Pick a selection of trials with at least one variant pick in the [trial band](#bands), and set
+3. Pick a selection of trials, all equally likely, with at least one variant pick in the [trial band](#bands), and set
    `World.skipped_trials` (`World.py:482-495`).
-4. Pick one variant per trial, among the in-band picks. Together their items are the seed's required items.
+4. Pick one variant per trial: an even pick among the in-band picks. Together their items are the seed's required items.
 
 The trials are set while the world is built, but step 2 needs a built world. How to solve that is left to the
 [implementation](implementation-notes.md#open-questions).

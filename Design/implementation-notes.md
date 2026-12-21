@@ -36,3 +36,9 @@ The file format, location and exact fields are open.
   (`World.skipped_trials`), but [picking them](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) needs
   the unlock counts, which take a built world to detect. Either probe the trials in a separate test world first, or rebuild
   the world after picking.
+- **Measuring depth in the child focus dungeon.** The Ocarina or Song of Time goes in a check child Link can reach, with
+  [deeper checks more likely](young-link-quest.md#focus-dungeon). Two options:
+  - Count the dungeon's pads and keys a check needs. The logic engine can do this, but it only tells checks apart when some
+    need more than others. In the Deku Tree without the Slingshot, every check child Link can reach needs just the sword and
+    shield, so they would all be equally likely.
+  - Count rooms from the entrance. This gives real depth everywhere, but needs a hand-made list for the five child dungeons.

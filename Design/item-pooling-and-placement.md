@@ -156,7 +156,7 @@ When the Deku Tree isn't the focus dungeon, the seed flips a coin, so that the t
 Finding one of them is only a hint; having both means that the Deku Tree is the focus. The Kokiri Sword
 also matters in two other places, so the Shield choice can cost child Link a check there: the Lens of Truth Chest in the
 Bottom of the Well (with Zelda's Lullaby), and the Child Bridge Chest in the Spirit Temple (with the Boomerang, when he has
-no Deku Sticks, Slingshot or Bomb Bag). Nothing required lands there because of the sword, since it isn't progression. MQ dungeons weren't checked: other scrubs can sell the shield there.
+no Deku Sticks, Slingshot or Bomb Bag). Nothing required lands there because of the sword, since it isn't progression. MQ dungeons weren't checked, because the first version [doesn't use them](configs.md#decided): other scrubs can sell the shield there.
 
 ## World coverage
 

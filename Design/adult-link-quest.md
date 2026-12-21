@@ -14,6 +14,7 @@ the possible adult focus dungeons and the questions they raise; the data is in
 | Candidates | Forest, Fire, Water, Shadow and Spirit Temple and Gerudo Training Ground. The Shadow Temple only in seeds that require the Bomb Bag. The Ice Cavern is not a focus dungeon: its package opens more checks outside (about 12) than it has inside (5). |
 | Gerudo card | Progression when it is picked as a pad, for example with the Training Ground as focus; [removed from the pool](item-pooling-and-placement.md#global-rules) otherwise. |
 | Number of adult focus dungeons | Not a fixed number: [caps](#picking-by-exterior-checks) decide per seed how many fit, with a configurable maximum of 2. The first one is always picked, so a seed has one or two. The values of the caps are [configurable](implementation-notes.md#config-files). |
+| Pad package | A dungeon gets the cheapest package that fits the limits, with ties picked at random. See [picking the package](#picking-the-package). |
 | Adult boss | Every seed includes at least one adult boss before Ganondorf: the first adult focus dungeon is drawn among the boss dungeons, with a package that also opens the boss. A required item is placed behind that boss when possible. See [adult boss](#adult-boss). |
 | Required item in the second dungeon | When a seed has a second adult focus dungeon, a required item is placed in it too, when possible. See [required item in the second dungeon](#required-item-in-the-second-dungeon). |
 | Fire Temple | Stays a candidate in seeds that require the Golden Gauntlets, although the Fire trial's items already open at least 7–8 of its 15 checks there. It is cheap, opens little outside, and often supplies the boss. |
@@ -155,6 +156,17 @@ are often as long as a normal seed ([how many](#how-many-focus-dungeons)).
 stay locked in the seed. This also applies to the first dungeon; if no [boss dungeon](#adult-boss) meets the limit, the one
 that leaves the most areas locked is picked. See [child-adult reconciliation](child-adult-reconciliation.md#locked-area-limit).
 
+#### Picking the package
+
+Decided: when several pad packages open a dungeon, the seed gets the **cheapest one that fits the limits**.
+
+- **Cheapest** means the fewest pickups. Ties are picked at random.
+- **The limits** are the individual cap for the dungeon's own package, and the exterior cap, pickup cap and locked area limit
+  for the whole set.
+- **Extra pads** (default 1) are only paid when no cheapest package fits.
+- For a second dungeon the cost is that of the whole set, so pads the seed already has are free.
+- The first dungeon only chooses among packages that also open its boss.
+
 #### Adult boss
 
 Decided: every seed includes at least one adult boss before Ganondorf.
@@ -163,7 +175,7 @@ that also opens the boss. Data: [adult boss](adult-link-quest-measurements.md#ad
 
 - **Required item behind the boss**: when possible, the ruleset places one of the seed's required items on the boss's Heart
   Container check, so the player has to beat the boss. It isn't possible when every candidate is itself needed to reach the
-  boss; the check then stays a normal one.
+  boss; the check then stays a normal one. [Which item](#which-required-item) is the same rule as for the second dungeon.
 - If no boss dungeon meets the locked area limit, the fallback picks among the boss dungeons too.
 - Forest and Fire reach their boss with the "most" package in nearly every seed, so they cost nothing
   extra. Morpha needs the Longshot, Bongo Bongo Zelda's Lullaby (11 checks outside), and Twinrova the Bomb
@@ -178,10 +190,20 @@ Decided: the second adult focus dungeon also gets one of the seed's required ite
 could collect its pads and never have a reason to go in.
 
 - **Where**: any check inside that the seed's progression items can reach.
-- **Which item**: not the one behind the [adult boss](#adult-boss), and only one with no spare copy in the pool. With a
-  spare Bow elsewhere, for example, a Bow in the dungeon wouldn't force the visit. The same goes for the item behind the boss.
+- **Which item**: see [below](#which-required-item), and never the one already placed behind the [adult boss](#adult-boss).
 - **When it isn't possible**: every candidate is itself needed to reach the check. The dungeon then only gets what the
   fill puts there.
+
+#### Which required item
+
+Decided, for both the boss and the second dungeon: an even pick among the items of the chosen trials and variants, the Bow and
+the Light Arrows, leaving out:
+
+- items that are needed to reach the check;
+- items with a spare copy in the pool. With a spare Bow elsewhere, for example, a Bow in the dungeon wouldn't force the visit.
+
+Pads don't count as required items here, and neither do the Ocarina and Song of Time, which the
+[child focus dungeon](young-link-quest.md#focus-dungeon) and becoming adult already deal with.
 
 ### Child focus weights
 
