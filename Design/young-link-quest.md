@@ -34,7 +34,7 @@ follows from that:
 
 - The item goes in any check child Link can reach with the seed's pads, never in one that stays closed.
   Deeper checks are more likely, so the visit is usually a real one, but early chests are still worth
-  opening. How depth is measured is [left to the implementation](implementation-notes.md#open-questions).
+  opening. How depth is measured is [left to the implementation](implementation-notes.md#decided-while-building).
 - When a song opens the dungeon, the item has to be Song of Time: playing the song already takes an
   Ocarina. This holds for the Bottom of the Well (Song of Storms) and Spirit (Requiem of Spirit).
 - In the other dungeons (Deku Tree, Dodongo's Cavern, Jabu-Jabu's Belly) the ruleset picks the Ocarina

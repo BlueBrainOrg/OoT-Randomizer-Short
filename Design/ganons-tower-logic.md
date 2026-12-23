@@ -192,8 +192,8 @@ while the player-facing setting stays `off`.
   the Dodongo's Cavern lobby loses its Deku Shield when the [sword or shield](item-pooling-and-placement.md#sword-or-shield)
   coin flip removes the shields.
 - `Patches.py` (scrub section): run the item table rebuild and `set_deku_salesman_data` when the
-  ruleset is active; set prices: 20 rupees for the castle scrubs, vanilla elsewhere. Exception: the
-  key scrub costs 120 rupees, so the [wallet pad](item-pooling-and-placement.md#wallet-pad) gates the keys. Only when an active
+  ruleset is active; set prices: 20 rupees for the castle's scrub types, vanilla for the others. Prices belong to a scrub type, so
+  scrubs of the same type elsewhere follow. Exception: the type of the key scrub costs 120 rupees, so the [wallet pad](item-pooling-and-placement.md#wallet-pad) gates the keys. Only when an active
   trial needs the keys: only MQ Water, since Light is banned. Otherwise the wallet gates nothing in the castle.
 - `Rules.py` already gives scrubs a price/wallet rule.
 - Side effect: every scrub in the game sells its item only once.
@@ -243,7 +243,7 @@ vanilla in the first version; if the player gets to pick `mq_dungeons_mode` late
 4. Pick one variant per trial: an even pick among the in-band picks. Together their items are the seed's required items.
 
 The trials are set while the world is built, but step 2 needs a built world. How to solve that is left to the
-[implementation](implementation-notes.md#open-questions).
+[implementation](implementation-notes.md#decided-while-building).
 
 Probing uses the same compiled rules as the fill, so it can't disagree with generation and needs no
 special cases for the castle version or for `blue_fire_arrows`. Reading items out of the rule

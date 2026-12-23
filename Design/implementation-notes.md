@@ -28,17 +28,22 @@ in the documents are the defaults. Tuning them later doesn't hold up the first i
 | Maximum number of pad unlocks | no limit besides the caps above | [Item pooling](item-pooling-and-placement.md#pads) |
 | Share of steered Skulltula tokens | 60% | [Configs](configs.md#skulltula-side-quest) |
 
-The file format, location and exact fields are open.
+The fields, defaults, ranges and labels are in `short_ruleset/data/config_options.json`. A config file is a JSON object with only the
+values to change; `run_short_ruleset.py --write_config <path>` writes one with every value.
 
-## Open questions
+## Running it
 
-- **Detecting variants before the trials are set.** The active trials are set while the world is built
-  (`World.skipped_trials`), but [picking them](ganons-tower-logic.md#picking-trials-and-detecting-the-required-items) needs
-  the unlock counts, which take a built world to detect. Either probe the trials in a separate test world first, or rebuild
-  the world after picking.
-- **Measuring depth in the child focus dungeon.** The Ocarina or Song of Time goes in a check child Link can reach, with
-  [deeper checks more likely](young-link-quest.md#focus-dungeon). Two options:
-  - Count the dungeon's pads and keys a check needs. The logic engine can do this, but it only tells checks apart when some
-    need more than others. In the Deku Tree without the Slingshot, every check child Link can reach needs just the sword and
-    shield, so they would all be equally likely.
-  - Count rooms from the entrance. This gives real depth everywhere, but needs a hand-made list for the five child dungeons.
+`run_short_ruleset.py --seed <seed> --rom <path>` generates a seed; `--help` lists the other options. Next to the spoiler log it
+writes a `_Ruleset.json` with every decision. No existing randomizer code is changed.
+
+- **First version**: one world, no Plandomizer files, and pads are always left to chance.
+- **Tests**: `python -m unittest test_short_ruleset`. `SHORT_RULESET_SEEDS=200` checks the rules on more seeds.
+
+## Decided while building
+
+- **Detecting variants before the trials are set**: a separate test world with all five usable trials active is probed first, then the
+  real world is built.
+- **Depth in the child focus dungeon**: a hand-made room count per check, in `short_ruleset/data/child_depths.json`. The counts are
+  estimates and act as weights.
+- **Adult packages**: `short_ruleset/build_adult_packages.py` finds every minimal item set that opens each dungeon, independent of the
+  trials. Per seed, the items it already has are subtracted and the packages combined. Run it again when the logic or the settings change.
