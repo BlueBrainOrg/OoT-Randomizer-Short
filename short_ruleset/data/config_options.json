@@ -1,0 +1,236 @@
+{
+    "trial_band_min": {
+        "section": "Trials",
+        "label": "Fewest unlocks the trials may require",
+        "type": "int",
+        "default": 4,
+        "min": 0,
+        "max": 15
+    },
+    "trial_band_max": {
+        "section": "Trials",
+        "label": "Most unlocks the trials may require",
+        "type": "int",
+        "default": 8,
+        "min": 0,
+        "max": 15
+    },
+    "trial_count_min": {
+        "section": "Trials",
+        "label": "Fewest active trials",
+        "type": "int",
+        "default": 2,
+        "min": 1,
+        "max": 5
+    },
+    "trial_count_max": {
+        "section": "Trials",
+        "label": "Most active trials",
+        "type": "int",
+        "default": 4,
+        "min": 1,
+        "max": 5
+    },
+    "final_band_min": {
+        "section": "Final band",
+        "label": "Fewest unlocks of the whole seed (empty: not enforced)",
+        "type": "optional_int",
+        "default": null,
+        "min": 0,
+        "max": 40
+    },
+    "final_band_max": {
+        "section": "Final band",
+        "label": "Most unlocks of the whole seed (empty: not enforced)",
+        "type": "optional_int",
+        "default": null,
+        "min": 0,
+        "max": 40
+    },
+    "final_band_counts_keys": {
+        "section": "Final band",
+        "label": "Key rings and boss keys count in the final band",
+        "type": "bool",
+        "default": false
+    },
+    "pad_unlocks_max": {
+        "section": "Pads",
+        "label": "Most pad unlocks (empty: no limit)",
+        "type": "optional_int",
+        "default": null,
+        "min": 1,
+        "max": 30
+    },
+    "pad_gating": {
+        "section": "Pads",
+        "label": "Whether pads always gate a required item",
+        "type": "choice",
+        "default": "chance",
+        "choices": [
+            "chance"
+        ]
+    },
+    "child_focus_weights": {
+        "section": "Child focus",
+        "label": "Weight of each child focus dungeon, per required items",
+        "type": "weights",
+        "default": {
+            "Bomb Bag": {
+                "Deku Tree": 1.0,
+                "Bottom of the Well": 1.0,
+                "Jabu Jabus Belly": 1.0,
+                "Dodongos Cavern": 2.0,
+                "Spirit Temple": 1.0
+            },
+            "Bomb Bag and Golden Gauntlets": {
+                "Deku Tree": 1.0,
+                "Bottom of the Well": 1.0,
+                "Jabu Jabus Belly": 1.0,
+                "Dodongos Cavern": 2.0,
+                "Spirit Temple": 0.5
+            },
+            "Golden Gauntlets": {
+                "Deku Tree": 1.0,
+                "Bottom of the Well": 1.0,
+                "Jabu Jabus Belly": 1.0,
+                "Dodongos Cavern": 0.0,
+                "Spirit Temple": 0.25
+            },
+            "Neither": {
+                "Deku Tree": 1.0,
+                "Bottom of the Well": 1.0,
+                "Jabu Jabus Belly": 1.0,
+                "Dodongos Cavern": 0.0,
+                "Spirit Temple": 1.0
+            }
+        },
+        "min": 0,
+        "max": 100
+    },
+    "child_focus_completeness": {
+        "section": "Child focus",
+        "label": "Share of its checks a child focus dungeon must open",
+        "type": "float",
+        "default": 0.5,
+        "min": 0,
+        "max": 1
+    },
+    "slingshot_chance": {
+        "section": "Child focus",
+        "label": "Chance of the optional Slingshot",
+        "type": "weights",
+        "default": {
+            "Deku Tree": 0.75,
+            "Bottom of the Well": 0.5,
+            "Jabu Jabus Belly": 0.5,
+            "Spirit Temple": 0.5
+        },
+        "min": 0,
+        "max": 1
+    },
+    "adult_focus_max": {
+        "section": "Adult focus",
+        "label": "Most adult focus dungeons",
+        "type": "int",
+        "default": 2,
+        "min": 1,
+        "max": 6
+    },
+    "adult_individual_cap": {
+        "section": "Adult focus",
+        "label": "Most exterior checks one dungeon may open",
+        "type": "int",
+        "default": 10,
+        "min": 0,
+        "max": 100
+    },
+    "adult_exterior_cap": {
+        "section": "Adult focus",
+        "label": "Most exterior checks all dungeons may open",
+        "type": "int",
+        "default": 12,
+        "min": 0,
+        "max": 100
+    },
+    "adult_pickup_cap": {
+        "section": "Adult focus",
+        "label": "Most pickups for the adult focus dungeons, keys included",
+        "type": "int",
+        "default": 8,
+        "min": 1,
+        "max": 40
+    },
+    "adult_extra_pads": {
+        "section": "Adult focus",
+        "label": "Extra pads allowed to stay under a cap",
+        "type": "int",
+        "default": 1,
+        "min": 0,
+        "max": 5
+    },
+    "adult_focus_weights": {
+        "section": "Adult focus",
+        "label": "Weight of each adult focus dungeon, per child focus dungeon",
+        "type": "weights",
+        "default": {
+            "Deku Tree": {
+                "Forest Temple": 0.5,
+                "Fire Temple": 1.0,
+                "Water Temple": 1.0,
+                "Shadow Temple": 1.0,
+                "Spirit Temple": 1.0,
+                "Gerudo Training Ground": 1.0
+            },
+            "Bottom of the Well": {
+                "Forest Temple": 0.5,
+                "Fire Temple": 1.0,
+                "Water Temple": 1.0,
+                "Shadow Temple": 1.0,
+                "Spirit Temple": 1.0,
+                "Gerudo Training Ground": 1.0
+            },
+            "Jabu Jabus Belly": {
+                "Forest Temple": 1.0,
+                "Fire Temple": 1.0,
+                "Water Temple": 1.0,
+                "Shadow Temple": 1.0,
+                "Spirit Temple": 1.0,
+                "Gerudo Training Ground": 1.0
+            },
+            "Dodongos Cavern": {
+                "Forest Temple": 1.0,
+                "Fire Temple": 1.0,
+                "Water Temple": 1.0,
+                "Shadow Temple": 2.0,
+                "Spirit Temple": 1.0,
+                "Gerudo Training Ground": 1.0
+            },
+            "Spirit Temple": {
+                "Forest Temple": 1.0,
+                "Fire Temple": 1.0,
+                "Water Temple": 1.0,
+                "Shadow Temple": 1.0,
+                "Spirit Temple": 2.3,
+                "Gerudo Training Ground": 1.0
+            }
+        },
+        "min": 0,
+        "max": 100
+    },
+    "locked_areas_min": {
+        "section": "World",
+        "label": "Fewest hint areas that stay locked",
+        "type": "int",
+        "default": 10,
+        "min": 0,
+        "max": 18
+    },
+    "steered_token_share": {
+        "section": "Skulltulas",
+        "label": "Share of the remaining tokens placed in reachable checks",
+        "type": "float",
+        "default": 0.6,
+        "min": 0,
+        "max": 1
+    }
+}
