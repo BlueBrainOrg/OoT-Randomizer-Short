@@ -1,0 +1,422 @@
+{
+ "Forest Temple": {
+  "most": [
+   {
+    "Minuet of Forest": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 1
+   },
+   {
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 1,
+    "Sarias Song": 1
+   }
+  ],
+  "boss": [
+   {
+    "Minuet of Forest": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 1
+   },
+   {
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 1,
+    "Sarias Song": 1
+   }
+  ]
+ },
+ "Fire Temple": {
+  "most": [
+   {
+    "Goron Tunic": 1,
+    "Megaton Hammer": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 1
+   },
+   {
+    "Bolero of Fire": 1,
+    "Bomb Bag": 1,
+    "Goron Tunic": 1,
+    "Megaton Hammer": 1,
+    "Progressive Strength Upgrade": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Goron Tunic": 1,
+    "Hover Boots": 1,
+    "Megaton Hammer": 1,
+    "Progressive Strength Upgrade": 1
+   }
+  ],
+  "boss": [
+   {
+    "Goron Tunic": 1,
+    "Megaton Hammer": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 1
+   },
+   {
+    "Bolero of Fire": 1,
+    "Bomb Bag": 1,
+    "Goron Tunic": 1,
+    "Megaton Hammer": 1,
+    "Progressive Strength Upgrade": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Goron Tunic": 1,
+    "Hover Boots": 1,
+    "Megaton Hammer": 1,
+    "Progressive Strength Upgrade": 1
+   }
+  ]
+ },
+ "Water Temple": {
+  "most": [
+   {
+    "Bomb Bag": 1,
+    "Iron Boots": 1,
+    "Progressive Hookshot": 2,
+    "Zeldas Lullaby": 1,
+    "Zora Tunic": 1
+   },
+   {
+    "Hover Boots": 1,
+    "Iron Boots": 1,
+    "Progressive Hookshot": 2,
+    "Zeldas Lullaby": 1,
+    "Zora Tunic": 1
+   },
+   {
+    "Iron Boots": 1,
+    "Progressive Hookshot": 2,
+    "Progressive Strength Upgrade": 1,
+    "Zeldas Lullaby": 1,
+    "Zora Tunic": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Hover Boots": 1,
+    "Iron Boots": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 1,
+    "Zeldas Lullaby": 1,
+    "Zora Tunic": 1
+   }
+  ],
+  "boss": [
+   {
+    "Bomb Bag": 1,
+    "Iron Boots": 1,
+    "Progressive Hookshot": 2,
+    "Zeldas Lullaby": 1,
+    "Zora Tunic": 1
+   },
+   {
+    "Hover Boots": 1,
+    "Iron Boots": 1,
+    "Progressive Hookshot": 2,
+    "Zeldas Lullaby": 1,
+    "Zora Tunic": 1
+   },
+   {
+    "Iron Boots": 1,
+    "Progressive Hookshot": 2,
+    "Progressive Strength Upgrade": 1,
+    "Zeldas Lullaby": 1,
+    "Zora Tunic": 1
+   }
+  ]
+ },
+ "Shadow Temple": {
+  "most": [
+   {
+    "Bomb Bag": 1,
+    "Dins Fire": 1,
+    "Hover Boots": 1,
+    "Nocturne of Shadow": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Dins Fire": 1,
+    "Hover Boots": 1,
+    "Nocturne of Shadow": 1,
+    "Progressive Hookshot": 1,
+    "Zeldas Lullaby": 1
+   }
+  ],
+  "boss": [
+   {
+    "Bomb Bag": 1,
+    "Dins Fire": 1,
+    "Hover Boots": 1,
+    "Nocturne of Shadow": 1,
+    "Progressive Hookshot": 1,
+    "Zeldas Lullaby": 1
+   }
+  ]
+ },
+ "Spirit Temple": {
+  "most": [
+   {
+    "Bomb Bag": 1,
+    "Boomerang": 1,
+    "Mirror Shield": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Mirror Shield": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Slingshot": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Boomerang": 1,
+    "Hover Boots": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Hover Boots": 1,
+    "Mirror Shield": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Hover Boots": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Slingshot": 1,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Dins Fire": 1,
+    "Gerudo Membership Card": 1,
+    "Progressive Hookshot": 2,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Fire Arrows": 1,
+    "Gerudo Membership Card": 1,
+    "Progressive Hookshot": 2,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Gerudo Membership Card": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 2,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Boomerang": 1,
+    "Dins Fire": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Boomerang": 1,
+    "Fire Arrows": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Dins Fire": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Slingshot": 1,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Fire Arrows": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Slingshot": 1,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Dins Fire": 1,
+    "Eponas Song": 1,
+    "Gerudo Membership Card": 1,
+    "Hover Boots": 1,
+    "Mirror Shield": 1,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Dins Fire": 1,
+    "Eponas Song": 1,
+    "Gerudo Membership Card": 1,
+    "Hover Boots": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Eponas Song": 1,
+    "Fire Arrows": 1,
+    "Gerudo Membership Card": 1,
+    "Hover Boots": 1,
+    "Mirror Shield": 1,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Eponas Song": 1,
+    "Fire Arrows": 1,
+    "Gerudo Membership Card": 1,
+    "Hover Boots": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Eponas Song": 1,
+    "Gerudo Membership Card": 1,
+    "Hover Boots": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   }
+  ],
+  "boss": [
+   {
+    "Bomb Bag": 1,
+    "Boomerang": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Slingshot": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Requiem of Spirit": 1,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Gerudo Membership Card": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 2,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Eponas Song": 1,
+    "Gerudo Membership Card": 1,
+    "Hover Boots": 1,
+    "Mirror Shield": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2,
+    "Zeldas Lullaby": 1
+   }
+  ]
+ },
+ "Gerudo Training Ground": {
+  "most": [
+   {
+    "Bomb Bag": 1,
+    "Eponas Song": 1,
+    "Gerudo Membership Card": 1,
+    "Megaton Hammer": 1,
+    "Progressive Hookshot": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Gerudo Membership Card": 1,
+    "Megaton Hammer": 1,
+    "Progressive Hookshot": 2
+   },
+   {
+    "Eponas Song": 1,
+    "Gerudo Membership Card": 1,
+    "Progressive Hookshot": 1,
+    "Progressive Strength Upgrade": 2
+   },
+   {
+    "Gerudo Membership Card": 1,
+    "Progressive Hookshot": 2,
+    "Progressive Strength Upgrade": 2
+   },
+   {
+    "Bomb Bag": 1,
+    "Eponas Song": 1,
+    "Gerudo Membership Card": 1,
+    "Iron Boots": 1,
+    "Progressive Hookshot": 1,
+    "Zora Tunic": 1
+   },
+   {
+    "Bomb Bag": 1,
+    "Gerudo Membership Card": 1,
+    "Iron Boots": 1,
+    "Progressive Hookshot": 2,
+    "Zora Tunic": 1
+   },
+   {
+    "Eponas Song": 1,
+    "Gerudo Membership Card": 1,
+    "Iron Boots": 1,
+    "Megaton Hammer": 1,
+    "Progressive Hookshot": 1,
+    "Zora Tunic": 1
+   },
+   {
+    "Gerudo Membership Card": 1,
+    "Iron Boots": 1,
+    "Megaton Hammer": 1,
+    "Progressive Hookshot": 2,
+    "Zora Tunic": 1
+   }
+  ]
+ }
+}
