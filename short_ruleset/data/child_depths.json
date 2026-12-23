@@ -1,0 +1,51 @@
+{
+    "Deku Tree": {
+        "Deku Tree Map Chest": 1,
+        "Deku Tree Slingshot Chest": 2,
+        "Deku Tree Slingshot Room Side Chest": 2,
+        "Deku Tree Compass Chest": 2,
+        "Deku Tree Compass Room Side Chest": 2,
+        "Deku Tree Basement Chest": 3,
+        "Deku Tree Queen Gohma Heart": 7
+    },
+    "Dodongos Cavern": {
+        "Dodongos Cavern Map Chest": 2,
+        "Dodongos Cavern Compass Chest": 5,
+        "Dodongos Cavern Bomb Flower Platform Chest": 6,
+        "Dodongos Cavern Bomb Bag Chest": 9,
+        "Dodongos Cavern End of Bridge Chest": 10,
+        "Dodongos Cavern Boss Room Chest": 12,
+        "Dodongos Cavern King Dodongo Heart": 12
+    },
+    "Jabu Jabus Belly": {
+        "Jabu Jabus Belly Boomerang Chest": 4,
+        "Jabu Jabus Belly Map Chest": 5,
+        "Jabu Jabus Belly Compass Chest": 5,
+        "Jabu Jabus Belly Barinade Heart": 8
+    },
+    "Bottom of the Well": {
+        "Bottom of the Well Front Left Fake Wall Chest": 2,
+        "Bottom of the Well Front Center Bombable Chest": 2,
+        "Bottom of the Well Right Bottom Fake Wall Chest": 2,
+        "Bottom of the Well Compass Chest": 2,
+        "Bottom of the Well Center Skulltula Chest": 2,
+        "Bottom of the Well Back Left Bombable Chest": 3,
+        "Bottom of the Well Freestanding Key": 3,
+        "Bottom of the Well Underwater Left Chest": 2,
+        "Bottom of the Well Underwater Front Chest": 2,
+        "Bottom of the Well Fire Keese Chest": 3,
+        "Bottom of the Well Like Like Chest": 3,
+        "Bottom of the Well Invisible Chest": 4,
+        "Bottom of the Well Map Chest": 4,
+        "Bottom of the Well Lens of Truth Chest": 5
+    },
+    "Spirit Temple": {
+        "Spirit Temple Child Bridge Chest": 3,
+        "Spirit Temple Child Early Torches Chest": 3,
+        "Spirit Temple Child Climb North Chest": 4,
+        "Spirit Temple Child Climb East Chest": 4,
+        "Spirit Temple Map Chest": 5,
+        "Spirit Temple Sun Block Room Chest": 6,
+        "Spirit Temple Silver Gauntlets Chest": 8
+    }
+}

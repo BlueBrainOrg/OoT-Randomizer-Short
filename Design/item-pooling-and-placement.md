@@ -275,7 +275,7 @@ Found while building the measurement scripts; the ruleset step has to respect al
 - The player can't tell "removed" from "not found yet". Showing the focus dungeons, by a hint or a
   list, would solve that. How is open.
 - Choosing trials by unlock count needs probing, but the trials are set while the world is built. See the
-  [implementation notes](implementation-notes.md#open-questions).
+  [implementation notes](implementation-notes.md#decided-while-building).
 - A failed fill rebuilds everything (up to 10 attempts), so the step runs again and may pick other
   dungeons.
 - `generate_itempool` saves a copy of the pool for plando (`ItemPool.py:454`); the step has to update
